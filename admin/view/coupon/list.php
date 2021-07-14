@@ -7,7 +7,7 @@
  * @Website : http://awodev.com
  **/
 
-if ( ! defined( 'ABSPATH' ) ) {
+if ( ! defined( '_AWO_' ) ) {
 	exit;
 }
 
@@ -17,8 +17,8 @@ echo AC()->helper->render_layout( 'admin.header' );
 
 
 <div class="wrap">
-	<h1 class="wp-heading-inline"><?php echo AC()->lang->trx( 'Coupons' ); ?></h1>
-	<a href="#/coupon/edit" class="page-title-action"><?php echo AC()->lang->trx( 'Add New' ); ?></a>
+	<h1 class="wp-heading-inline"><?php echo AC()->lang->__( 'Coupons' ); ?></h1>
+	<a href="#/coupon/edit" class="page-title-action"><?php echo AC()->lang->__( 'Add New' ); ?></a>
 </div>
 <hr class="wp-header-end">
 
@@ -30,20 +30,20 @@ echo AC()->helper->render_layout( 'admin.header' );
 	<tr>
 		<td width="100%">
 			<select name="bulkaction">
-				<option value="-1"><?php echo AC()->lang->trx( 'Bulk Actions' ); ?></option>
-				<option value="publishbulk"><?php echo AC()->lang->trx( 'Publish' ); ?></option>
-				<option value="unpublishbulk"><?php echo AC()->lang->trx( 'Unpublish' ); ?></option>
-				<option value="deletebulk"><?php echo AC()->lang->trx( 'Delete' ); ?></option>
+				<option value="-1"><?php echo AC()->lang->__( 'Bulk Actions' ); ?></option>
+				<option value="publishbulk"><?php echo AC()->lang->__( 'Publish' ); ?></option>
+				<option value="unpublishbulk"><?php echo AC()->lang->__( 'Unpublish' ); ?></option>
+				<option value="deletebulk"><?php echo AC()->lang->__( 'Delete' ); ?></option>
 			</select>
 			<input id="doaction" class="button action" value="Apply" type="button" onclick="if(this.form.bulkaction.value!=-1) submitForm(this.form, this.form.bulkaction.value);">
 
 			<input type="text" name="search" id="search" value="<?php echo $data->search; ?>" class="text_area" />
-			<button class="button" onclick="submitForm(this.form,'');"><?php echo AC()->lang->trx( 'Search' ); ?></button>
+			<button class="button" onclick="submitForm(this.form,'');"><?php echo AC()->lang->__( 'Search' ); ?></button>
 		</td>
 		<td nowrap="nowrap"></td>
 		<td nowrap="nowrap">
 			<select name="filter_function_type" onchange="submitForm(this.form,'');">
-				<option value="">- <?php echo AC()->lang->trx( 'Function Type' ); ?> -</option>
+				<option value="">- <?php echo AC()->lang->__( 'Function Type' ); ?> -</option>
 				<?php
 				foreach ( AC()->helper->vars( 'function_type' ) as $key => $value ) {
 					echo '<option value="' . $key . '" ' . ( $data->filter_function_type == $key ? 'SELECTED' : '' ) . '>' . $value . '</option>';
@@ -51,7 +51,7 @@ echo AC()->helper->render_layout( 'admin.header' );
 				?>
 			</select>
 			<select name="filter_coupon_value_type" onchange="submitForm(this.form,'');">
-				<option value="">- <?php echo AC()->lang->trx( 'Percent' ); ?> -</option>
+				<option value="">- <?php echo AC()->lang->__( 'Percent' ); ?> -</option>
 				<?php
 				foreach ( AC()->helper->vars( 'coupon_value_type' ) as $key => $value ) {
 					echo '<option value="' . $key . '" ' . ( $data->filter_coupon_value_type == $key ? 'SELECTED' : '' ) . '>' . $value . '</option>';
@@ -59,7 +59,7 @@ echo AC()->helper->render_layout( 'admin.header' );
 				?>
 			</select>
 			<select name="filter_discount_type" onchange="submitForm(this.form,'');">
-				<option value="">- <?php echo AC()->lang->trx( 'Discount Type' ); ?> -</option>
+				<option value="">- <?php echo AC()->lang->__( 'Discount Type' ); ?> -</option>
 				<?php
 				foreach ( AC()->helper->vars( 'discount_type' ) as $key => $value ) {
 					echo '<option value="' . $key . '" ' . ( $data->filter_discount_type == $key ? 'SELECTED' : '' ) . '>' . $value . '</option>';
@@ -68,7 +68,7 @@ echo AC()->helper->render_layout( 'admin.header' );
 			</select>
 			<?php if ( ! empty( $data->template_list ) ) { ?>
 				<select name="filter_template" onchange="submitForm(this.form,'');">
-					<option value="">- <?php echo AC()->lang->trx( 'Template' ); ?> -</option>
+					<option value="">- <?php echo AC()->lang->__( 'Template' ); ?> -</option>
 					<?php
 					foreach ( $data->template_list as $key => $value ) {
 						echo '<option value="' . $value->id . '" ' . ( $data->filter_template == $value->id ? 'SELECTED' : '' ) . '>' . $value->label . '</option>';
@@ -78,7 +78,7 @@ echo AC()->helper->render_layout( 'admin.header' );
 			<?php } ?>
 			<?php if ( ! empty( $data->tags ) ) { ?>
 				<select name="filter_tag" onchange="submitForm(this.form,'');">
-					<option value="">- <?php echo AC()->lang->trx( 'Tag' ); ?> -</option>
+					<option value="">- <?php echo AC()->lang->__( 'Tag' ); ?> -</option>
 					<?php
 					foreach ( $data->tags as $key => $value ) {
 						echo '<option value="' . $value->id . '" ' . ( $data->filter_tag == $value->id ? 'SELECTED' : '' ) . '>' . $value->label . '</option>';
@@ -87,7 +87,7 @@ echo AC()->helper->render_layout( 'admin.header' );
 				</select>
 			<?php } ?>
 			<select name="filter_state" onchange="submitForm(this.form,'');">
-				<option value="">- <?php echo AC()->lang->trx( 'Status' ); ?> -</option>
+				<option value="">- <?php echo AC()->lang->__( 'Status' ); ?> -</option>
 				<?php
 				foreach ( AC()->helper->vars( 'state' ) as $key => $value ) {
 					echo '<option value="' . $key . '" ' . ( $data->filter_state == $key ? 'SELECTED' : '' ) . '>' . $value . '</option>';
@@ -134,7 +134,7 @@ jQuery(document).ready(function() {
 				$tr.after('\
 					<tr id="'+id_detail_row+'">\
 						<td colspan="'+colspan+'" class="inline-edit-row inline-edit-row-post inline-edit-post quick-edit-row quick-edit-row-post inline-edit-post inline-editor">\
-							<button type="button" class="button warning cancel alignleft"><?php echo AC()->lang->trx( 'Close' ); ?></button><br class="clear" />\
+							<button type="button" class="button warning cancel alignleft"><?php echo AC()->lang->__( 'Close' ); ?></button><br class="clear" />\
 							'+data+'\
 						</td>\
 					</tr>\

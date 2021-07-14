@@ -7,7 +7,7 @@
  * @Website : http://awodev.com
  **/
 
-if ( ! defined( 'ABSPATH' ) ) {
+if ( ! defined( '_AWO_' ) ) {
 	exit;
 }
 
@@ -58,15 +58,15 @@ echo AC()->helper->render_layout( 'admin.header' );
 		<td width="55%" valign="top">
 			<div id="cpanel" class="panel postbox" style="padding:12px;">		
 				<div class="large-icons">
-					<div style="float:left;"><div class="icon"><a href="#/coupon/edit"><img src="<?php echo AWOCOUPON_ASEET_URL; ?>/images/icon-48-new.png" alt=""><span><?php echo AC()->lang->trx( 'New Coupon' ); ?></span></a></div></div>
-					<div style="float:left;"><div class="icon"><a href="#/coupon"><img src="<?php echo AWOCOUPON_ASEET_URL; ?>/images/coupons.png" alt=""><span><?php echo AC()->lang->trx( 'Coupons' ); ?></span></a></div></div>
-					<div style="float:left;"><div class="icon"><a href="#/history"><img src="<?php echo AWOCOUPON_ASEET_URL; ?>/images/icon-48-history.png" alt=""><span><?php echo AC()->lang->trx( 'History of Uses' ); ?></span></a></div></div>
-					<div style="float:left;"><div class="icon"><a href="#/config"><img src="<?php echo AWOCOUPON_ASEET_URL; ?>/images/icon-48-config.png" alt=""><span><?php echo AC()->lang->trx( 'Configuration' ); ?></span></a></div></div>
+					<div style="float:left;"><div class="icon"><a href="#/coupon/edit"><img src="<?php echo AWOCOUPON_ASEET_URL; ?>/images/icon-48-new.png" alt=""><span><?php echo AC()->lang->__( 'New Coupon' ); ?></span></a></div></div>
+					<div style="float:left;"><div class="icon"><a href="#/coupon"><img src="<?php echo AWOCOUPON_ASEET_URL; ?>/images/coupons.png" alt=""><span><?php echo AC()->lang->__( 'Coupons' ); ?></span></a></div></div>
+					<div style="float:left;"><div class="icon"><a href="#/history"><img src="<?php echo AWOCOUPON_ASEET_URL; ?>/images/icon-48-history.png" alt=""><span><?php echo AC()->lang->__( 'History of Uses' ); ?></span></a></div></div>
+					<div style="float:left;"><div class="icon"><a href="#/config"><img src="<?php echo AWOCOUPON_ASEET_URL; ?>/images/icon-48-config.png" alt=""><span><?php echo AC()->lang->__( 'Configuration' ); ?></span></a></div></div>
 				<?php
 				/*
-				<div style="float:left;"><div class="icon"><a href="#/giftcert"><img src="<?php echo AWOCOUPON_ASEET_URL; ?>/images/icon-48-giftcert.png" alt=""><span><?php echo AC()->lang->trx( 'Gift Certificates' ); ?></span></a></div></div>
-				<div style="float:left;"><div class="icon"><a href="#/profile"><img src="<?php echo AWOCOUPON_ASEET_URL; ?>/images/icon-48-profile.png" alt=""><span><?php echo AC()->lang->trx( 'Email Templates' ); ?></span></a></div></div>
-				<div style="float:left;"><div class="icon"><a href="#/report"><img src="<?php echo AWOCOUPON_ASEET_URL; ?>/images/icon-48-report.png" alt=""><span><?php echo AC()->lang->trx( 'Reports' ); ?></span></a></div></div>
+				<div style="float:left;"><div class="icon"><a href="#/giftcert"><img src="<?php echo AWOCOUPON_ASEET_URL; ?>/images/icon-48-giftcert.png" alt=""><span><?php echo AC()->lang->__( 'Gift Certificates' ); ?></span></a></div></div>
+				<div style="float:left;"><div class="icon"><a href="#/profile"><img src="<?php echo AWOCOUPON_ASEET_URL; ?>/images/icon-48-profile.png" alt=""><span><?php echo AC()->lang->__( 'Email Templates' ); ?></span></a></div></div>
+				<div style="float:left;"><div class="icon"><a href="#/report"><img src="<?php echo AWOCOUPON_ASEET_URL; ?>/images/icon-48-report.png" alt=""><span><?php echo AC()->lang->__( 'Reports' ); ?></span></a></div></div>
 				*/
 				?>
 				<div style="clear:both;"></div>
@@ -111,11 +111,11 @@ echo AC()->helper->render_layout( 'admin.header' );
 		<td width="45%" valign="top">
 			<div class="panel postbox">
 				<table>
-				<thead><tr><th colspan="2"><?php echo AC()->lang->trx( 'General Statistics' ); ?></th></tr></thead>
-				<tr class="first"><td class="first b"><?php echo $data->genstats->total; ?></td><td class="t"><?php echo AC()->lang->trx( 'Total Coupons' ); ?></td></tr>
-				<tr><td class="first b"><?php echo $data->genstats->active; ?></td><td class=" t approved"><?php echo AC()->lang->trx( 'Active Coupons' ); ?></td></tr>
-				<tr><td class="first b"><?php echo $data->genstats->inactive; ?></td><td class=" t inactive"><?php echo AC()->lang->trx( 'Inactive Coupons' ); ?></td></tr>
-				<tr><td class="first b"><?php echo $data->genstats->templates; ?></td><td class=" t template"><?php echo AC()->lang->trx( 'Template Coupons' ); ?></td></tr>
+				<thead><tr><th colspan="2"><?php echo AC()->lang->__( 'General Statistics' ); ?></th></tr></thead>
+				<tr class="first"><td class="first b"><?php echo $data->genstats->total; ?></td><td class="t"><?php echo AC()->lang->__( 'Total Coupons' ); ?></td></tr>
+				<tr><td class="first b"><?php echo $data->genstats->active; ?></td><td class=" t approved"><?php echo AC()->lang->__( 'Active Coupons' ); ?></td></tr>
+				<tr><td class="first b"><?php echo $data->genstats->inactive; ?></td><td class=" t inactive"><?php echo AC()->lang->__( 'Inactive Coupons' ); ?></td></tr>
+				<tr><td class="first b"><?php echo $data->genstats->templates; ?></td><td class=" t template"><?php echo AC()->lang->__( 'Template Coupons' ); ?></td></tr>
 				</table>
 			</div>
 

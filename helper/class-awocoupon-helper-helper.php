@@ -7,7 +7,7 @@
  * @Website : http://awodev.com
  **/
 
-if ( ! defined( 'ABSPATH' ) ) {
+if ( ! defined( '_AWO_' ) ) {
 	exit;
 }
 
@@ -19,71 +19,71 @@ class AwoCoupon_Helper_Helper {
 				'woocommerce' => 'WooCommerce',
 			),
 			'function_type' => array(
-				'coupon' => AC()->lang->trx( 'Coupon' ),
-				'shipping' => AC()->lang->trx( 'Shipping' ),
+				'coupon' => AC()->lang->__( 'Coupon' ),
+				'shipping' => AC()->lang->__( 'Shipping' ),
 			),
 			'asset_mode' => array(
-				'include' => AC()->lang->trx( 'Include' ),
-				'exclude' => AC()->lang->trx( 'Exclude' ),
+				'include' => AC()->lang->__( 'Include' ),
+				'exclude' => AC()->lang->__( 'Exclude' ),
 			),
 			'asset_type' => array(
-				'product' => AC()->lang->trx( 'Product' ),
-				'category' => AC()->lang->trx( 'Category' ),
-				//'manufacturer' => AC()->lang->trx( 'Manufacturer' ),
-				//'vendor' => AC()->lang->trx( 'Vendor' ),
-				'shipping' => AC()->lang->trx( 'Shipping' ),
-				'coupon' => AC()->lang->trx( 'Coupon' ),
-				'country' => AC()->lang->trx( 'Country' ),
-				'countrystate' => AC()->lang->trx( 'State/Province' ),
-				'paymentmethod' => AC()->lang->trx( 'Payment Method' ),
-				'user' => AC()->lang->trx( 'Customer' ),
-				'usergroup' => AC()->lang->trx( 'User Group' ),
+				'product' => AC()->lang->__( 'Product' ),
+				'category' => AC()->lang->__( 'Category' ),
+				//'manufacturer' => AC()->lang->__( 'Manufacturer' ),
+				//'vendor' => AC()->lang->__( 'Vendor' ),
+				'shipping' => AC()->lang->__( 'Shipping' ),
+				'coupon' => AC()->lang->__( 'Coupon' ),
+				'country' => AC()->lang->__( 'Country' ),
+				'countrystate' => AC()->lang->__( 'State/Province' ),
+				'paymentmethod' => AC()->lang->__( 'Payment Method' ),
+				'user' => AC()->lang->__( 'Customer' ),
+				'usergroup' => AC()->lang->__( 'User Group' ),
 			),
 			'buy_xy_process_type' => array(
-				'first' => AC()->lang->trx( 'First found match' ),
-				'lowest' => AC()->lang->trx( 'Lowest value' ),
-				'highest' => AC()->lang->trx( 'Highest value' ),
+				'first' => AC()->lang->__( 'First found match' ),
+				'lowest' => AC()->lang->__( 'Lowest value' ),
+				'highest' => AC()->lang->__( 'Highest value' ),
 			),
 			'published' => array(
-				'1' => AC()->lang->trx( 'Published' ),
-				'-1' => AC()->lang->trx( 'Unpublished' ),
+				'1' => AC()->lang->__( 'Published' ),
+				'-1' => AC()->lang->__( 'Unpublished' ),
 			),
 			'state' => array(
-				'published' => AC()->lang->trx( 'Published' ),
-				'unpublished' => AC()->lang->trx( 'Unpublished' ),
-				'template' => AC()->lang->trx( 'Template' ),
+				'published' => AC()->lang->__( 'Published' ),
+				'unpublished' => AC()->lang->__( 'Unpublished' ),
+				'template' => AC()->lang->__( 'Template' ),
 			),
 			'coupon_value_type' => array(
-				'percent' => AC()->lang->trx( 'Percent' ),
-				'amount' => AC()->lang->trx( 'Amount' ),
-				'amount_per' => AC()->lang->trx( 'Amount per item' ),
+				'percent' => AC()->lang->__( 'Percent' ),
+				'amount' => AC()->lang->__( 'Amount' ),
+				'amount_per' => AC()->lang->__( 'Amount per item' ),
 			),
 			'discount_type' => array(
-				'overall' => AC()->lang->trx( 'Overall' ),
-				'specific' => AC()->lang->trx( 'Specific' ),
+				'overall' => AC()->lang->__( 'Overall' ),
+				'specific' => AC()->lang->__( 'Specific' ),
 			),
 			'min_value_type' => array(
-				'overall' => AC()->lang->trx( 'Overall' ),
-				'specific' => AC()->lang->trx( 'Specific' ),
-				'specific_notax' => AC()->lang->trx( 'Specific no tax' ),
+				'overall' => AC()->lang->__( 'Overall' ),
+				'specific' => AC()->lang->__( 'Specific' ),
+				'specific_notax' => AC()->lang->__( 'Specific no tax' ),
 			),
 			'min_qty_type' => array(
-				'overall' => AC()->lang->trx( 'Overall' ),
-				'specific' => AC()->lang->trx( 'Specific' ),
+				'overall' => AC()->lang->__( 'Overall' ),
+				'specific' => AC()->lang->__( 'Specific' ),
 			),
 			'num_of_uses_type' => array(
-				'total' => AC()->lang->trx( 'Total' ),
-				'per_user' => AC()->lang->trx( 'Per customer' ),
+				'total' => AC()->lang->__( 'Total' ),
+				'per_user' => AC()->lang->__( 'Per customer' ),
 			),
 			'expiration_type' => array(
-				'day' => AC()->lang->trx( 'Days' ),
-				'month' => AC()->lang->trx( 'Months' ),
-				'year' => AC()->lang->trx( 'Years' ),
+				'day' => AC()->lang->__( 'Days' ),
+				'month' => AC()->lang->__( 'Months' ),
+				'year' => AC()->lang->__( 'Years' ),
 			),
 			'status' => array(
-				'active' => AC()->lang->trx( 'Active' ),
-				'inactive' => AC()->lang->trx( 'Inactive' ),
-				'used' => AC()->lang->trx( 'Used' ),
+				'active' => AC()->lang->__( 'Active' ),
+				'inactive' => AC()->lang->__( 'Inactive' ),
+				'used' => AC()->lang->__( 'Used' ),
 			),
 		);
 
@@ -116,11 +116,8 @@ class AwoCoupon_Helper_Helper {
 	}
 
 	public function get_userstate_request( $key, $request, $default = null ) {
-		if ( ! session_id() ) {
-			session_start();
-		}
 
-		$cur_state = isset( $_SESSION['awocoupon']['userConfigSettings'][ $key ] ) ? $_SESSION['awocoupon']['userConfigSettings'][ $key ] : $default;
+		$cur_state = $this->get_session( 'userConfigSettings', $key, $default );
 		$new_state = $this->get_request( $request, null );
 
 		if ( null === $new_state ) {
@@ -128,7 +125,7 @@ class AwoCoupon_Helper_Helper {
 		}
 
 		// Save the new value only if it was set in this request.
-		$_SESSION['awocoupon']['userConfigSettings'][ $key ] = $new_state;
+		$this->set_session( 'userConfigSettings', $key, $new_state );
 
 		return $new_state;
 	}
@@ -246,7 +243,7 @@ class AwoCoupon_Helper_Helper {
 				$class = AC()->helper->new_class( $class );
 
 				if ( ! empty( $parts['task'] ) ) {
-					$function = 'do' . $parts['task'];
+					$function = 'do_' . $parts['task'];
 					if ( method_exists( $class, $function ) ) {
 						$class->$function();
 					}
@@ -328,24 +325,21 @@ class AwoCoupon_Helper_Helper {
 	}
 
 	public function set_message( $msg, $type = 'notice' ) {
-		if ( ! isset( $_SESSION['awocoupon']['admin.messages'] ) ) {
-			$_SESSION['awocoupon']['admin.messages'] = array();
+		$messages = $this->get_session( 'admin', 'messages', array() );
+		if ( ! isset( $messages[ $type ] ) ) {
+			$messages[ $type ] = array();
 		}
-		if ( ! isset( $_SESSION['awocoupon']['admin.messages'][ $type ] ) ) {
-			$_SESSION['awocoupon']['admin.messages'][ $type ] = array();
-		}
-
-		$_SESSION['awocoupon']['admin.messages'][ $type ][] = $msg;
+		$messages[ $type ][] = $msg;
+		$this->set_session( 'admin', 'messages', $messages );
 	}
 
 	public function get_messages_and_flush() {
-		if ( empty( $_SESSION['awocoupon']['admin.messages'] ) ) {
+		$messages = $this->get_session( 'admin', 'messages', array() );
+		if ( empty( $messages ) ) {
 			return '';
 		}
-		$msgs = $_SESSION['awocoupon']['admin.messages'];
-		$_SESSION['awocoupon']['admin.messages'] = array();
-
-		return $msgs;
+		$this->reset_session( 'admin', 'messages' );
+		return $messages;
 	}
 
 	public function is_email( $email ) {
@@ -384,6 +378,12 @@ class AwoCoupon_Helper_Helper {
 
 		if ( empty( $format ) ) {
 			$format = get_option( 'date_format' );
+		}
+		elseif ( $format == 'date' ) {
+			$format = get_option( 'date_format' );
+		}
+		elseif ( $format == 'datetime' ) {
+			$format = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
 		}
 
 		if ( in_array( $type, array( 'utc2loc', 'utc2utc' ) ) ) {
@@ -441,6 +441,60 @@ class AwoCoupon_Helper_Helper {
 		exit;
 	}
 
+	/**
+	 * Convert line for csv
+	 *
+	 * @param array   $fields fieldlist.
+	 * @param string  $delimiter comma or semi-colon.
+	 * @param string  $enclosure generally quote.
+	 * @param boolean $mysql_null allow nulls.
+	 **/
+	public function fputcsv2( array $fields, $delimiter = ',', $enclosure = '"', $mysql_null = false ) {
+		$delimiter_esc = preg_quote( $delimiter, '/' );
+		$enclosure_esc = preg_quote( $enclosure, '/' );
+
+		$output = array();
+		foreach ( $fields as $field ) {
+			if ( null === $field && $mysql_null ) {
+				$output[] = 'NULL';
+				continue;
+			}
+
+			$output[] = preg_match( "/(?:${delimiter_esc}|${enclosure_esc}|\s)/", $field ) ? (
+				$enclosure . str_replace( $enclosure, $enclosure . $enclosure, $field ) . $enclosure
+			) : $field;
+		}
+
+		return join( $delimiter, $output ) . "\n";
+	}
+
+	public function get_editor( $content, $id, $settings = array() ) {
+		ob_start();
+		wp_editor( $content, $id, $settings );
+		$html = ob_get_contents();
+		ob_end_clean();
+		
+		return $html;
+	}
+
+	public function get_session( $group, $key, $default ) {
+		return AC()->store->get_session( $group, $key, $default );
+	}
+
+	public function set_session( $group, $key, $value ) {
+		return AC()->store->set_session( $group, $key, $value );
+	}
+
+	public function reset_session( $group, $key ) {
+		return AC()->store->reset_session( $group, $key );
+	}
+
+}
+
+if ( ! function_exists( 'AC' ) ) {
+	function AC() {
+		return AwoCoupon::instance();
+	}
 }
 
 if ( ! function_exists( 'printr' ) ) {

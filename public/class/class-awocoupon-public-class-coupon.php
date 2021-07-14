@@ -7,7 +7,7 @@
  * @Website : http://awodev.com
  **/
 
-if ( ! defined( 'ABSPATH' ) ) {
+if ( ! defined( '_AWO_' ) ) {
 	exit;
 }
 
@@ -22,11 +22,11 @@ class AwoCoupon_Public_Class_Coupon extends AwoCoupon_Library_Class {
 
 	public function get_columns() {
 		$columns = array(
-			'coupon_code' => AC()->lang->trx( 'Coupon Code' ),
-			'coupon_value_type' => AC()->lang->trx( 'Value Type' ),
-			'coupon_value' => AC()->lang->trx( 'Value' ),
-			'startdate' => AC()->lang->trx( 'Start Date' ),
-			'expiration' => AC()->lang->trx( 'Expiration' ),
+			'coupon_code' => AC()->lang->__( 'Coupon Code' ),
+			'coupon_value_type' => AC()->lang->__( 'Value Type' ),
+			'coupon_value' => AC()->lang->__( 'Value' ),
+			'startdate' => AC()->lang->__( 'Start Date' ),
+			'expiration' => AC()->lang->__( 'Expiration' ),
 		);
 		return $columns;
 	}

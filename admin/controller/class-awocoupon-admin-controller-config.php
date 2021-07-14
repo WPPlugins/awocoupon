@@ -7,7 +7,7 @@
  * @Website : http://awodev.com
  **/
 
-if ( ! defined( 'ABSPATH' ) ) {
+if ( ! defined( '_AWO_' ) ) {
 	exit;
 }
 
@@ -29,6 +29,7 @@ class AwoCoupon_Admin_Controller_Config extends AwoCoupon_Library_Controller {
 	public function show_default() {
 		$cron = AC()->helper->new_class( 'AwoCoupon_Helper_Cron' );
 		$cron_last_run = $cron->get_last_run();
+		AC()->param->set( 'is_case_sensitive', AC()->coupon->is_case_sensitive() );
 
 		$this->render( 'admin.view.config.edit', array(
 			'orderstatuses' => AC()->store->get_order_status(),
@@ -67,9 +68,9 @@ class AwoCoupon_Admin_Controller_Config extends AwoCoupon_Library_Controller {
 				<td><div class="awcontrols">
 						<span class="awradio awbtn-group awbtn-group-yesno" >
 							<input type="radio" id="params' . $dbname . '_yes" name="params[' . $dbname . ']" value="1" ' . ( 1 == $value ? 'checked="checked"' : '' ) . ' />
-							<label for="params' . $dbname . '_yes" >' . AC()->lang->trx( 'Yes' ) . '</label>
+							<label for="params' . $dbname . '_yes" >' . AC()->lang->__( 'Yes' ) . '</label>
 							<input type="radio" id="params' . $dbname . '_no" name="params[' . $dbname . ']" value="0" ' . ( 1 != $value ? 'checked="checked"' : '' ) . ' />
-							<label for="params' . $dbname . '_no" >' . AC()->lang->trx( 'No' ) . '</label>
+							<label for="params' . $dbname . '_no" >' . AC()->lang->__( 'No' ) . '</label>
 						</span>
 					</div>		
 				</td>

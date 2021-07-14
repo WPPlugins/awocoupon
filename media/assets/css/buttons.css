@@ -8,7 +8,9 @@
 
 
 /* include/exclude */
-fieldset label.awbtn { float: none; }
+fieldset label.awbtn {
+	float: none;
+}
 .awradio input[type="radio"],
 .awcheckbox input[type="checkbox"] {
 	float: left;
@@ -52,6 +54,10 @@ fieldset.awradio.awbtn-group {
 	padding: 2px 12px;
 	display:inline-block;
 	float:none;
+	text-align: center;
+    text-shadow: none;
+    width: auto;
+	font-weight: normal;
 }
 
 .awbtn-group > .awbtn {
@@ -301,3 +307,5 @@ fieldset.awradio.awbtn-group {
 .awbtn-success.active {
 	background-color: #408140 \9;
 }
+
+

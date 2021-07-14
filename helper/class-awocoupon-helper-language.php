@@ -7,7 +7,7 @@
  * @Website : http://awodev.com
  **/
 
-if ( ! defined( 'ABSPATH' ) ) {
+if ( ! defined( '_AWO_' ) ) {
 	exit;
 }
 
@@ -82,10 +82,7 @@ class AwoCoupon_Helper_Language {
 				}
 
 				$content = isset( $data[ $language->locale ]->{$field} ) ? $data[ $language->locale ]->{$field} : '';
-				ob_start();
-				wp_editor( $content, 'idlang_' . $language->locale . '_' . ( isset( $params['id'] ) ? $params['id'] : $name ), $settings );
-				$r .= ob_get_contents();
-				ob_end_clean();
+				$r .= AC()->helper->get_editor( $content, 'idlang_' . $language->locale . '_' . ( isset( $params['id'] ) ? $params['id'] : $name ), $settings );
 			} elseif ( 'textarea' == $type ) {
 				$r .= '
 							<textarea 
@@ -133,6 +130,18 @@ class AwoCoupon_Helper_Language {
 
 	public function trx( $text ) {
 		return __( $text, 'awocoupon' );
+	}
+
+	public function __( $text ) {
+		return __( $text, 'awocoupon' );
+	}
+
+	public function _e_valid( $text ) {
+		return sprintf( AC()->lang->__( '%1$s: enter a valid value' ), $text );
+	}
+
+	public function _e_select( $text ) {
+		return sprintf( AC()->lang->__( '%1$s: make a selection' ), $text );
 	}
 
 	public function get_user_lang( $user_id = 0, $can_be_anonymous = false ) {

@@ -7,7 +7,7 @@
  * @Website : http://awodev.com
  **/
 
-if ( ! defined( 'ABSPATH' ) ) {
+if ( ! defined( '_AWO_' ) ) {
 	exit;
 }
 
@@ -258,11 +258,11 @@ class Awocoupon_Helper_Estore_Woocommerce_Helper {
 	}
 
 	public function get_manufacturers( $manu_id = null, $search = null, $limit = null, $limitstart = null, $orderby = null, $orderbydir = null ) {
-		return null;
+		return array();
 	}
 
 	public function get_vendors( $vendor_id = null, $search = null, $limit = null, $limitstart = null, $orderby = null, $orderbydir = null ) {
-		return null;
+		return array();
 	}
 
 	public function get_shippings( $shipping_id = null, $search = null, $limit = null, $limitstart = null, $orderby = null, $orderbydir = null ) {
@@ -292,12 +292,12 @@ class Awocoupon_Helper_Estore_Woocommerce_Helper {
 			foreach ( $shipping_methods as $shipping ) {
 				$select_title .= ' WHEN "' . $shipping->id . '" THEN "' . AC()->db->escape( $shipping->title ) . '" ';
 			}
-			$select_title .= ' ELSE "' . AC()->lang->trx( 'Unknown' ) . '" END ';
+			$select_title .= ' ELSE "' . AC()->lang->__( 'Unknown' ) . '" END ';
 		} else {
-			$select_title = ' "' . AC()->lang->trx( 'Unknown' ) . '" ';
+			$select_title = ' "' . AC()->lang->__( 'Unknown' ) . '" ';
 		}
 
-		$sql = 'SELECT SQL_CALC_FOUND_ROWS s.instance_id AS id, CONCAT(IFNULL(z.zone_name,"' . AC()->db->escape( AC()->lang->trx( 'Rest of the World' ) ) . '")," - ", ' . $select_title . ') AS label
+		$sql = 'SELECT SQL_CALC_FOUND_ROWS s.instance_id AS id, CONCAT(IFNULL(z.zone_name,"' . AC()->db->escape( AC()->lang->__( 'Rest of the World' ) ) . '")," - ", ' . $select_title . ') AS label
 				  FROM #__woocommerce_shipping_zone_methods s
 				  LEFT JOIN #__woocommerce_shipping_zones z ON z.zone_id=s.zone_id
 				 WHERE s.is_enabled=1
@@ -507,131 +507,92 @@ class Awocoupon_Helper_Estore_Woocommerce_Helper {
 		return get_site_url();
 	}
 
-}
-
-
-
-/*
-public function getAwoUser( $coupon_id, $order_by = null ) {
-	return AC()->db->get_objectlist( '
-			SELECT a.coupon_id,a.asset_id AS user_id,u.display_name as user_name
-			  FROM #__awocoupon_asset a
-			  JOIN #__users u ON u.id=a.asset_id
-			 WHERE a.coupon_id IN (' . AC()->helper->scrubids( $coupon_id ) . ') and a.asset_key=0 AND a.asset_type="user"
-			 ' . ( ! empty( $order_by ) ? $order_by : '' )
-	);
-}
-
-public function getAwoShopperGroup( $coupon_id, $order_by = null ) {
-	if ( ! is_plugin_active( 'groups/groups.php' ) ) {
-		return null;
+	public function get_itemsperpage() {
+		return apply_filters( 'woocommerce_api_keys_settings_items_per_page', 10 );
 	}
 
-	return AC()->db->get_objectlist( '
-			SELECT a.coupon_id,a.asset_id as user_id,u.name as user_name
-			  FROM #__awocoupon_asset a
-			  JOIN #__groups_group u ON u.group_id=a.asset_id
-			 WHERE a.coupon_id IN (' . AC()->helper->scrubids( $coupon_id ) . ') AND a.asset_key=0 AND a.asset_type="usergroup"
-			 ' . ( ! empty( $order_by ) ? $order_by : '' )
-	);
-}
-
-public function getAwoItem( $table, $coupon_id,$order_by = null ) {
-	if($table!='1' && $table!='2') return;
-	$coupon_ids = AC()->helper->scrubids($coupon_id);
-
-	if(!function_exists('is_plugin_active')) require( ABSPATH . 'wp-admin/includes/plugin.php' );
-	$is_group = is_plugin_active( 'groups/groups.php' ) ? true : false;
-
-	$sql = 'SELECT a.coupon_id,a.asset_id,a.asset_type,a.count,CONVERT(b.post_title USING utf8) AS asset_name,a.order_by
-			  FROM #__awocoupon_asset'.$table.' a
-			  JOIN #__posts b ON b.ID=a.asset_id AND b.post_type="product"
-			 WHERE a.asset_type="product" AND a.coupon_id IN (' . $coupon_ids . ')
-							UNION
-			SELECT a.coupon_id,a.asset_id,a.asset_type,a.count,CONVERT(b.name USING utf8) AS asset_name,a.order_by
-			  FROM #__awocoupon_asset'.$table.' a
-			  JOIN #__terms b ON b.term_id=a.asset_id
-			  JOIN #__term_taxonomy c ON c.term_id=b.term_id AND c.taxonomy="product_cat"
-			 WHERE a.asset_type="category" AND a.coupon_id IN (' . $coupon_ids . ')
-							UNION
-			SELECT a.coupon_id,a.asset_id,a.asset_type,a.count,CONVERT(b.option_value USING utf8) AS asset_name,a.order_by
-			  FROM #__awocoupon_asset'.$table.' a
-			  JOIN #__options b ON b.option_name=a.asset_id
-			 WHERE a.asset_type="shipping" AND a.coupon_id IN (' . $coupon_ids . ')
-							UNION
-			 SELECT a.coupon_id,a.asset_id,a.asset_type,a.count,CONVERT(b.coupon_code USING utf8) AS asset_name,a.order_by
-			  FROM #__awocoupon_asset'.$table.' a
-			  JOIN #__awocoupon b ON b.id=a.asset_id
-			 WHERE a.asset_type="coupon" AND a.coupon_id IN (' . $coupon_ids . ')
-							UNION
-			 SELECT a.coupon_id,a.asset_id,a.asset_type,a.count,CONVERT(b.display_name USING utf8) AS asset_name,a.order_by
-			  FROM #__awocoupon_asset'.$table.' a
-			  JOIN #__users b ON b.id=a.asset_id
-			 WHERE a.asset_type="user" AND a.coupon_id IN (' . $coupon_ids . ')
-		'.($is_group ? '
-							UNION
-			 SELECT a.coupon_id,a.asset_id,a.asset_type,a.count,CONVERT(b.name USING utf8) AS asset_name,a.order_by
-			  FROM #__awocoupon_asset'.$table.' a
-			  JOIN #__groups_group b ON b.group_id=a.asset_id
-			 WHERE a.asset_type="usergroup" AND a.coupon_id IN (' . $coupon_ids . ')
-		' : '').'
-			 ORDER BY  '.(!empty($order_by) ? $order_by : 'order_by');
-	$rtn = AC()->db->get_objectlist($sql);
-	foreach($rtn as $k=>$row) {
-		if($row->asset_type!='shipping') continue;
-		$unpack = unserialize($row->asset_name);
-		$rtn[$k]->asset_name = $unpack['title'];
-	}
-	return $rtn;
-}
-public function getCouponCountryState($coupon_id,$order_by=null) {
-	include_once( AWOCOUPON_DIR . '/../woocommerce/includes/class-wc-countries.php' ); // Defines countries and states
-	$class                           = new WC_Countries(); // Countries class
-
-	$countrylist = $statelist = array();
-	$coupon_ids = AC()->helper->scrubids($coupon_id);
-
-	$countrylist = AC()->db->get_objectlist('
-		SELECT a.coupon_id,a.asset_id,"" AS asset_name,a.order_by FROM #__awocoupon_asset a WHERE a.asset_key=0 AND a.asset_type="country" AND a.coupon_id IN (' . $coupon_ids . ')
-	','asset_id');
-	if(!empty($countrylist)) {
-		$countries = $class->get_countries();
-		foreach($countrylist as $k=>$item) {
-			if(!isset($countries[$item->asset_id])) continue;
-			$countrylist[$k]->asset_name = $countries[$item->asset_id];
+	/**
+	 * Get session
+	 *
+	 * @param string $group group.
+	 * @param string $key key.
+	 * @param mixed  $default return if nothing else.
+	 **/
+	public function get_session( $group, $key, $default ) {
+		if ( ! function_exists( 'is_plugin_active' ) ) {
+			require( ABSPATH . 'wp-admin/includes/plugin.php' );
 		}
-	}
-	$statelist = AC()->db->get_objectlist('
-			SELECT a.coupon_id,a.asset_id,"" AS asset_name,a.order_by FROM #__awocoupon_asset a WHERE a.asset_key=0 AND a.asset_type="countrystate" AND a.coupon_id IN (' . $coupon_ids . ')
-	','asset_id');
-	if(!empty($statelist)) {
-		$states = $class->get_states();
-		foreach($statelist as $k=>$item) {
-			list($ckey, $skey) = explode('-', $item->asset_id);
-			if(!isset($countrylist[$ckey])) {
-				unset($statelist[$k]);
-				continue;
+		if ( ! is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
+			$result = activate_plugin( 'woocommerce/woocommerce.php' );
+			if ( is_wp_error( $result ) ) {
+				return;
 			}
-
-			if(!isset($states[$ckey])) continue;
-			if(!isset($states[$ckey][$skey])) continue;
-			$statelist[$k]->asset_name = $states[$ckey][$skey];
 		}
-	}
-	return array($countrylist,$statelist);
-}
-public function getCouponPaymentMethod($coupon_id) {
-
-	$items = AC()->db->get_objectlist('
-		SELECT a.coupon_id,a.asset_id,"" AS asset_name,a.order_by FROM #__awocoupon_asset a WHERE a.asset_key=0 AND a.asset_type="paymentmethod" AND a.coupon_id IN ('.AC()->helper->scrubids($coupon_id).')
-	', 'asset_id');
-	if(!empty($items)) {
-		$methods = $this->get_paymentmethods();
-		foreach($items as $k=>$item) {
-			if(!isset($methods[$item->asset_id])) continue;
-			$items[$k]->asset_name = $methods[$item->asset_id]->title;
+		$session_class = apply_filters( 'woocommerce_session_handler', 'WC_Session_Handler' );
+		if ( is_null( WC()->session ) || ! WC()->session instanceof $session_class ) {
+			$session = new $session_class();
+			$session->init();
 		}
+		else {
+			$session = WC()->session;
+		}
+		return $session->get( 'awocoupon_' . $group . '_' . $key, $default );
 	}
-	return $items;
+
+	/**
+	 * Set session
+	 *
+	 * @param string $group group.
+	 * @param string $key key.
+	 * @param mixed  $value val.
+	 **/
+	public function set_session( $group, $key, $value ) {
+		if ( ! function_exists( 'is_plugin_active' ) ) {
+			require( ABSPATH . 'wp-admin/includes/plugin.php' );
+		}
+		if ( ! is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
+			$result = activate_plugin( 'woocommerce/woocommerce.php' );
+			if ( is_wp_error( $result ) ) {
+				return;
+			}
+		}
+		$session_class = apply_filters( 'woocommerce_session_handler', 'WC_Session_Handler' );
+		if ( is_null( WC()->session ) || ! WC()->session instanceof $session_class ) {
+			$session = new $session_class();
+			$session->init();
+		}
+		else {
+			$session = WC()->session;
+		}
+		return $session->set( 'awocoupon_' . $group . '_' . $key, $value );
+	}
+
+	/**
+	 * Reset session
+	 *
+	 * @param string $group group.
+	 * @param string $key key.
+	 **/
+	public function reset_session( $group, $key ) {
+		if ( ! function_exists( 'is_plugin_active' ) ) {
+			require( ABSPATH . 'wp-admin/includes/plugin.php' );
+		}
+		if ( ! is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
+			$result = activate_plugin( 'woocommerce/woocommerce.php' );
+			if ( is_wp_error( $result ) ) {
+				return;
+			}
+		}
+		$session_class = apply_filters( 'woocommerce_session_handler', 'WC_Session_Handler' );
+		if ( is_null( WC()->session ) || ! WC()->session instanceof $session_class ) {
+			$session = new $session_class();
+			$session->init();
+		}
+		else {
+			$session = WC()->session;
+		}
+		unset( $session->{ 'awocoupon_' . $group . '_' . $key } );
+	}
+
 }
-*/
+

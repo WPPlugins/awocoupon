@@ -7,7 +7,7 @@
  * @Website : http://awodev.com
  **/
 
-if ( ! defined( 'ABSPATH' ) ) {
+if ( ! defined( '_AWO_' ) ) {
 	exit;
 }
 
@@ -32,26 +32,26 @@ var base_url = "<?php echo AC()->ajax_url(); ?>";
 var is_negative_coupon_value = <?php echo 1 == $data->allow_negative_value ? 'true' : 'false'; ?>;
 
 
-var str_add = '<?php echo addslashes( AC()->lang->trx( 'Add' ) ); ?>';
-var str_coupons = '<?php echo addslashes( AC()->lang->trx( 'Coupons' ) ); ?>';
-var str_product = '<?php echo addslashes( AC()->lang->trx( 'Product' ) ); ?>';
-var str_shipping = '<?php echo addslashes( AC()->lang->trx( 'Shipping' ) ); ?>';
-var str_name = '<?php echo addslashes( AC()->lang->trx( 'Name' ) ); ?>';
-var str_asset = '<?php echo addslashes( AC()->lang->trx( 'Asset' ) ); ?>';
-var str_pq_displaynum = '<?php echo addslashes( AC()->lang->trx( 'Display #' ) ); ?>';
-var str_shipping_module = '<?php echo addslashes( AC()->lang->trx( 'Shipping Module' ) ); ?>';
-var str_last_name = '<?php echo addslashes( AC()->lang->trx( 'Last Name' ) ); ?>';
-var str_first_name = '<?php echo addslashes( AC()->lang->trx( 'First Name' ) ); ?>';
-var str_username = '<?php echo addslashes( AC()->lang->trx( 'Username' ) ); ?>';
+var str_add = '<?php echo addslashes( AC()->lang->__( 'Add' ) ); ?>';
+var str_coupons = '<?php echo addslashes( AC()->lang->__( 'Coupons' ) ); ?>';
+var str_product = '<?php echo addslashes( AC()->lang->__( 'Product' ) ); ?>';
+var str_shipping = '<?php echo addslashes( AC()->lang->__( 'Shipping' ) ); ?>';
+var str_name = '<?php echo addslashes( AC()->lang->__( 'Name' ) ); ?>';
+var str_asset = '<?php echo addslashes( AC()->lang->__( 'Asset' ) ); ?>';
+var str_pq_displaynum = '<?php echo addslashes( AC()->lang->__( 'Display #' ) ); ?>';
+var str_shipping_module = '<?php echo addslashes( AC()->lang->__( 'Shipping Module' ) ); ?>';
+var str_last_name = '<?php echo addslashes( AC()->lang->__( 'Last Name' ) ); ?>';
+var str_first_name = '<?php echo addslashes( AC()->lang->__( 'First Name' ) ); ?>';
+var str_username = '<?php echo addslashes( AC()->lang->__( 'Username' ) ); ?>';
 var str_assetlist = {
-	product: '<?php echo addslashes( AC()->lang->trx( 'Product' ) ); ?>',
-	category: '<?php echo addslashes( AC()->lang->trx( 'Category' ) ); ?>',
-	coupon: '<?php echo addslashes( AC()->lang->trx( 'Coupon' ) ); ?>',
-	vendor: '<?php echo addslashes( AC()->lang->trx( 'Vendor' ) ); ?>',
-	manufacturer: '<?php echo addslashes( AC()->lang->trx( 'manufacturer' ) ); ?>'
+	product: '<?php echo addslashes( AC()->lang->__( 'Product' ) ); ?>',
+	category: '<?php echo addslashes( AC()->lang->__( 'Category' ) ); ?>',
+	coupon: '<?php echo addslashes( AC()->lang->__( 'Coupon' ) ); ?>',
+	vendor: '<?php echo addslashes( AC()->lang->__( 'Vendor' ) ); ?>',
+	manufacturer: '<?php echo addslashes( AC()->lang->__( 'manufacturer' ) ); ?>'
 };
-var str_include = '<?php echo addslashes( AC()->lang->trx( 'Include' ) ); ?>';
-var str_exclude = '<?php echo addslashes( AC()->lang->trx( 'Exclude' ) ); ?>';
+var str_include = '<?php echo addslashes( AC()->lang->__( 'Include' ) ); ?>';
+var str_exclude = '<?php echo addslashes( AC()->lang->__( 'Exclude' ) ); ?>';
 
 
 
@@ -69,7 +69,7 @@ jQuery(document).ready(function() {
 			jQuery("#e12")
 				.select2({
 					tags: opts,
-					tokenSeparators: [","]
+					tokenSeparators: [',', ' ', ';']
 				})
 				<?php
 				if ( ! empty( $data->row->tags ) ) {
@@ -384,7 +384,7 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 </style>
 
 
-<div class="wrap"><h1><?php echo empty( $data->row->id ) ? AC()->lang->trx( 'Add New Coupon' ) : AC()->lang->trx( 'Edit Coupon' ); ?></h1></div>
+<div class="wrap"><h1><?php echo empty( $data->row->id ) ? AC()->lang->__( 'Add New Coupon' ) : AC()->lang->__( 'Edit Coupon' ); ?></h1></div>
 
 <?php echo AC()->helper->render_layout( 'admin.message' ); ?>
 
@@ -392,8 +392,8 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 <?php echo AC()->helper->render_layout( 'admin.form.header' ); ?>
 
 <div class="submitpanel"><span>
-	<button type="button" onclick="jQuery('#adminForm').validate();submitForm(this.form, 'apply');" class="button  button-large"><?php echo AC()->lang->trx( 'Apply' ); ?></button>
-	<button type="button" onclick="jQuery('#adminForm').validate();submitForm(this.form, 'save');" class="button button-primary button-large"><?php echo AC()->lang->trx( 'Save' ); ?></button>
+	<button type="button" onclick="jQuery('#adminForm').validate();submitForm(this.form, 'apply');" class="button  button-large"><?php echo AC()->lang->__( 'Apply' ); ?></button>
+	<button type="button" onclick="jQuery('#adminForm').validate();submitForm(this.form, 'save');" class="button button-primary button-large"><?php echo AC()->lang->__( 'Save' ); ?></button>
 </span><div class="clear"></div></div>
 
 
@@ -404,36 +404,36 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 			<ul class="nav2 hide f_coupon f_shipping" id="mysidebar"  >
 				<li id="li_section_coupon_details" class="hide f_coupon f_shipping">
 					<a class="section_link" href="#section_coupon_details" data-section="section_coupon_details">
-						<?php echo AC()->lang->trx( 'Coupon Details' ); ?>
+						<?php echo AC()->lang->__( 'Coupon Details' ); ?>
 					</a>
 				</li>
 				<li id="li_section_optionals" class="hide f_coupon f_shipping">
 					<a class="section_link" href="#section_optionals" data-section="section_optionals">
-						<?php echo AC()->lang->trx( 'Optional Fields' ); ?>
+						<?php echo AC()->lang->__( 'Optional Fields' ); ?>
 					</a>
 				</li>
 
 				<li id="li_section_assets0" class="hide f_coupon f_shipping">
 					<a class="section_link" href="#section_assets0" data-section="section_assets0">
-						<?php echo AC()->lang->trx( 'Product' ); ?>
+						<?php echo AC()->lang->__( 'Product' ); ?>
 					</a>
 				</li>
 				
 				<li id="li_section_shipping" class="hide f_shipping">
 					<a class="section_link" href="#section_shipping" data-section="section_shipping">
-						<?php echo AC()->lang->trx( 'Shipping' ); ?>
+						<?php echo AC()->lang->__( 'Shipping' ); ?>
 					</a>
 				</li>
 				
 				<li id="li_section_otherrestrictions" class="hide f_coupon f_shipping">
 					<a class="section_link" href="#section_otherrestrictions" data-section="section_otherrestrictions">
-						<?php echo AC()->lang->trx( 'Other Restrictions' ); ?>
+						<?php echo AC()->lang->__( 'Other Restrictions' ); ?>
 					</a>
 				</li>
 
 				<li id="li_section_administration" class="hide f_coupon f_shipping">
 					<a class="section_link" href="#section_administration" data-section="section_administration">
-						<?php echo AC()->lang->trx( 'Administration' ); ?>
+						<?php echo AC()->lang->__( 'Administration' ); ?>
 					</a>
 				</li>
 
@@ -472,18 +472,18 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 
 	<div id="section_coupon_details" class="major_section hide f_coupon f_shipping">
 		<fieldset class="adminform">
-			<legend><?php echo AC()->lang->trx( 'Coupon Details' ); ?></legend>
+			<legend><?php echo AC()->lang->__( 'Coupon Details' ); ?></legend>
 		
 			<div class="aw-row hide f_coupon f_shipping">
-				<div class="aw-label"><label><?php echo AC()->lang->trx( 'Coupon Code' ); ?></label></div>
+				<div class="aw-label"><label><?php echo AC()->lang->__( 'Coupon Code' ); ?></label></div>
 				<div class="aw-input">
 					<input class="inputbox" type="text" name="coupon_code" maxlength="255" value="<?php echo $data->row->coupon_code; ?>" />
-					<button type="button" onclick="generate_code('<?php echo AWOCOUPON_ESTORE; ?>')"><?php echo AC()->lang->trx( 'Generate Code' ); ?></button>
+					<button type="button" onclick="generate_code('<?php echo AWOCOUPON_ESTORE; ?>')"><?php echo AC()->lang->__( 'Generate Code' ); ?></button>
 				</div>
 			</div>
 
 			<div class="aw-row hide f_coupon f_shipping">
-				<div class="aw-label"><label><?php echo AC()->lang->trx( 'State' ); ?></label></div>
+				<div class="aw-label"><label><?php echo AC()->lang->__( 'State' ); ?></label></div>
 				<div class="aw-input">
 					<select name="state">
 						<?php
@@ -496,7 +496,7 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 			</div>
 
 			<div class="aw-row hide f_coupon f_shipping">
-				<div class="aw-label"><label><?php echo AC()->lang->trx( 'Start Date' ); ?></label></div>
+				<div class="aw-label"><label><?php echo AC()->lang->__( 'Start Date' ); ?></label></div>
 				<div class="aw-input">
 					<input type="date" id="startdate_date" name="startdate_date" value="<?php echo $data->row->startdate_date; ?>" placeholder="YYYY-MM-DD" maxlength="10"/>
 					<input type="text" name="startdate_time" size="1" class="inputbox" style="width:75px;" maxlength="8" value="<?php echo $data->row->startdate_time; ?>" placeholder="hh:mm:ss"  />
@@ -504,7 +504,7 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 			</div>
 
 			<div class="aw-row hide f_coupon f_shipping">
-				<div class="aw-label"><label><?php echo AC()->lang->trx( 'Expiration' ); ?></label></div>
+				<div class="aw-label"><label><?php echo AC()->lang->__( 'Expiration' ); ?></label></div>
 				<div class="aw-input">
 					<input type="date" id="expiration_date" name="expiration_date" value="<?php echo $data->row->expiration_date; ?>" placeholder="YYYY-MM-DD" maxlength="10"/>
 					<input type="text" name="expiration_time" size="1" class="inputbox" maxlength="8" value="<?php echo $data->row->expiration_time; ?>" style="width:75px;" placeholder="hh:mm:ss"  />
@@ -512,7 +512,7 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 			</div>
 
 			<div class="aw-row hide f_coupon f_shipping">
-				<div class="aw-label"><label><?php echo AC()->lang->trx( 'Value' ); ?></label></div>
+				<div class="aw-label"><label><?php echo AC()->lang->__( 'Value' ); ?></label></div>
 				<div class="aw-input">
 					<span class="aw-row hide f_coupon f_shipping" style="vertical-align:top;display:inline-block;">
 						<select name="coupon_value_type" onchange="couponvalue_type_change();">
@@ -545,7 +545,7 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 			</div>
 
 			<div class="aw-row hide f_coupon f_shipping">
-				<div class="aw-label"><label><?php echo AC()->lang->trx( 'Maximum Discount Amount' ); ?></label></div>
+				<div class="aw-label"><label><?php echo AC()->lang->__( 'Maximum Discount Amount' ); ?></label></div>
 				<div class="aw-input">
 					<input class="inputbox" type="text" name="max_discount_amt" maxlength="255" value="<?php echo $data->row->max_discount_amt; ?>" />
 				</div>
@@ -556,10 +556,10 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 
 	<div id="section_optionals" class="major_section hide f_coupon f_shipping">
 		<fieldset  class="adminform">
-		<legend><?php echo AC()->lang->trx( 'Optional Fields' ); ?></legend>
+		<legend><?php echo AC()->lang->__( 'Optional Fields' ); ?></legend>
 
 			<div class="aw-row hide f_coupon f_shipping">
-				<div class="aw-label"><label for="id_checkbox_exclusive"><?php echo AC()->lang->trx( 'Individual use only' ); ?></label></div>
+				<div class="aw-label"><label for="id_checkbox_exclusive"><?php echo AC()->lang->__( 'Individual use only' ); ?></label></div>
 				<div class="aw-input">
 					<input class="inputbox" type="checkbox" name="exclusive" value="1" <?php echo 1 == $data->row->exclusive ? 'CHECKED' : ''; ?> id="id_checkbox_exclusive" />
 				</div>
@@ -567,7 +567,7 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 
 			<div class="aw-row hide f_coupon f_shipping">
 				<div class="aw-label">
-					<label><?php echo AC()->lang->trx( 'Number of Uses Total' ); ?></label>
+					<label><?php echo AC()->lang->__( 'Number of Uses Total' ); ?></label>
 				</div>
 				<div class="aw-input">
 					<input class="inputbox" type="text" name="num_of_uses_total" maxlength="255" value="<?php echo $data->row->num_of_uses_total; ?>" />
@@ -576,7 +576,7 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 
 			<div class="aw-row hide f_coupon f_shipping">
 				<div class="aw-label">
-					<label><?php echo AC()->lang->trx( 'Number of Uses per Customer' ); ?></label>
+					<label><?php echo AC()->lang->__( 'Number of Uses per Customer' ); ?></label>
 				</div>
 				<div class="aw-input">
 					<input class="inputbox" type="text" name="num_of_uses_customer" maxlength="255" value="<?php echo $data->row->num_of_uses_customer; ?>" />
@@ -584,7 +584,7 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 			</div>
 
 			<div class="aw-row hide f_coupon f_shipping">
-				<div class="aw-label"><label><?php echo AC()->lang->trx( 'Minimum Value' ); ?></label></div>
+				<div class="aw-label"><label><?php echo AC()->lang->__( 'Minimum Value' ); ?></label></div>
 				<div class="aw-input">
 					<input class="inputbox" type="text" name="min_value" maxlength="255" value="<?php echo $data->row->min_value; ?>" />
 					<select name="min_value_type">
@@ -598,7 +598,7 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 			</div>
 
 			<div class="aw-row hide f_coupon f_shipping">
-				<div class="aw-label"><label><?php echo AC()->lang->trx( 'Minimum Product Quantity' ); ?></label></div>
+				<div class="aw-label"><label><?php echo AC()->lang->__( 'Minimum Product Quantity' ); ?></label></div>
 				<div class="aw-input">
 					<input class="inputbox" type="text" name="min_qty" maxlength="255" value="<?php echo $data->row->min_qty; ?>" />
 					<select name="min_qty_type">
@@ -612,14 +612,14 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 			</div>
 
 			<!--<div class="aw-row hide f_coupon">
-				<div class="aw-label"><label for="id_checkbox_excludespecial"><?php echo AC()->lang->trx( 'Exclude Products on Special' ); ?></label></div>
+				<div class="aw-label"><label for="id_checkbox_excludespecial"><?php echo AC()->lang->__( 'Exclude Products on Special' ); ?></label></div>
 				<div class="aw-input">
 					<input class="inputbox" type="checkbox" name="exclude_special" value="1" <?php echo 1 == $data->row->exclude_special ? 'CHECKED' : ''; ?> id="id_checkbox_excludespecial" />
 				</div>
 			</div>-->
 
 			<div class="aw-row hide f_coupon">
-				<div class="aw-label"><label for="id_checkbox_excludediscounted"><?php echo AC()->lang->trx( 'Exclude Discounted Products' ); ?></label></div>
+				<div class="aw-label"><label for="id_checkbox_excludediscounted"><?php echo AC()->lang->__( 'Exclude Discounted Products' ); ?></label></div>
 				<div class="aw-input">
 					<input class="inputbox" type="checkbox" name="exclude_discounted" value="1" <?php echo 1 == $data->row->exclude_discounted ? 'CHECKED' : ''; ?> id="id_checkbox_excludediscounted" />
 				</div>
@@ -630,10 +630,10 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 
 	<div id="section_assets0"		class="major_section hide f_coupon f_shipping">
 		<fieldset  class="adminform" >
-		<legend><?php echo AC()->lang->trx( 'Product' ); ?></legend>
+		<legend><?php echo AC()->lang->__( 'Product' ); ?></legend>
 
 			<div class="aw-row hide f_coupon f_shipping">
-				<div class="aw-label"><label><?php echo AC()->lang->trx( 'Discount Type' ); ?></label></div>
+				<div class="aw-label"><label><?php echo AC()->lang->__( 'Discount Type' ); ?></label></div>
 				<div class="aw-input">
 					<select name="discount_type">
 						<?php
@@ -646,32 +646,32 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 			</div>
 
 			<div class="aw-row hide f_coupon f_shipping">
-				<div class="aw-label"><label><?php echo AC()->lang->trx( 'Type' ); ?></label></div>
+				<div class="aw-label"><label><?php echo AC()->lang->__( 'Type' ); ?></label></div>
 				<div class="aw-input">
 					<select name="asset0_function_type" onchange="asset_type_change(0, true);">
 						<option value=""></option>
-						<option value="product"><?php echo AC()->lang->trx( 'Product' ); ?></option>
-						<option value="category"><?php echo AC()->lang->trx( 'Category' ); ?></option>
+						<option value="product"><?php echo AC()->lang->__( 'Product' ); ?></option>
+						<option value="category"><?php echo AC()->lang->__( 'Category' ); ?></option>
 						<?php
-						/*<option value="manufacturer" <?php if($data->row->asset0_function_type == 'manufacturer') echo 'SELECTED'; ?>><?php echo AC()->lang->trx('Manufacturer'); ?></option>
-						<option value="vendor" <?php if($data->row->asset0_function_type == 'vendor') echo 'SELECTED'; ?>><?php echo AC()->lang->trx('Vendor'); ?></option>*/
+						/*<option value="manufacturer" <?php if($data->row->asset0_function_type == 'manufacturer') echo 'SELECTED'; ?>><?php echo AC()->lang->__('Manufacturer'); ?></option>
+						<option value="vendor" <?php if($data->row->asset0_function_type == 'vendor') echo 'SELECTED'; ?>><?php echo AC()->lang->__('Vendor'); ?></option>*/
 						?>
 					</select>
 				</div>
 			</div>
 			<div class="aw-row hide f_coupon f_shipping">
-				<div class="aw-label"><label><?php echo AC()->lang->trx( 'Mode' ); ?></label></div>
+				<div class="aw-label"><label><?php echo AC()->lang->__( 'Mode' ); ?></label></div>
 				<div class="aw-input">
 					<div class="awcontrols hide aw-asset0-row f_asset0_product">
 						<span class="awradio awbtn-group awbtn-group-yesno" >
 							<input type="radio" class="no_jv_ignore" id="asset_0_product_mode_rd_include" name="asset[0][rows][product][mode]" value="include"
 								onclick="jQuery('.aw-asset0-item-product-row').hide(); jQuery('.f_asset0_item_product_include').show()"
 								<?php echo empty( $data->row->asset[0]->rows->product->mode ) || 'include' == $data->row->asset[0]->rows->product->mode ? 'checked="checked"' : ''; ?> />
-							<label for="asset_0_product_mode_rd_include" ><?php echo AC()->lang->trx( 'Include' ); ?></label>
+							<label for="asset_0_product_mode_rd_include" ><?php echo AC()->lang->__( 'Include' ); ?></label>
 							<input type="radio" class="no_jv_ignore" id="asset_0_product_mode_rd_exclude" name="asset[0][rows][product][mode]" value="exclude" 
 								onclick="jQuery('.aw-asset0-item-product-row').hide(); jQuery('.f_asset0_item_product_exclude').show()"
 								<?php echo ! empty( $data->row->asset[0]->rows->product->mode ) && 'exclude' == $data->row->asset[0]->rows->product->mode ? 'checked="checked"' : ''; ?> />
-							<label for="asset_0_product_mode_rd_exclude" ><?php echo AC()->lang->trx( 'Exclude' ); ?></label>
+							<label for="asset_0_product_mode_rd_exclude" ><?php echo AC()->lang->__( 'Exclude' ); ?></label>
 						</span>
 					</div>
 					<div class="awcontrols hide aw-asset0-row f_asset0_category">
@@ -679,11 +679,11 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 							<input type="radio" class="no_jv_ignore" id="asset_0_category_mode_rd_include" name="asset[0][rows][category][mode]" value="include"
 								onclick="jQuery('.aw-asset0-item-category-row').hide(); jQuery('.f_asset0_item_category_include').show()"
 								<?php echo empty( $data->row->asset[0]->rows->category->mode ) || 'include' == $data->row->asset[0]->rows->category->mode ? 'checked="checked"' : ''; ?> />
-							<label for="asset_0_category_mode_rd_include" ><?php echo AC()->lang->trx( 'Include' ); ?></label>
+							<label for="asset_0_category_mode_rd_include" ><?php echo AC()->lang->__( 'Include' ); ?></label>
 							<input type="radio" class="no_jv_ignore" id="asset_0_category_mode_rd_exclude" name="asset[0][rows][category][mode]" value="exclude"
 								onclick="jQuery('.aw-asset0-item-category-row').hide(); jQuery('.f_asset0_item_category_exclude').show()"
 								<?php echo ! empty( $data->row->asset[0]->rows->category->mode ) && 'exclude' == $data->row->asset[0]->rows->category->mode ? 'checked="checked"' : ''; ?> />
-							<label for="asset_0_category_mode_rd_exclude" ><?php echo AC()->lang->trx( 'Exclude' ); ?></label>
+							<label for="asset_0_category_mode_rd_exclude" ><?php echo AC()->lang->__( 'Exclude' ); ?></label>
 						</span>
 					</div>
 				</div>
@@ -703,20 +703,20 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 						</div>
 						<div class="aw-input">
 							<div id="div_asset0_simple_table">
-								<span style="width:70px;display:inline-block;"><?php echo AC()->lang->trx( 'Search' ); ?>:</span>
+								<span style="width:70px;display:inline-block;"><?php echo AC()->lang->__( 'Search' ); ?>:</span>
 								<input class="inputbox" type="text" id="asset0_search" name="asset0_name" size="60" maxlength="255" value="" />
 								<input type="hidden" name="asset0_id" value="" />
-								<button id="btn_asset0_search" type="button" onclick="dd_itemselectf_v3('0'); return false;"><?php echo AC()->lang->trx( 'Add' ); ?></button>
+								<button id="btn_asset0_search" type="button" onclick="dd_itemselectf_v3('0'); return false;"><?php echo AC()->lang->__( 'Add' ); ?></button>
 							</div>
 
 							<div id="div_asset0_advanced_table" class="hide">
 								<div>
-									<span style="width:70px;display:inline-block;"><?php echo AC()->lang->trx( 'Search' ); ?>:</span>
+									<span style="width:70px;display:inline-block;"><?php echo AC()->lang->__( 'Search' ); ?>:</span>
 									<input type="text" id="asset0_search_txt" size="60" onkeyup="dd_searchg('asset0')">
-									<button onclick="dd_itemselectg_v3('0'); return false;"><?php echo AC()->lang->trx( 'Add' ); ?></button>
+									<button onclick="dd_itemselectg_v3('0'); return false;"><?php echo AC()->lang->__( 'Add' ); ?></button>
 								</div>
 								<select name="_asset0list" MULTIPLE class="inputbox noselect2" size="2" style="width:100%; height:160px;" ondblclick="dd_itemselectg_v3('0')"></select>
-								<div style="color:#777777;"><i><?php echo AC()->lang->trx( 'Ctrl/Shift Key' ); ?></i></div>
+								<div style="color:#777777;"><i><?php echo AC()->lang->__( 'Ctrl/Shift Key' ); ?></i></div>
 								<br />
 							</div>
 
@@ -725,19 +725,19 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 									<table id="asset0_search_grid_table" class="display" cellspacing="0" width="100%">
 									 <thead>
 										<tr>
-											<th><?php echo AC()->lang->trx( 'ID' ); ?></th>
-											<th><?php echo AC()->lang->trx( 'Name' ); ?></th>
+											<th><?php echo AC()->lang->__( 'ID' ); ?></th>
+											<th><?php echo AC()->lang->__( 'Name' ); ?></th>
 										</tr>
 									</thead>
 									 <tfoot>
 										<tr>
-											<th><?php echo AC()->lang->trx( 'ID' ); ?></th>
-											<th><?php echo AC()->lang->trx( 'Name' ); ?></th>
+											<th><?php echo AC()->lang->__( 'ID' ); ?></th>
+											<th><?php echo AC()->lang->__( 'Name' ); ?></th>
 										</tr>
 									</tfoot>
 									</table>
 								</div>
-								<div style="color:#777777;"><i><?php echo AC()->lang->trx( 'Ctrl/Shift Key' ); ?></i></div>
+								<div style="color:#777777;"><i><?php echo AC()->lang->__( 'Ctrl/Shift Key' ); ?></i></div>
 								<br />
 							</div>
 
@@ -745,10 +745,10 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 								<table id="tbl_assets0" class="adminlist wp-list-table tableinne widefat striped posts" cellspacing="1">
 								<thead><tr>
 									<th width="1">&nbsp;</th>
-									<th width="1"><?php echo AC()->lang->trx( 'ID' ); ?></th>
-									<th><?php echo AC()->lang->trx( 'Type' ); ?></th>
-									<th width="1"><?php echo AC()->lang->trx( 'Mode' ); ?></th>
-									<th><?php echo AC()->lang->trx( 'Name' ); ?></th>
+									<th width="1"><?php echo AC()->lang->__( 'ID' ); ?></th>
+									<th><?php echo AC()->lang->__( 'Type' ); ?></th>
+									<th width="1"><?php echo AC()->lang->__( 'Mode' ); ?></th>
+									<th><?php echo AC()->lang->__( 'Name' ); ?></th>
 								</tr></thead>
 								<tbody>
 								<?php
@@ -773,8 +773,8 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 										<td><?php echo $row->asset_id; ?></td>
 										<td><?php echo AC()->helper->vars( 'asset_type', $asset_type ); ?></td>
 										<td>
-											<label class="awbtn active awbtn-success  aw-asset0-item-<?php echo $asset_type; ?>-row f_asset0_item_<?php echo $asset_type; ?>_include <?php echo empty( $row1->mode ) || 'include' == $row1->mode ? '' : 'hide'; ?>"><?php echo AC()->lang->trx( 'Include' ); ?></label>
-											<label class="awbtn active awbtn-danger   aw-asset0-item-<?php echo $asset_type; ?>-row f_asset0_item_<?php echo $asset_type; ?>_exclude <?php echo isset( $row1->mode ) && 'exclude' != $row1->mode ? 'hide' : ''; ?>"><?php echo AC()->lang->trx( 'Exclude' ); ?></label>
+											<label class="awbtn active awbtn-success  aw-asset0-item-<?php echo $asset_type; ?>-row f_asset0_item_<?php echo $asset_type; ?>_include <?php echo empty( $row1->mode ) || 'include' == $row1->mode ? '' : 'hide'; ?>"><?php echo AC()->lang->__( 'Include' ); ?></label>
+											<label class="awbtn active awbtn-danger   aw-asset0-item-<?php echo $asset_type; ?>-row f_asset0_item_<?php echo $asset_type; ?>_exclude <?php echo isset( $row1->mode ) && 'exclude' != $row1->mode ? 'hide' : ''; ?>"><?php echo AC()->lang->__( 'Exclude' ); ?></label>
 										</td>
 										<td><?php echo $row->asset_name; ?></td>
 									</tr>
@@ -798,10 +798,10 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 
 	<div id="section_shipping" class="major_section hide f_shipping ">
 		<fieldset  class="adminform">
-		<legend><?php echo AC()->lang->trx( 'Shipping' ); ?></legend>
+		<legend><?php echo AC()->lang->__( 'Shipping' ); ?></legend>
 
 			<div class="aw-row hide f_shipping">
-				<div class="aw-label"><label><?php echo AC()->lang->trx( 'Shipping' ); ?></label></div>
+				<div class="aw-label"><label><?php echo AC()->lang->__( 'Shipping' ); ?></label></div>
 				<div class="aw-input">
 					<?php $keys = empty( $data->row->asset[0]->rows->shipping->rows ) ? array() : array_keys( $data->row->asset[0]->rows->shipping->rows ); ?>
 					<select name="asset[0][rows][shipping][rows][][asset_id]" MULTIPLE style="width:100%;">
@@ -815,10 +815,10 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 						<span class="awradio awbtn-group awbtn-group-yesno" >
 							<input type="radio" id="asset_0_shipping_mode_rd_include" name="asset[0][rows][shipping][mode]" value="include" 
 								<?php echo empty( $data->row->asset[0]->rows->shipping->mode ) || 'include' == $data->row->asset[0]->rows->shipping->mode ? 'checked="checked"' : ''; ?> />
-							<label for="asset_0_shipping_mode_rd_include" ><?php echo AC()->lang->trx( 'Include' ); ?></label>
+							<label for="asset_0_shipping_mode_rd_include" ><?php echo AC()->lang->__( 'Include' ); ?></label>
 							<input type="radio" id="asset_0_shipping_mode_rd_exclude" name="asset[0][rows][shipping][mode]" value="exclude"
 								<?php echo ! empty( $data->row->asset[0]->rows->shipping->mode ) && 'exclude' == $data->row->asset[0]->rows->shipping->mode ? 'checked="checked"' : ''; ?> />
-							<label for="asset_0_shipping_mode_rd_exclude" ><?php echo AC()->lang->trx( 'Exclude' ); ?></label>
+							<label for="asset_0_shipping_mode_rd_exclude" ><?php echo AC()->lang->__( 'Exclude' ); ?></label>
 						</span>
 					</div>
 				</div>
@@ -828,10 +828,10 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 
 	<div id="section_otherrestrictions"		class="major_section hide f_coupon f_shipping">
 		<fieldset  class="adminform">
-		<legend><?php echo AC()->lang->trx( 'Other Restrictions' ); ?></legend>
+		<legend><?php echo AC()->lang->__( 'Other Restrictions' ); ?></legend>
 
 			<div class="aw-row hide f_coupon f_shipping">
-				<div class="aw-label"><label><?php echo AC()->lang->trx( 'Customer' ); ?></label></div>
+				<div class="aw-label"><label><?php echo AC()->lang->__( 'Customer' ); ?></label></div>
 				<div class="aw-input">
 					<table width="100%"><tr valign="top"><td>
 						<select name="asset[0][rows][user][rows][][asset_id]" class="js-data-couponcustomer-ajax " MULTIPLE="multiple" style="width:100%;">
@@ -850,10 +850,10 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 							<span class="awradio awbtn-group awbtn-group-yesno" >
 								<input type="radio" class="no_jv_ignore" id="user_mode_rd_include" name="asset[0][rows][user][mode]" value="include"
 									<?php echo empty( $data->row->asset[0]->rows->user->mode ) || 'include' == $data->row->asset[0]->rows->user->mode ? 'checked="checked"' : ''; ?> />
-								<label for="user_mode_rd_include" ><?php echo AC()->lang->trx( 'Include' ); ?></label>
+								<label for="user_mode_rd_include" ><?php echo AC()->lang->__( 'Include' ); ?></label>
 								<input type="radio" class="no_jv_ignore" id="user_mode_rd_exclude" name="asset[0][rows][user][mode]" value="exclude"
 									<?php echo ! empty( $data->row->asset[0]->rows->user->mode ) && 'exclude' == $data->row->asset[0]->rows->user->mode ? 'checked="checked"' : ''; ?> />
-								<label for="user_mode_rd_exclude" ><?php echo AC()->lang->trx( 'Exclude' ); ?></label>
+								<label for="user_mode_rd_exclude" ><?php echo AC()->lang->__( 'Exclude' ); ?></label>
 							</span>
 						</div>
 					</td></tr></table>
@@ -861,7 +861,7 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 			</div>
 
 			<div class="aw-row hide f_coupon f_shipping">
-				<div class="aw-label"><label><?php echo AC()->lang->trx( 'User Group' ); ?></label></div>
+				<div class="aw-label"><label><?php echo AC()->lang->__( 'User Group' ); ?></label></div>
 				<div class="aw-input">
 					<table width="100%"><tr valign="top"><td>
 						<?php $keys = empty( $data->row->asset[0]->rows->usergroup->rows ) ? array() : array_keys( $data->row->asset[0]->rows->usergroup->rows ); ?>
@@ -879,10 +879,10 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 							<span class="awradio awbtn-group awbtn-group-yesno" >
 								<input type="radio" id="asset_0_usergroup_mode_rd_include" name="asset[0][rows][usergroup][mode]" value="include"
 									<?php echo empty( $data->row->asset[0]->rows->usergroup->mode ) || 'include' == $data->row->asset[0]->rows->usergroup->mode ? 'checked="checked"' : ''; ?> />
-								<label for="asset_0_usergroup_mode_rd_include" ><?php echo AC()->lang->trx( 'Include' ); ?></label>
+								<label for="asset_0_usergroup_mode_rd_include" ><?php echo AC()->lang->__( 'Include' ); ?></label>
 								<input type="radio" id="asset_0_usergroup_mode_rd_exclude" name="asset[0][rows][usergroup][mode]" value="exclude"
 									<?php echo ! empty( $data->row->asset[0]->rows->usergroup->mode ) && 'exclude' == $data->row->asset[0]->rows->usergroup->mode ? 'checked="checked"' : ''; ?> />
-								<label for="asset_0_usergroup_mode_rd_exclude" ><?php echo AC()->lang->trx( 'Exclude' ); ?></label>
+								<label for="asset_0_usergroup_mode_rd_exclude" ><?php echo AC()->lang->__( 'Exclude' ); ?></label>
 							</span>
 						</div>
 					</td></tr></table>
@@ -891,7 +891,7 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 
 			<div class="aw-row hide f_coupon f_shipping">
 				<div class="aw-label">
-					<label><?php echo AC()->lang->trx( 'Country' ); ?></label>
+					<label><?php echo AC()->lang->__( 'Country' ); ?></label>
 				</div>
 				<div class="aw-input">
 					<?php $keys = empty( $data->row->asset[0]->rows->country->rows ) ? array() : array_keys( $data->row->asset[0]->rows->country->rows ); ?>
@@ -908,10 +908,10 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 							<span class="awradio awbtn-group awbtn-group-yesno" >
 								<input type="radio" id="asset_0_country_mode_rd_include" name="asset[0][rows][country][mode]" value="include" 
 									<?php echo empty( $data->row->asset[0]->rows->country->mode ) || 'include' == $data->row->asset[0]->rows->country->mode ? 'checked="checked"' : ''; ?> />
-								<label for="asset_0_country_mode_rd_include" ><?php echo AC()->lang->trx( 'Include' ); ?></label>
+								<label for="asset_0_country_mode_rd_include" ><?php echo AC()->lang->__( 'Include' ); ?></label>
 								<input type="radio" id="asset_0_country_mode_rd_exclude" name="asset[0][rows][country][mode]" value="exclude" 
 									<?php echo ! empty( $data->row->asset[0]->rows->country->mode ) && 'exclude' == $data->row->asset[0]->rows->country->mode ? 'checked="checked"' : ''; ?> />
-								<label for="asset_0_country_mode_rd_exclude" ><?php echo AC()->lang->trx( 'Exclude' ); ?></label>
+								<label for="asset_0_country_mode_rd_exclude" ><?php echo AC()->lang->__( 'Exclude' ); ?></label>
 							</span>
 						</div>
 					</td></tr></table>
@@ -920,7 +920,7 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 
 			<div class="aw-row hide f_coupon f_shipping">
 				<div class="aw-label">
-					<label><?php echo AC()->lang->trx( 'State/Province' ); ?></label>
+					<label><?php echo AC()->lang->__( 'State/Province' ); ?></label>
 				</div>
 				<div class="aw-input">
 					<?php $keys = empty( $data->row->asset[0]->rows->countrystate->country ) ? array() : $data->row->asset[0]->rows->countrystate->country; ?>
@@ -939,10 +939,10 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 							<span class="awradio awbtn-group awbtn-group-yesno" >
 								<input type="radio" id="asset_0_countrystate_mode_rd_include" name="asset[0][rows][countrystate][mode]" value="include" 
 									<?php echo empty( $data->row->asset[0]->rows->countrystate->mode ) || 'include' == $data->row->asset[0]->rows->countrystate->mode ? 'checked="checked"' : ''; ?> />
-								<label for="asset_0_countrystate_mode_rd_include" ><?php echo AC()->lang->trx( 'Include' ); ?></label>
+								<label for="asset_0_countrystate_mode_rd_include" ><?php echo AC()->lang->__( 'Include' ); ?></label>
 								<input type="radio" id="asset_0_countrystate_mode_rd_exclude" name="asset[0][rows][countrystate][mode]" value="exclude"
 									<?php echo ! empty( $data->row->asset[0]->rows->countrystate->mode ) && 'exclude' == $data->row->asset[0]->rows->countrystate->mode ? 'checked="checked"' : ''; ?> />
-								<label for="asset_0_countrystate_mode_rd_exclude" ><?php echo AC()->lang->trx( 'Exclude' ); ?></label>
+								<label for="asset_0_countrystate_mode_rd_exclude" ><?php echo AC()->lang->__( 'Exclude' ); ?></label>
 							</span>
 						</div>
 					</td></tr></table>
@@ -950,7 +950,7 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 			</div>
 
 			<div class="aw-row hide f_coupon f_shipping">
-				<div class="aw-label"><label><?php echo AC()->lang->trx( 'Payment Method' ); ?></label></div>
+				<div class="aw-label"><label><?php echo AC()->lang->__( 'Payment Method' ); ?></label></div>
 				<div class="aw-input">
 					<table width="100%"><tr valign="top"><td>
 						<?php $keys = empty( $data->row->asset[0]->rows->paymentmethod->rows ) ? array() : array_keys( $data->row->asset[0]->rows->paymentmethod->rows ); ?>
@@ -966,10 +966,10 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 							<span class="awradio awbtn-group awbtn-group-yesno" >
 								<input type="radio" id="asset_0_paymentmethod_mode_rd_include" name="asset[0][rows][paymentmethod][mode]" value="include"
 									<?php echo empty( $data->row->asset[0]->rows->paymentmethod->mode ) || 'include' == $data->row->asset[0]->rows->paymentmethod->mode ? 'checked="checked"' : ''; ?> />
-								<label for="asset_0_paymentmethod_mode_rd_include" ><?php echo AC()->lang->trx( 'Include' ); ?></label>
+								<label for="asset_0_paymentmethod_mode_rd_include" ><?php echo AC()->lang->__( 'Include' ); ?></label>
 								<input type="radio" id="asset_0_paymentmethod_mode_rd_exclude" name="asset[0][rows][paymentmethod][mode]" value="exclude"
 									<?php echo ! empty( $data->row->asset[0]->rows->paymentmethod->mode ) && 'exclude' == $data->row->asset[0]->rows->paymentmethod->mode ? 'checked="checked"' : ''; ?> />
-								<label for="asset_0_paymentmethod_mode_rd_exclude" ><?php echo AC()->lang->trx( 'Exclude' ); ?></label>
+								<label for="asset_0_paymentmethod_mode_rd_exclude" ><?php echo AC()->lang->__( 'Exclude' ); ?></label>
 							</span>
 						</div>
 					</td></tr></table>
@@ -980,24 +980,24 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 
 	<div id="section_administration"		class="major_section hide f_coupon f_shipping">
 		<fieldset  class="adminform">
-		<legend><?php echo AC()->lang->trx( 'Administration' ); ?></legend>
+		<legend><?php echo AC()->lang->__( 'Administration' ); ?></legend>
 
 			<div class="aw-row">
-				<div class="aw-label"><label><?php echo AC()->lang->trx( 'Tag' ); ?></label></div>
+				<div class="aw-label"><label><?php echo AC()->lang->__( 'Tag' ); ?></label></div>
 				<div class="aw-input">
 					<select multiple="true" id="e12" class="noselect2" name="tags[]" style="min-width:200px;max-width:500px;"></select>
 				</div>
 			</div>
 
 			<div class="aw-row">
-				<div class="aw-label"><label><?php echo AC()->lang->trx( 'UPC' ); ?></label></div>
+				<div class="aw-label"><label><?php echo AC()->lang->__( 'UPC' ); ?></label></div>
 				<div class="aw-input">
 					<input class="inputbox" type="text" name="upc" maxlength="255" value="<?php echo $data->row->upc; ?>" />
 				</div>
 			</div>
 
 			<div class="aw-row">
-				<div class="aw-label"><label><?php echo AC()->lang->trx( 'Admin Note' ); ?></label></div>
+				<div class="aw-label"><label><?php echo AC()->lang->__( 'Admin Note' ); ?></label></div>
 				<div class="aw-input">
 					<textarea cols="18" rows="3" name="note" style="height:60px;"><?php echo $data->row->note; ?></textarea>
 				</div>
@@ -1014,8 +1014,8 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 <input type="hidden" name="id" value="<?php echo $data->row->id; ?>" />
 
 <div class="submitpanel"><span>
-	<button type="button" onclick="submitForm(this.form, 'apply');" class="button  button-large"><?php echo AC()->lang->trx( 'Apply' ); ?></button>
-	<button type="button" onclick="submitForm(this.form, 'save');" class="button button-primary button-large"><?php echo AC()->lang->trx( 'Save' ); ?></button>
+	<button type="button" onclick="submitForm(this.form, 'apply');" class="button  button-large"><?php echo AC()->lang->__( 'Apply' ); ?></button>
+	<button type="button" onclick="submitForm(this.form, 'save');" class="button button-primary button-large"><?php echo AC()->lang->__( 'Save' ); ?></button>
 </span><div class="clear"></div></div>
 
 <?php echo AC()->helper->render_layout( 'admin.form.footer' ); ?>
@@ -1029,19 +1029,19 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 	</style>
 	<div id="___template___cumulative_template_data">
 		<table style="width:100%;">
-		<tr><td style="border-bottom:1px solid #cccccc" colspan="1" valign="bottom"><b><?php echo AC()->lang->trx( 'Value Definition' ); ?></b></td></tr>
+		<tr><td style="border-bottom:1px solid #cccccc" colspan="1" valign="bottom"><b><?php echo AC()->lang->__( 'Value Definition' ); ?></b></td></tr>
 		<tr><td height="10"></td></tr>
 
 		<tr><td colspan="1" style="width:100%;">
 			<form id="___template___frmcumulative" name="___template___frmcumulative" method="post" onsubmit="return CheckForm();">
 				<table style="width:100%;">
-				<tr><td><label><?php echo AC()->lang->trx( 'Process Type' ); ?></label></td><td>
+				<tr><td><label><?php echo AC()->lang->__( 'Process Type' ); ?></label></td><td>
 						<select style="width:147px;" class="inputbox noselect2" name="valdef_process" id="valdef_process">
-							<option value="progressive"><?php echo AC()->lang->trx( 'Progressive' ); ?></option>
-							<option value="step"><?php echo AC()->lang->trx( 'Step' ); ?></option>
+							<option value="progressive"><?php echo AC()->lang->__( 'Progressive' ); ?></option>
+							<option value="step"><?php echo AC()->lang->__( 'Step' ); ?></option>
 						</select>
 					</td></tr>
-				<tr><td><label><?php echo AC()->lang->trx( 'Ordering' ); ?></label></td>
+				<tr><td><label><?php echo AC()->lang->__( 'Ordering' ); ?></label></td>
 					<td><select name="valdef_order" class="noselect2">
 							<?php
 							foreach ( AC()->helper->vars( 'buy_xy_process_type' ) as $key => $value ) {
@@ -1051,7 +1051,7 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 						</select>
 					</td>
 				</tr>
-				<tr><td colspan="2"><input type="checkbox" name="cumqtytype" value="1"> <?php echo AC()->lang->trx( 'Apply Distinct Count' ); ?></td></tr>
+				<tr><td colspan="2"><input type="checkbox" name="cumqtytype" value="1"> <?php echo AC()->lang->__( 'Apply Distinct Count' ); ?></td></tr>
 				</table>
 
 				<br />
@@ -1059,8 +1059,8 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 				<table style="width:100%;">
 				<tr><td style="width:100%;">
 					<table id="___template___tbldata" style="width:100%;">
-					<tr><th style="border-bottom:1px solid #cccccc;"><?php echo AC()->lang->trx( 'Number of Products' ); ?></th>
-						<th style="border-bottom:1px solid #cccccc;"><?php echo AC()->lang->trx( 'Value' ); ?></th>
+					<tr><th style="border-bottom:1px solid #cccccc;"><?php echo AC()->lang->__( 'Number of Products' ); ?></th>
+						<th style="border-bottom:1px solid #cccccc;"><?php echo AC()->lang->__( 'Value' ); ?></th>
 						<td style="width:1%;">&nbsp;</td>
 					</tr>
 					<tr valign="bottom">
@@ -1080,10 +1080,10 @@ form .aw-row { background-color: #f2f2f2; border-top: 1px solid #cccccc;  margin
 					</tr>
 					</table>
 				</td></tr>
-				<tr><td><input type="button" name="addaccount" value="<?php echo AC()->lang->trx( 'Add New Entry' ); ?>" onclick="newline();"></td></tr>
+				<tr><td><input type="button" name="addaccount" value="<?php echo AC()->lang->__( 'Add New Entry' ); ?>" onclick="newline();"></td></tr>
 				<tr><td height="10"></td></tr>
 				<tr><td height="10"></td></tr>
-				<tr><td align="right"><input type="button" value="<?php echo AC()->lang->trx( 'Submit' ); ?>" style="width:100%;" onclick="populateparent();"></td></tr>
+				<tr><td align="right"><input type="button" value="<?php echo AC()->lang->__( 'Submit' ); ?>" style="width:100%;" onclick="populateparent();"></td></tr>
 				</table>
 			</form>
 		</td></tr>

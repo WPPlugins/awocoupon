@@ -7,7 +7,7 @@
  * @Website : http://awodev.com
  **/
 
-if ( ! defined( 'ABSPATH' ) ) {
+if ( ! defined( '_AWO_' ) ) {
 	exit;
 }
 
@@ -44,7 +44,7 @@ if ( $current_page >= $step ) {
 
 	<?php if ( $show_limit_box ) : ?>
 		<div class="limit pull-right">
-			<?php echo AC()->lang->trx( 'Display #' ) . $list['limitfield']; ?>
+			<?php echo AC()->lang->__( 'Display #' ) . $list['limitfield']; ?>
 		</div>
 	<?php endif; ?>
 

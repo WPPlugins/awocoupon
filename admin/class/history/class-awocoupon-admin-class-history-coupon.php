@@ -7,7 +7,7 @@
  * @Website : http://awodev.com
  **/
 
-if ( ! defined( 'ABSPATH' ) ) {
+if ( ! defined( '_AWO_' ) ) {
 	exit;
 }
 
@@ -35,16 +35,16 @@ class AwoCoupon_Admin_Class_History_Coupon extends AwoCoupon_Library_Class {
 	public function get_columns() {
 		$columns = array(
 			'cb' => '<input type="checkbox" onclick="jQuery(this.form).find(\'td.checkcolumn input:checkbox\').prop(\'checked\',this.checked);" />',
-			'coupon_code' => AC()->lang->trx( 'Coupon Code' ),
-			'user_email' => AC()->lang->trx( 'E-mail' ),
-			'user_id' => AC()->lang->trx( 'UserID' ),
-			'username' => AC()->lang->trx( 'Username' ),
-			'lastname' => AC()->lang->trx( 'Last Name' ),
-			'firstname' => AC()->lang->trx( 'First Name' ),
-			'discount' => AC()->lang->trx( 'Discount' ),
-			'order_number' => AC()->lang->trx( 'Order Number' ),
-			'order_date' => AC()->lang->trx( 'Order Date' ),
-			'id' => AC()->lang->trx( 'ID' ),
+			'coupon_code' => AC()->lang->__( 'Coupon Code' ),
+			'user_email' => AC()->lang->__( 'E-mail' ),
+			'user_id' => AC()->lang->__( 'UserID' ),
+			'username' => AC()->lang->__( 'Username' ),
+			'lastname' => AC()->lang->__( 'Last Name' ),
+			'firstname' => AC()->lang->__( 'First Name' ),
+			'discount' => AC()->lang->__( 'Discount' ),
+			'order_number' => AC()->lang->__( 'Order Number' ),
+			'order_date' => AC()->lang->__( 'Order Date' ),
+			'id' => AC()->lang->__( 'ID' ),
 		);
 		return $columns;
 	}
@@ -75,7 +75,7 @@ class AwoCoupon_Admin_Class_History_Coupon extends AwoCoupon_Library_Class {
 	 */
 	protected function get_row_action( $row ) {
 		return array(
-			'delete' => '<a href="#/history?task=couponDelete&id=' . $row->use_id . '" class="submitdelete aria-button-if-js" onclick=\'return showNotice.warn();\'>' . AC()->lang->trx( 'Delete' ) . '</a>',
+			'delete' => '<a href="#/history?task=couponDelete&id=' . $row->use_id . '" class="submitdelete aria-button-if-js" onclick=\'return showNotice.warn();\'>' . AC()->lang->__( 'Delete' ) . '</a>',
 		);
 	}
 
@@ -323,7 +323,7 @@ class AwoCoupon_Admin_Class_History_Coupon extends AwoCoupon_Library_Class {
 		$row = AC()->db->get_table_instance( '#__awocoupon_history', 'id', (int) $data['id'] );
 		$row = AC()->db->bind_table_instance( $row, $data );
 		if ( ! $row ) {
-			$errors[] = AC()->lang->trx( 'Unable to bind item' );
+			$errors[] = AC()->lang->__( 'Unable to bind item' );
 		}
 
 		$row->estore = AWOCOUPON_ESTORE;
@@ -365,29 +365,29 @@ class AwoCoupon_Admin_Class_History_Coupon extends AwoCoupon_Library_Class {
 		if ( ! empty( $post['order_id'] ) ) {
 			$tmp = AC()->store->get_order( $post['order_id'] );
 			if ( empty( $tmp ) ) {
-				$err[] = AC()->lang->trx( 'Order Number' ) . ': ' . AC()->lang->trx( 'please enter a valid value' );
+				$err[] = AC()->lang->_e_valid( AC()->lang->__('Order Number') );
 			}
 		}
 
 		$coupon_row = AC()->db->get_object( 'SELECT * FROM #__awocoupon WHERE id=' . (int) $post['coupon_id'] . ' AND estore="' . AWOCOUPON_ESTORE . '" AND state="published"' );
 		if ( empty( $coupon_row->id ) ) {
-			$err[] = AC()->lang->trx( 'Coupon Code' ) . ': ' . AC()->lang->trx( 'please enter a valid value' );
+			$err[] = AC()->lang->_e_valid( AC()->lang->__( 'Coupon Code' ) );
 		}
 
 		if ( empty( $row->coupon_id ) || ! ctype_digit( $row->coupon_id ) ) {
-			$err[] = AC()->lang->trx( 'Coupon' ) . ': ' . AC()->lang->trx( 'please make a selection' );
+			$err[] = AC()->lang->_e_select( AC()->lang->__( 'Coupon' ) );
 		}
 		if ( ! empty( $row->user_id ) && ! ctype_digit( $row->user_id ) ) {
-			$err[] = AC()->lang->trx( 'Username' ) . ': ' . AC()->lang->trx( 'please enter a valid value' );
+			$err[] = AC()->lang->_e_valid( AC()->lang->__( 'Username' ) );
 		}
 		if ( empty( $row->user_email ) || ! AC()->helper->is_email( $row->user_email ) ) {
-			$err[] = AC()->lang->trx( 'E-mail' ) . ': ' . AC()->lang->trx( 'please enter a valid value' );
+			$err[] = AC()->lang->_e_valid( AC()->lang->__( 'E-mail' ) );
 		}
 		if ( ! empty( $row->coupon_discount ) && ( ! is_numeric( $row->coupon_discount ) || $row->coupon_discount < 0 ) ) {
-			$err[] = AC()->lang->trx( 'Discount' ) . ' (' . AC()->lang->trx( 'Product' ) . '): ' . AC()->lang->trx( 'please enter a valid value' );
+			$err[] = AC()->lang->_e_valid( AC()->lang->__( 'Discount (Product)' ) );
 		}
 		if ( ! empty( $row->shipping_discount ) && ( ! is_numeric( $row->shipping_discount ) || $row->shipping_discount < 0 ) ) {
-			$err[] = AC()->lang->trx( 'Discount' ) . ' (' . AC()->lang->trx( 'Shipping' ) . '): ' . AC()->lang->trx( 'please enter a valid value' );
+			$err[] = AC()->lang->_e_valid( AC()->lang->__( 'Discount (Shipping)' ) );
 		}
 
 		return $err;

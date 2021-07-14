@@ -7,7 +7,7 @@
  * @Website : http://awodev.com
  **/
 
-if ( ! defined( 'ABSPATH' ) ) {
+if ( ! defined( '_AWO_' ) ) {
 	exit;
 }
 
@@ -70,7 +70,7 @@ class AwoCoupon_Admin_Controller_Couponauto extends AwoCoupon_Library_Controller
 	 **/
 	public function do_publish() {
 		$this->model->publish( array( (int) AC()->helper->get_request( 'id' ) ) );
-		AC()->helper->set_message( AC()->lang->trx( 'Item(s) published' ) );
+		AC()->helper->set_message( AC()->lang->__( 'Item(s) published' ) );
 		AC()->helper->redirect( 'couponauto' );
 	}
 
@@ -79,7 +79,7 @@ class AwoCoupon_Admin_Controller_Couponauto extends AwoCoupon_Library_Controller
 	 **/
 	public function do_publishbulk() {
 		$this->model->publish( AC()->helper->get_request( 'ids' ) );
-		AC()->helper->set_message( AC()->lang->trx( 'Item(s) published' ) );
+		AC()->helper->set_message( AC()->lang->__( 'Item(s) published' ) );
 		AC()->helper->redirect( 'couponauto' );
 	}
 
@@ -88,7 +88,7 @@ class AwoCoupon_Admin_Controller_Couponauto extends AwoCoupon_Library_Controller
 	 **/
 	public function do_unpublish() {
 		$this->model->publish( array( (int) AC()->helper->get_request( 'id' ) ), -1 );
-		AC()->helper->set_message( AC()->lang->trx( 'Item(s) unpublished' ) );
+		AC()->helper->set_message( AC()->lang->__( 'Item(s) unpublished' ) );
 		AC()->helper->redirect( 'couponauto' );
 	}
 
@@ -97,7 +97,7 @@ class AwoCoupon_Admin_Controller_Couponauto extends AwoCoupon_Library_Controller
 	 **/
 	public function do_unpublishbulk() {
 		$this->model->publish( AC()->helper->get_request( 'ids' ), -1 );
-		AC()->helper->set_message( AC()->lang->trx( 'Item(s) unpublished' ) );
+		AC()->helper->set_message( AC()->lang->__( 'Item(s) unpublished' ) );
 		AC()->helper->redirect( 'couponauto' );
 	}
 
@@ -106,7 +106,7 @@ class AwoCoupon_Admin_Controller_Couponauto extends AwoCoupon_Library_Controller
 	 **/
 	public function do_delete() {
 		$this->model->delete( array( (int) AC()->helper->get_request( 'id' ) ) );
-		AC()->helper->set_message( AC()->lang->trx( 'Item(s) deleted' ) );
+		AC()->helper->set_message( AC()->lang->__( 'Item(s) deleted' ) );
 		AC()->helper->redirect( 'couponauto' );
 	}
 
@@ -115,7 +115,7 @@ class AwoCoupon_Admin_Controller_Couponauto extends AwoCoupon_Library_Controller
 	 **/
 	public function do_deletebulk() {
 		$this->model->delete( AC()->helper->get_request( 'ids' ) );
-		AC()->helper->set_message( AC()->lang->trx( 'Item(s) deleted' ) );
+		AC()->helper->set_message( AC()->lang->__( 'Item(s) deleted' ) );
 		AC()->helper->redirect( 'couponauto' );
 	}
 

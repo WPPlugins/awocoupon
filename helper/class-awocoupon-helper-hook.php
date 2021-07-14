@@ -7,7 +7,7 @@
  * @Website : http://awodev.com
  **/
 
-if ( ! defined( 'ABSPATH' ) ) {
+if ( ! defined( '_AWO_' ) ) {
 	exit;
 }
 
@@ -73,7 +73,7 @@ class AwoCoupon_Helper_Hook {
 
 		add_filter( 'plugin_action_links_awocoupon/awocoupon.php', function ( $links ) {
 			$action_links = array(
-				'settings' => '<a href="' . admin_url( 'admin.php?page=awocoupon#/config' ) . '" >' . AC()->lang->trx( 'Settings' ) . '</a>',
+				'settings' => '<a href="' . admin_url( 'admin.php?page=awocoupon#/config' ) . '" >' . AC()->lang->__( 'Settings' ) . '</a>',
 			);
 			return array_merge( $action_links, $links );
 		} );
@@ -90,6 +90,44 @@ class AwoCoupon_Helper_Hook {
 			}
 		}, 5 );
 
+		add_action( 'admin_enqueue_scripts', function( $page ) {
+			if ( 'woocommerce_page_awocoupon' != $page ) {
+				return;
+			}
+
+			add_thickbox();
+
+			wp_register_style( 'jquery-ui', '//ajax.googleapis.com/ajax/libs/jqueryui/1.8/themes/base/jquery-ui.css' );
+			wp_enqueue_style( 'jquery-ui' );
+			wp_enqueue_style( 'awocoupon-style', AWOCOUPON_ASEET_URL . '/css/style.css', array(), AWOCOUPON_VERSION );
+			wp_enqueue_style( 'awocoupon-tab', AWOCOUPON_ASEET_URL . '/css/tab.css', array(), AWOCOUPON_VERSION );
+			wp_enqueue_style( 'awocoupon-btn', AWOCOUPON_ASEET_URL . '/css/buttons.css', array(), AWOCOUPON_VERSION );
+			wp_enqueue_style( 'awocoupon-select2', AWOCOUPON_ASEET_URL . '/css/select2.css', array(), AWOCOUPON_VERSION );
+			wp_enqueue_style( 'awocoupon-language', AWOCOUPON_ASEET_URL . '/css/language.css', array(), AWOCOUPON_VERSION );
+			wp_enqueue_style( 'awocoupon-pagination', AWOCOUPON_ASEET_URL . '/css/pagination.css', array(), AWOCOUPON_VERSION );
+
+			wp_enqueue_script( 'jquery-ui-dialog' );
+			wp_enqueue_script( 'jquery-ui-datepicker' );
+			wp_enqueue_script( 'jquery-ui-widget' );
+			wp_enqueue_script( 'awocoupon-sammy', AWOCOUPON_ASEET_URL . '/js/sammy-min.js', array( 'jquery' ), AWOCOUPON_VERSION );
+			wp_enqueue_script( 'awocoupon-validator', AWOCOUPON_ASEET_URL . '/js/jquery.validate.min.js', array( 'jquery' ), AWOCOUPON_VERSION );
+			wp_enqueue_script( 'awocoupon-awocoupon', AWOCOUPON_ASEET_URL . '/js/awocoupon.js', array( 'jquery', 'awocoupon-validator' ), AWOCOUPON_VERSION );
+			wp_enqueue_script( 'awocoupon-select2', AWOCOUPON_ASEET_URL . '/js/select2.min.js', array( 'jquery' ), AWOCOUPON_VERSION );
+			wp_enqueue_script( 'awocoupon-bootstrap', AWOCOUPON_ASEET_URL . '/js/bootstrap.min.js', array( 'jquery' ), AWOCOUPON_VERSION );
+
+			// admin menu
+			wp_enqueue_style( 'awocoupon-style', AWOCOUPON_ASEET_URL . '/css/style.css', array(), AWOCOUPON_VERSION );
+			wp_enqueue_style( 'awocoupon-menucss', AWOCOUPON_ASEET_URL . '/css/menu.css', array(), AWOCOUPON_VERSION );
+
+			wp_enqueue_script( 'awocoupon-bootstrap', AWOCOUPON_ASEET_URL . '/js/bootstrap.min.js', array( 'jquery' ), AWOCOUPON_VERSION );
+			wp_enqueue_script( 'awocoupon-menujs', AWOCOUPON_ASEET_URL . '/js/menu.js', array( 'jquery' ), AWOCOUPON_VERSION );
+		} );
+		
+		
+		
+		
+		
+		
 		// ===================================================
 		// frontend my account pages coupon
 		// ===================================================
@@ -104,7 +142,7 @@ class AwoCoupon_Helper_Hook {
 			$logout = $items['customer-logout'];
 			unset( $items['customer-logout'] );
 
-			$items['awocoupon-coupons'] = AC()->lang->trx( 'Coupons' );
+			$items['awocoupon-coupons'] = AC()->lang->__( 'Coupons' );
 			$items['customer-logout'] = $logout;
 			return $items;
 		} );
@@ -124,7 +162,7 @@ class AwoCoupon_Helper_Hook {
 				$endpoint = WC()->query->get_current_endpoint();
 				switch ( $endpoint ) {
 					case 'awocoupon-coupons':
-						$title = AC()->lang->trx( 'Coupons' );
+						$title = AC()->lang->__( 'Coupons' );
 						break;
 				}
 			}
@@ -135,7 +173,17 @@ class AwoCoupon_Helper_Hook {
 		// coupon processing
 		// ===================================================
 		add_action( 'woocommerce_init', function() {
-			remove_filter( 'woocommerce_coupon_code', 'strtolower' ); // make coupons case sensitive
+			// make coupons case sensitive.
+			remove_filter( 'woocommerce_coupon_code', 'strtolower' );
+			remove_filter( 'woocommerce_coupon_code', 'wc_strtolower' );
+		} );
+		add_action( 'wc_ajax_apply_coupon', function() {
+			if ( ! isset( $_POST['coupon_code'] ) ) {
+				return;
+			}
+			if ( AC()->storecoupon->is_coupon_only_in_store( $_POST['coupon_code'] ) ) {
+				$_POST['coupon_code'] = wc_strtolower( $_POST['coupon_code'] );
+			}
 		} );
 		add_filter( 'woocommerce_get_shop_coupon_data', function( $x, $data ) {
 			return AC()->storecoupon->cart_coupon_validate( $data );
@@ -163,6 +211,15 @@ class AwoCoupon_Helper_Hook {
 				return '<div>' . implode( '</div><div>', $errors ) . '</div>';
 			}
 			return $err;
+		}, 10, 3 );
+		add_filter( 'woocommerce_coupon_is_valid', function( $bool, $coupon, $discount = null ) {
+			if ( ! method_exists( $coupon, 'get_virtual' ) ) {
+				return true;
+			}
+			if ( ! $coupon->get_virtual() ) {
+				return true;
+			}
+			return false !== AC()->storecoupon->is_couponcode_in_session( $coupon->get_code() ) ? true : false;
 		}, 10, 3 );
 
 		// ===================================================

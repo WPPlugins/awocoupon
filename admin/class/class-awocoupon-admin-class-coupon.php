@@ -7,7 +7,7 @@
  * @Website : http://awodev.com
  **/
 
-if ( ! defined( 'ABSPATH' ) ) {
+if ( ! defined( '_AWO_' ) ) {
 	exit;
 }
 
@@ -36,18 +36,18 @@ class AwoCoupon_Admin_Class_Coupon extends AwoCoupon_Library_Class {
 	public function get_columns() {
 		$columns = array(
 			'cb' => '<input type="checkbox" onclick="jQuery(this.form).find(\'td.checkcolumn input:checkbox\').prop(\'checked\',this.checked);" />',
-			'coupon_code' => AC()->lang->trx( 'Coupon Code' ),
-			'function_type' => AC()->lang->trx( 'Function Type' ),
-			'coupon_value' => AC()->lang->trx( 'Value' ),
-			'num_uses' => AC()->lang->trx( 'Number of Uses' ),
-			'num_used' => AC()->lang->trx( 'History of Uses' ),
-			'min_value' => AC()->lang->trx( 'Minimum Value' ),
-			'discount_type' => AC()->lang->trx( 'Discount Type' ),
-			'startdate' => AC()->lang->trx( 'Start Date' ),
-			'expiration' => AC()->lang->trx( 'Expiration' ),
-			'assets' => AC()->lang->trx( 'Assets' ),
-			'state' => AC()->lang->trx( 'State' ),
-			'id' => AC()->lang->trx( 'ID' ),
+			'coupon_code' => AC()->lang->__( 'Coupon Code' ),
+			'function_type' => AC()->lang->__( 'Function Type' ),
+			'coupon_value' => AC()->lang->__( 'Value' ),
+			'num_uses' => AC()->lang->__( 'Number of Uses' ),
+			'num_used' => AC()->lang->__( 'History of Uses' ),
+			'min_value' => AC()->lang->__( 'Minimum Value' ),
+			'discount_type' => AC()->lang->__( 'Discount Type' ),
+			'startdate' => AC()->lang->__( 'Start Date' ),
+			'expiration' => AC()->lang->__( 'Expiration' ),
+			'assets' => AC()->lang->__( 'Assets' ),
+			'state' => AC()->lang->__( 'State' ),
+			'id' => AC()->lang->__( 'ID' ),
 		);
 		return $columns;
 	}
@@ -79,10 +79,10 @@ class AwoCoupon_Admin_Class_Coupon extends AwoCoupon_Library_Class {
 	protected function get_row_action( $row ) {
 
 		$items = array(
-			'inline' => '<a class="editinline" href="#" data-id="' . $row->id . '">' . AC()->lang->trx( 'Detail' ) . '</a>',
-			'edit' => '<a href="#/coupon/edit?id=' . $row->id . '">' . AC()->lang->trx( 'Edit' ) . '</a>',
-			'delete' => '<a href="#/coupon?task=delete&id=' . $row->id . '" class="submitdelete aria-button-if-js" onclick=\'return showNotice.warn();\'>' . AC()->lang->trx( 'Delete' ) . '</a>',
-			'duplicate' => '<a href="#/coupon?task=copy&id=' . $row->id . '">' . AC()->lang->trx( 'Duplicate' ) . '</a>',
+			'inline' => '<a class="editinline" href="#" data-id="' . $row->id . '">' . AC()->lang->__( 'Detail' ) . '</a>',
+			'edit' => '<a href="#/coupon/edit?id=' . $row->id . '">' . AC()->lang->__( 'Edit' ) . '</a>',
+			'delete' => '<a href="#/coupon?task=delete&id=' . $row->id . '" class="submitdelete aria-button-if-js" onclick=\'return showNotice.warn();\'>' . AC()->lang->__( 'Delete' ) . '</a>',
+			'duplicate' => '<a href="#/coupon?task=copy&id=' . $row->id . '">' . AC()->lang->__( 'Duplicate' ) . '</a>',
 		);
 
 		return $items;
@@ -141,7 +141,7 @@ class AwoCoupon_Admin_Class_Coupon extends AwoCoupon_Library_Class {
 		$discount_type = '--';
 		$min_value = '--';
 		if ( empty( $row->num_of_uses_total ) && empty( $row->num_of_uses_customer ) ) {
-			$num_of_uses = AC()->lang->trx( 'Unlimited' );
+			$num_of_uses = AC()->lang->__( 'Unlimited' );
 		} else {
 			$num_of_uses = '';
 			if ( ! empty( $row->num_of_uses_total ) ) {
@@ -187,10 +187,7 @@ class AwoCoupon_Admin_Class_Coupon extends AwoCoupon_Library_Class {
 	 * @param object $row the object.
 	 */
 	public function column_startdate( $row ) {
-		return esc_html( mysql2date(
-			get_option( 'date_format' ) . ' ' . get_option( 'time_format' ),
-			$row->startdate
-		) );
+		return empty( $row->startdate ) ? '' : AC()->helper->get_date( $row->startdate, 'datetime' );
 	}
 
 	/**
@@ -199,10 +196,7 @@ class AwoCoupon_Admin_Class_Coupon extends AwoCoupon_Library_Class {
 	 * @param object $row the object.
 	 */
 	public function column_expiration( $row ) {
-		return esc_html( mysql2date(
-			get_option( 'date_format' ) . ' ' . get_option( 'time_format' ),
-			$row->expiration
-		) );
+		return empty( $row->expiration ) ? '' : AC()->helper->get_date( $row->expiration, 'datetime' );
 	}
 
 	/**
@@ -242,14 +236,14 @@ class AwoCoupon_Admin_Class_Coupon extends AwoCoupon_Library_Class {
 		$link = '';
 		if ( 'published' == $row->state ) {
 			$img = AWOCOUPON_ASEET_URL . '/images/published.png';
-			$alt = AC()->lang->trx( 'Published' );
+			$alt = AC()->lang->__( 'Published' );
 			$link = '#/coupon?task=unpublish&id=' . $row->id;
 		} elseif ( 'template' == $row->state ) {
 			$img = AWOCOUPON_ASEET_URL . '/images/template.png';
-			$alt = AC()->lang->trx( 'Template' );
+			$alt = AC()->lang->__( 'Template' );
 		} else {
 			$img = AWOCOUPON_ASEET_URL . '/images/unpublished.png';
-			$alt = AC()->lang->trx( 'Unpublished' );
+			$alt = AC()->lang->__( 'Unpublished' );
 			$link = '#/coupon?task=publish&id=' . $row->id;
 		}
 
@@ -555,7 +549,7 @@ class AwoCoupon_Admin_Class_Coupon extends AwoCoupon_Library_Class {
 		$row = AC()->db->get_table_instance( '#__awocoupon', 'id', (int) $data['id'] );
 		$row = AC()->db->bind_table_instance( $row, $data );
 		if ( ! $row ) {
-			$errors[] = AC()->lang->trx( 'Unable to bind item' );
+			$errors[] = AC()->lang->__( 'Unable to bind item' );
 		}
 
 		$allow_negative_value = AC()->param->get( 'enable_negative_value_coupon', 0 );
@@ -609,7 +603,7 @@ class AwoCoupon_Admin_Class_Coupon extends AwoCoupon_Library_Class {
 		}
 
 		// Take a break and return if there are any errors.
-		if ( ! empty( $errors ) ) {
+		if ( ! empty( $errors ) || ( ! empty( $data['is_error_check_only'] ) && $data['is_error_check_only'] === true ) ) {
 			return $errors;
 		}
 
@@ -738,65 +732,65 @@ class AwoCoupon_Admin_Class_Coupon extends AwoCoupon_Library_Class {
 		$allow_negative_value = AC()->param->get( 'enable_negative_value_coupon', 0 );
 
 		if ( empty( $row->coupon_code ) ) {
-			$err[] = AC()->lang->trx( 'Coupon' ) . ': ' . AC()->lang->trx( 'please enter a valid value' );
+			$err[] = AC()->lang->_e_valid(  AC()->lang->__( 'Coupon Code' ) );
 		}
 		$check = AC()->helper->vars( 'estore', $row->estore );
 		if ( empty( $check ) ) {
-			$err[] = AC()->lang->trx( 'Error' );
+			$err[] = AC()->lang->__( 'Error' );
 		}
 
 		$check = AC()->helper->vars( 'coupon_value_type', $row->coupon_value_type );
 		if ( empty( $check ) ) {
-			$err[] = AC()->lang->trx( 'Percent or Amount' ) . ': ' . AC()->lang->trx( 'please enter a valid value' );
+			$err[] = AC()->lang->_e_valid(  AC()->lang->__( 'Percent or Amount' ) );
 		}
 
 		if ( 'coupon' == $row->function_type ) {
 
 			if ( 'basic' == $post['couponvalue_hidden'] ) {
 				if ( ! is_numeric( $row->coupon_value ) || ( 1 != $allow_negative_value && $row->coupon_value < 0 ) ) {
-					$err[] = AC()->lang->trx( 'Value' ) . ': ' . AC()->lang->trx( 'please enter a valid value' );
+					$err[] = AC()->lang->_e_valid(  AC()->lang->__( 'Value' ) );
 				}
 			} elseif ( 'advanced' == $post['couponvalue_hidden'] ) {
 				if ( ! preg_match( '/^(\d+\-\d+([.]\d+)?;)+(\[[_a-z]+\=[a-z]+(\&[_a-z]+\=[a-z]+)*\])?$/', $row->coupon_value_def ) ) {
-					$err[] = AC()->lang->trx( 'Value Definition' ) . ': ' . AC()->lang->trx( 'please enter a valid value' );
+					$err[] = AC()->lang->_e_valid(  AC()->lang->__( 'Value Definition' ) );
 				}
 			}
 			if ( empty( $row->discount_type ) || ! in_array( $row->discount_type, array( 'specific', 'overall' ) ) ) {
-				$err[] = AC()->lang->trx( 'Discount Type' ) . ': ' . AC()->lang->trx( 'please enter a valid value' );
+				$err[] = AC()->lang->_e_valid(  AC()->lang->__( 'Discount Type' ) );
 			}
 		} elseif ( 'shipping' == $row->function_type ) {
 			if ( ! is_numeric( $row->coupon_value ) || ( 1 != $allow_negative_value && $row->coupon_value < 0 ) ) {
-				$err[] = AC()->lang->trx( 'Value' ) . ': ' . AC()->lang->trx( 'please enter a valid value' );
+				$err[] = AC()->lang->_e_valid(  AC()->lang->__( 'Value' ) );
 			}
 			if ( ! empty( $row->discount_type ) && ! in_array( $row->discount_type, array( 'specific', 'overall' ) ) ) {
-				$err[] = AC()->lang->trx( 'Discount Type' ) . ': ' . AC()->lang->trx( 'please enter a valid value' );
+				$err[] = AC()->lang->_e_valid(  AC()->lang->__( 'Discount Type' ) );
 			}
 		} else {
-			$err[] = AC()->lang->trx( 'Function Type' ) . ': ' . AC()->lang->trx( 'please enter a valid value' );
+			$err[] = AC()->lang->_e_valid(  AC()->lang->__( 'Coupon Type' ) );
 		}
 
 		if ( ! empty( $row->num_of_uses_total ) && ! is_numeric( $row->num_of_uses_total ) ) {
-			$err[] = AC()->lang->trx( 'Number of Uses' ) . ' (' . AC()->lang->trx( 'Total' ) . '): ' . AC()->lang->trx( 'please enter a valid value' );
+			$err[] = AC()->lang->_e_valid(  AC()->lang->__( 'Number of Uses Total' ) );
 		}
 		if ( ! empty( $row->num_of_uses_customer ) && ! is_numeric( $row->num_of_uses_customer ) ) {
-			$err[] = AC()->lang->trx( 'Number of Uses' ) . ' (' . AC()->lang->trx( 'per Customer' ) . '): ' . AC()->lang->trx( 'please enter a valid value' );
+			$err[] = AC()->lang->_e_valid(  AC()->lang->__( 'Number of Uses per Customer' ) );
 		}
 		if ( ! empty( $row->min_value ) && ! is_numeric( $row->min_value ) ) {
-			$err[] = AC()->lang->trx( 'Minimum Value' ) . ': ' . AC()->lang->trx( 'please enter a valid value' );
+			$err[] = AC()->lang->_e_valid(  AC()->lang->__( 'Minimum Value' ) );
 		}
 
 		$is_start = true;
 		if ( ! empty( $row->startdate ) ) {
 			if ( ! preg_match( '/^\d{4}\-\d{2}\-\d{2} \d{2}:\d{2}:\d{2}$/', $row->startdate ) ) {
 				$is_start = false;
-				$err[] = AC()->lang->trx( 'Start Date' ) . ': ' . AC()->lang->trx( 'please enter a valid value' );
+				$err[] = AC()->lang->_e_valid(  AC()->lang->__( 'Start Date' ) );
 			} else {
 				list( $dtmp, $ttmp ) = explode( ' ', $row->startdate );
 				list( $y, $mnt, $d ) = explode( '-', $dtmp );
 				list( $h, $m, $s ) = explode( ':', $ttmp );
 				if ( $y > 2100 || $mnt > 12 || $d > 31 || $h > 23 || $m > 59 || $s > 59 ) {
 					$is_start = false;
-					$err[] = AC()->lang->trx( 'Start Date' ) . ': ' . AC()->lang->trx( 'please enter a valid value' );
+					$err[] = AC()->lang->_e_valid(  AC()->lang->__( 'Start Date' ) );
 				}
 			}
 		} else {
@@ -806,14 +800,14 @@ class AwoCoupon_Admin_Class_Coupon extends AwoCoupon_Library_Class {
 		if ( ! empty( $row->expiration ) ) {
 			if ( ! preg_match( '/^\d{4}\-\d{2}\-\d{2} \d{2}:\d{2}:\d{2}$/', $row->expiration ) ) {
 				$is_end = true;
-				$err[] = AC()->lang->trx( 'Expiration' ) . ': ' . AC()->lang->trx( 'please enter a valid value' );
+				$err[] = AC()->lang->_e_valid(  AC()->lang->__( 'Expiration' ) );
 			} else {
 				list( $dtmp, $ttmp ) = explode( ' ', $row->expiration );
 				list( $y, $mnt, $d) = explode( '-', $dtmp );
 				list( $h, $m, $s) = explode( ':', $ttmp );
 				if ( $y > 2100 || $mnt > 12 || $d > 31 || $h > 23 || $m > 59 || $s > 59 ) {
 					$is_end = true;
-					$err[] = AC()->lang->trx( 'Expiration' ) . ': ' . AC()->lang->trx( 'please enter a valid value' );
+					$err[] = AC()->lang->_e_valid(  AC()->lang->__( 'Expiration' ) );
 				}
 			}
 		} else {
@@ -829,33 +823,33 @@ class AwoCoupon_Admin_Class_Coupon extends AwoCoupon_Library_Class {
 			list( $h, $m, $s ) = explode( ':', $ttmp );
 			$c2 = (int) $y . $mnt . $d . '.' . $h . $m . $s;
 			if ( $c1 > $c2 ) {
-				$err[] = AC()->lang->trx( 'Start Date' ) . '/' . AC()->lang->trx( 'Expiration' ) . ': ' . AC()->lang->trx( 'please enter a valid value' );
+				$err[] = AC()->lang->_e_valid(  AC()->lang->__( 'Start Date / Expiration' ) );
 			}
 		}
 		if ( ! empty( $row->order_id ) && ! ctype_digit( $row->order_id ) ) {
-			$err[] = AC()->lang->trx( 'Invalid' );
+			$err[] = AC()->lang->__( 'Invalid' );
 		}
 		if ( ! empty( $row->template_id ) && ! ctype_digit( $row->template_id ) ) {
-			$err[] = AC()->lang->trx( 'Invalid' );
+			$err[] = AC()->lang->__( 'Invalid' );
 		}
 		if ( empty( $row->state ) || ! in_array( $row->state, array( 'published', 'unpublished', 'template' ) ) ) {
-			$err[] = AC()->lang->trx( 'State' ) . ': ' . AC()->lang->trx( 'please enter a valid value' );
+			$err[] = AC()->lang->_e_valid(  AC()->lang->__( 'State' ) );
 		}
 
 		if ( empty( $row->id ) ) {
 			$tmp = AC()->db->get_objectlist( 'SELECT id FROM #__awocoupon WHERE estore="' . AWOCOUPON_ESTORE . '" AND coupon_code = \'' . AC()->db->escape( $row->coupon_code ) . '\'' );
 			if ( ! empty( $tmp ) ) {
-				$err[] = AC()->lang->trx( 'That coupon code already exists. Please try again' );
+				$err[] = AC()->lang->__( 'That coupon code already exists. Please try again' );
 			}
 		} else {
 			$tmp = AC()->db->get_objectlist( 'SELECT id FROM #__awocoupon WHERE estore="' . AWOCOUPON_ESTORE . '" AND coupon_code = \'' . AC()->db->escape( $row->coupon_code ) . '\' AND id NOT IN (' . $row->id . ')' );
 			if ( ! empty( $tmp ) ) {
-				$err[] = AC()->lang->trx( 'That coupon code already exists. Please try again' );
+				$err[] = AC()->lang->__( 'That coupon code already exists. Please try again' );
 			}
 		}
 
 		if ( 'coupon' == $row->function_type && ! $post['is_specific_assets'] && 'specific' == $row->discount_type ) {
-			$err[] = AC()->lang->trx( 'Please select at least one asset for discount type of specific' );
+			$err[] = AC()->lang->__( 'Please select at least one product for discount type of specific' );
 		}
 
 		return $err;
@@ -872,7 +866,7 @@ class AwoCoupon_Admin_Class_Coupon extends AwoCoupon_Library_Class {
 		$number = (int) $data['number'];
 		$template_id = (int) $data['template'];
 		if ( empty( $template_id ) ) {
-			$errors[] = AC()->lang->trx( 'Coupon template not found' );
+			$errors[] = AC()->lang->__( 'Coupon template not found' );
 			return $errors;
 		}
 
@@ -890,7 +884,7 @@ class AwoCoupon_Admin_Class_Coupon extends AwoCoupon_Library_Class {
 			}
 		}
 		if ( empty( $processing_loop ) ) {
-			$errors[] = AC()->lang->trx( 'No copies selected' );
+			$errors[] = AC()->lang->__( 'No copies selected' );
 			return $errors;
 		}
 

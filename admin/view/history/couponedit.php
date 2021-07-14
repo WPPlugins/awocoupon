@@ -7,7 +7,7 @@
  * @Website : http://awodev.com
  **/
 
-if ( ! defined( 'ABSPATH' ) ) {
+if ( ! defined( '_AWO_' ) ) {
 	exit;
 }
 
@@ -38,7 +38,7 @@ jQuery(document).ready(function() {
 
 </script>
  
-<div class="wrap"><h1><?php echo AC()->lang->trx( 'History of Uses' ); ?></h1></div>
+<div class="wrap"><h1><?php echo AC()->lang->__( 'History of Uses' ); ?></h1></div>
 
 <?php echo AC()->helper->render_layout( 'admin.message' ); ?>
 
@@ -47,45 +47,45 @@ jQuery(document).ready(function() {
 	<div class="edit-panel">
 
 		<div class="submitpanel"><span>
-			<button type="button" onclick="jQuery('#adminForm').validate();submitForm(this.form, 'couponsave');" class="button button-primary button-large"><?php echo AC()->lang->trx( 'Save' ); ?></button>
+			<button type="button" onclick="jQuery('#adminForm').validate();submitForm(this.form, 'couponsave');" class="button button-primary button-large"><?php echo AC()->lang->__( 'Save' ); ?></button>
 		</span><div class="clear"></div></div>
 
 		<div class="inner">
 		<fieldset class="aw-row">
 			<div class="aw-row">
-				<div class="aw-label"><label><?php echo AC()->lang->trx( 'Coupon Code' ); ?></label></div>
+				<div class="aw-label"><label><?php echo AC()->lang->__( 'Coupon Code' ); ?></label></div>
 				<div class="aw-input">
 					<input class="inputbox ac_input" type="text" id="coupon_coupon" name="coupon_coupon" value="<?php echo $data->row->coupon_coupon; ?>" />
 					<input type="hidden" name="coupon_id" value="<?php echo $data->row->coupon_id; ?>" />				
 				</div>
 			</div>
 			<div class="aw-row">
-				<div class="aw-label"><label><?php echo AC()->lang->trx( 'Username' ); ?></label></div>
+				<div class="aw-label"><label><?php echo AC()->lang->__( 'Username' ); ?></label></div>
 				<div class="aw-input">
 					<input type="text" id="username" name="username" class="inputbox ac_input" value="<?php echo $data->row->username; ?>" />
 					<input type="hidden" id="user_id" name="user_id" value="<?php echo $data->row->user_id; ?>" />
 				</div>
 			</div>
 			<div class="aw-row">
-				<div class="aw-label"><label><?php echo AC()->lang->trx( 'E-mail' ); ?></label></div>
+				<div class="aw-label"><label><?php echo AC()->lang->__( 'E-mail' ); ?></label></div>
 				<div class="aw-input">
 					<input class="inputbox" type="text" name="user_email" size="30" maxlength="255" value="<?php echo $data->row->user_email; ?>" />
 				</div>
 			</div>
 			<div class="aw-row">
-				<div class="aw-label"><label><?php echo AC()->lang->trx( 'Discount' ) . ' (' . AC()->lang->trx( 'Product' ) . ')'; ?></label></div>
+				<div class="aw-label"><label><?php echo AC()->lang->__( 'Discount' ) . ' (' . AC()->lang->__( 'Product' ) . ')'; ?></label></div>
 				<div class="aw-input">
 					<input class="inputbox" type="text" name="coupon_discount" size="30" maxlength="255" value="<?php echo $data->row->coupon_discount; ?>" />
 				</div>
 			</div>
 			<div class="aw-row">
-				<div class="aw-label"><label><?php echo AC()->lang->trx( 'Discount' ) . ' (' . AC()->lang->trx( 'Shipping' ) . ')'; ?></label></div>
+				<div class="aw-label"><label><?php echo AC()->lang->__( 'Discount' ) . ' (' . AC()->lang->__( 'Shipping' ) . ')'; ?></label></div>
 				<div class="aw-input">
 					<input class="inputbox" type="text" name="shipping_discount" size="30" maxlength="255" value="<?php echo $data->row->shipping_discount; ?>" />
 				</div>
 			</div>
 			<div class="aw-row">
-				<div class="aw-label"><label><?php echo AC()->lang->trx( 'Order Number' ); ?></label></div>
+				<div class="aw-label"><label><?php echo AC()->lang->__( 'Order Number' ); ?></label></div>
 				<div class="aw-input">
 					<input class="inputbox" type="text" name="order_id" size="30" maxlength="255" value="<?php echo $data->row->order_id; ?>" />
 				</div>
@@ -94,7 +94,7 @@ jQuery(document).ready(function() {
 		</div>
 
 		<div class="submitpanel"><span>
-			<button type="button" onclick="jQuery('#adminForm').validate();submitForm(this.form, 'save');" class="button button-primary button-large"><?php echo AC()->lang->trx( 'Save' ); ?></button>
+			<button type="button" onclick="jQuery('#adminForm').validate();submitForm(this.form, 'save');" class="button button-primary button-large"><?php echo AC()->lang->__( 'Save' ); ?></button>
 		</span><div class="clear"></div></div>
 
 	</div>

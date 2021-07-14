@@ -7,7 +7,7 @@
  **/
 
 
-jQuery.noConflict();
+//jQuery.noConflict();
 var jquery_validate_setting_ignore = ':hidden:not(.no_jv_ignore)';
 
 function trim( str ) {

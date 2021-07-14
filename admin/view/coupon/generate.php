@@ -7,14 +7,14 @@
  * @Website : http://awodev.com
  **/
 
-if ( ! defined( 'ABSPATH' ) ) {
+if ( ! defined( '_AWO_' ) ) {
 	exit;
 }
 
 echo AC()->helper->render_layout( 'admin.header' );
 ?>
 
-<div class="wrap"><h1><?php echo AC()->lang->trx( 'Generate Coupons' ); ?></h1></div>
+<div class="wrap"><h1><?php echo AC()->lang->__( 'Generate Coupons' ); ?></h1></div>
 
 
 <script language="javascript" type="text/javascript">
@@ -43,13 +43,13 @@ jQuery(document).ready(function() {
 	<div class="edit-panel">
 
 		<div class="submitpanel"><span>
-			<button type="button" onclick="submitForm(this.form, 'saveGenerate');" class="button button-primary button-large"><?php echo AC()->lang->trx( 'Save' ); ?></button>
+			<button type="button" onclick="submitForm(this.form, 'saveGenerate');" class="button button-primary button-large"><?php echo AC()->lang->__( 'Save' ); ?></button>
 		</span><div class="clear"></div></div>
 
 		<div class="inner">
 		<fieldset class="aw-row">
 			<div class="aw-row">
-				<div class="aw-label"><label><?php echo AC()->lang->trx( 'Select Coupon Template' ); ?></label></div>
+				<div class="aw-label"><label><?php echo AC()->lang->__( 'Select Coupon Template' ); ?></label></div>
 				<div class="aw-input">
 					<input class="inputbox ac_input hide" type="text" id="coupon_template" name="coupon_template" value="" />
 					<input type="hidden" name="template" value="" />
@@ -58,18 +58,18 @@ jQuery(document).ready(function() {
 			<div class="clear"></div>
 
 			<div class="aw-row">
-				<div class="aw-label"><label><?php echo AC()->lang->trx( 'Copies' ); ?></label></div>
+				<div class="aw-label"><label><?php echo AC()->lang->__( 'Copies' ); ?></label></div>
 				<div class="aw-input">
-					<input class="inputbox" type="text" name="number" size="5" maxlength="10" value="" placeholder="<?php echo AC()->lang->trx( 'Number' ); ?>" />
-					&nbsp; &nbsp; &nbsp; <b><?php echo AC()->lang->trx( 'OR' ); ?></b> &nbsp; &nbsp; &nbsp; 
-					<textarea name="coupon_codes" placeholder="<?php echo AC()->lang->trx( 'Coupon codes (one per line)' ); ?>" style="height:100px;width:200px;"></textarea>
+					<input class="inputbox" type="text" name="number" size="5" maxlength="10" value="" placeholder="<?php echo AC()->lang->__( 'Number' ); ?>" />
+					&nbsp; &nbsp; &nbsp; <b><?php echo AC()->lang->__( 'OR' ); ?></b> &nbsp; &nbsp; &nbsp; 
+					<textarea name="coupon_codes" placeholder="<?php echo AC()->lang->__( 'Coupon codes (one per line)' ); ?>" style="height:100px;width:200px;"></textarea>
 				</div>
 			</div>
 		</fieldset>
 		</div>
 
 		<div class="submitpanel"><span>
-			<button type="button" onclick="submitForm(this.form, 'saveGenerate');" class="button button-primary button-large"><?php echo AC()->lang->trx( 'Save' ); ?></button>
+			<button type="button" onclick="submitForm(this.form, 'saveGenerate');" class="button button-primary button-large"><?php echo AC()->lang->__( 'Save' ); ?></button>
 		</span><div class="clear"></div></div>
 
 	</div>

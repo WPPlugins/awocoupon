@@ -7,7 +7,7 @@
  * @Website : http://awodev.com
  **/
 
-if ( ! defined( 'ABSPATH' ) ) {
+if ( ! defined( '_AWO_' ) ) {
 	exit;
 }
 
@@ -25,6 +25,7 @@ class AwoCoupon_Helper_Estore_Woocommerce_Coupon extends AwoCoupon_Library_Coupo
 	var $product_total = 0;
 	var $product_qty = 0;
 	var $default_err_msg = '';
+	var $_disable_couponprocess = false;
 
 	public static function instance( $class = null ) {
 		return parent::instance( get_class() );
@@ -34,36 +35,46 @@ class AwoCoupon_Helper_Estore_Woocommerce_Coupon extends AwoCoupon_Library_Coupo
 		parent::__construct();
 
 		$this->estore = 'woocommerce';
-		$this->default_err_msg = AC()->lang->trx( 'Coupon not found' );
+		$this->default_err_msg = AC()->lang->__( 'Coupon not found' );
 	}
 
 	public function init() {
+		if ( $this->_disable_couponprocess ) {
+			return false;
+		}
+		if ( ! AC()->is_request( 'frontend' ) ) {
+			return false;
+		}
 		$this->o_cart = WC()->cart;
+		if ( empty( $this->o_cart ) ) {
+			return false;
+		}
+		if ( $this->o_cart->is_empty() ) {
+			return false;
+		}
+		$order_id = absint( WC()->session->get( 'order_awaiting_payment' ) );
+		if ( $order_id > 0 ) {
+			$order = wc_get_order( $order_id );
+			if ( $order && $order->get_id() > 0 ) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	public function cart_coupon_validate( $coupon_code ) {
-		if ( ! AC()->is_request( 'frontend' ) ) {
-			return;
-		}
 		if ( is_numeric( $coupon_code ) ) {
 			return;
 		}
 
-		$this->init();
+		if ( $this->init() === false ) {
+			return;
+		}
 		$this->coupon_code = $coupon_code;
-		if ( empty( $this->o_cart ) ) {
-			return;
-		}
-		if ( $this->o_cart->is_empty() ) {
-			return;
-		}
 
 		//------START STORE COUPON SYSTEM ----------------------------------------------------------------------------------------------
-		if ( $this->params->get( 'enable_store_coupon', 0 ) == 1 ) {
-			$tmp = AC()->db->get_value( 'SELECT id FROM #__awocoupon WHERE estore="' . $this->estore . '" AND coupon_code="' . AC()->db->escape( trim( $coupon_code ) ) . '"' );
-			if ( empty( $tmp ) && $this->is_coupon_in_store( $coupon_code ) ) {
-				return false;
-			}
+		if ( $this->is_coupon_only_in_store( $coupon_code ) ) {
+			return false;
 		}
 		//------END   STORE COUPON SYSTEM ----------------------------------------------------------------------------------------------
 
@@ -84,8 +95,7 @@ class AwoCoupon_Helper_Estore_Woocommerce_Coupon extends AwoCoupon_Library_Coupo
 	}
 
 	public function cart_coupon_validate_auto() {
-		$this->init();
-		if ( $this->o_cart->is_empty() ) {
+		if ( $this->init() === false ) {
 			return;
 		}
 
@@ -103,7 +113,9 @@ class AwoCoupon_Helper_Estore_Woocommerce_Coupon extends AwoCoupon_Library_Coupo
 	}
 
 	public function cart_calculate_totals( &$cart ) {
-		$this->init();
+		if ( $this->init() === false ) {
+			return;
+		}
 		$this->process_coupon_helper();
 
 		$coupon_awo_entered_coupon_ids = array();
@@ -112,21 +124,33 @@ class AwoCoupon_Helper_Estore_Woocommerce_Coupon extends AwoCoupon_Library_Coupo
 			return;
 		}
 
+		$total_tax_to_add_to_discount_total = 0;
 		foreach ( $coupon_session->processed_coupons as $coupon ) {
 			$code = $coupon->coupon_code;
 
-			if ( ! in_array( $code, $cart->applied_coupons ) ) {
-				$cart->applied_coupons[] = $code;
+			$key = false === AC()->coupon->is_case_sensitive() ? array_search( strtolower( $code ), array_map( 'strtolower', $cart->applied_coupons ), true ) : array_search( $code, $cart->applied_coupons, true );
+			if ( $key !== false ) {
+				$code = $cart->applied_coupons[ $key ];
+				unset( $cart->applied_coupons[ $key ] ); // remove awocoupon coupons so the can be re-added in order they are entered
 			}
+			$cart->applied_coupons[] = $code;
 			if ( ! isset( $cart->coupon_discount_amounts[ $code ] ) ) {
 				$cart->coupon_discount_amounts[ $code ] = 0;
 			}
 			if ( ! isset( $cart->coupon_discount_tax_amounts[ $code ] ) ) {
 				$cart->coupon_discount_tax_amounts[ $code ] = 0;
 			}
+			//$cart->coupon_discount_amounts[ $code ] += $coupon->product_discount_notax + $coupon->shipping_discount_notax;
+			//$cart->coupon_discount_tax_amounts[ $code ] += ( $coupon->product_discount - $coupon->product_discount_notax ) + ( $coupon->shipping_discount - $coupon->shipping_discount_notax );
 			$cart->coupon_discount_amounts[ $code ] += $coupon->product_discount_notax + $coupon->shipping_discount_notax;
-			$cart->coupon_discount_tax_amounts[ $code ] += ( $coupon->product_discount - $coupon->product_discount_notax ) + ( $coupon->shipping_discount - $coupon->shipping_discount_notax );
+			if ( 1 === (int) $coupon->is_discount_before_tax ) {
+				$cart->coupon_discount_tax_amounts[ $code ] += ( $coupon->product_discount - $coupon->product_discount_notax ) + ( $coupon->shipping_discount - $coupon->shipping_discount_notax );
+			} else {
+				$cart->coupon_discount_amounts[ $code ] += ( $coupon->product_discount - $coupon->product_discount_notax ) + ( $coupon->shipping_discount - $coupon->shipping_discount_notax );
+				$total_tax_to_add_to_discount_total += ( $coupon->product_discount - $coupon->product_discount_notax ) + ( $coupon->shipping_discount - $coupon->shipping_discount_notax );
+			}
 		}
+		$cart->applied_coupons = array_values( $cart->applied_coupons );
 
 		foreach ( $coupon_session->cart_items as $item ) {
 			$cart->cart_contents[ $item->cartpricekey ]['line_total'] = max( 0, $cart->cart_contents[ $item->cartpricekey ]['line_total'] - round( $item->totaldiscount_notax, $cart->dp ) );
@@ -141,7 +165,7 @@ class AwoCoupon_Helper_Estore_Woocommerce_Coupon extends AwoCoupon_Library_Coupo
 
 		if ( isset( $cart->discount_cart ) ) {
 			// the coupon discount excluding tax
-			$cart->discount_cart = $cart->discount_cart + round( $coupon_session->product_discount_notax + $coupon_session->shipping_discount_notax, $cart->dp );
+			$cart->discount_cart = $cart->discount_cart + round( $coupon_session->product_discount_notax + $coupon_session->shipping_discount_notax + $total_tax_to_add_to_discount_total, $cart->dp );
 		}
 		if ( isset( $cart->discount_cart_tax ) ) {
 			// the coupon tax discount
@@ -155,10 +179,22 @@ class AwoCoupon_Helper_Estore_Woocommerce_Coupon extends AwoCoupon_Library_Coupo
 			// cart tax total
 			$cart->tax_total = max( 0, $cart->tax_total - round( $coupon_session->product_discount_tax + $coupon_session->shipping_discount_tax, $cart->dp ) );
 		}
-		if ( isset( $cart->taxes ) && count( $cart->taxes ) > 0 ) {
-			foreach ( $cart->taxes as $j => $v ) {
-				$cart->taxes[ $j ] = max( 0, $v - round( $coupon_session->product_discount_tax + $coupon_session->shipping_discount_tax, $cart->dp ) );
-				break;
+		if ( version_compare( WC_VERSION, '3.2.0', '>=' ) ) {
+			$taxes = $cart->get_cart_contents_taxes();
+			if ( count( $taxes ) > 0 ) {
+				foreach ( $taxes as $j => $v ) {
+					$taxes[ $j ] = max( 0, $v - round( $coupon_session->product_discount_tax + $coupon_session->shipping_discount_tax, $cart->dp ) );
+					break;
+				}
+				$cart->set_cart_contents_taxes( $taxes );
+			}
+		}
+		else {
+			if ( isset( $cart->taxes ) && count( $cart->taxes ) > 0 ) {
+				foreach ( $cart->taxes as $j => $v ) {
+					$cart->taxes[ $j ] = max( 0, $v - round( $coupon_session->product_discount_tax + $coupon_session->shipping_discount_tax, $cart->dp ) );
+					break;
+				}
 			}
 		}
 		/*
@@ -180,9 +216,18 @@ class AwoCoupon_Helper_Estore_Woocommerce_Coupon extends AwoCoupon_Library_Coupo
 
 		if ( isset( $cart->total ) ) {
 			// the cart total
-			$cart->total = max( 0, $cart->total - round( $coupon_session->product_discount + $coupon_session->shipping_discount, $cart->dp ) );
+			$total_discount = 0;
+			foreach ( $coupon_session->processed_coupons as $coupon ) {
+				if ( $coupon->is_discount_before_tax == 1) {
+					$total_discount += $coupon->product_discount_notax + $coupon->product_discount_tax + $coupon->shipping_discount_notax + $coupon->shipping_discount_tax;
+				}
+				else {
+					$total_discount += $coupon->product_discount + $coupon->shipping_discount;
+				}
+			}
+			$cart->total = max( 0, $cart->total - $total_discount );
 		}
-
+//printr($coupon_session);
 		return;
 	}
 
@@ -193,7 +238,9 @@ class AwoCoupon_Helper_Estore_Woocommerce_Coupon extends AwoCoupon_Library_Coupo
 	}
 
 	public function cart_coupon_displayname( $coupon_code ) {
-		$this->init();
+		if ( $this->init() === false ) {
+			return;
+		}
 
 		$coupon_session = $this->session_get( 'coupon' );
 		if ( empty( $coupon_session->processed_coupons ) ) {
@@ -210,7 +257,6 @@ class AwoCoupon_Helper_Estore_Woocommerce_Coupon extends AwoCoupon_Library_Coupo
 	}
 
 	public function order_new( $order_id ) {
-		$this->init();
 		$this->save_coupon_history( (int) $order_id );
 		return true;
 	}
@@ -221,12 +267,24 @@ class AwoCoupon_Helper_Estore_Woocommerce_Coupon extends AwoCoupon_Library_Coupo
 		return true;
 	}
 
+	public function is_coupon_only_in_store( $coupon_code ) {
+		if ( empty( $coupon_code ) ) {
+			return false;
+		}
+		if ( (int) $this->params->get( 'enable_store_coupon', 0 ) !== 1 ) {
+			return false;
+		}
+		$tmp = AC()->db->get_value( 'SELECT id FROM #__awocoupon WHERE estore="' . $this->estore . '" AND coupon_code="' . AC()->db->escape( trim( $coupon_code ) ) . '"' );
+		if ( ! empty( $tmp ) ) {
+			return false;
+		}
+		return $this->is_coupon_in_store( $coupon_code );
+	}
+
 	protected function initialize_coupon() {
-		//$this->o_cart->remove_coupons();
 		$coupon_session = $this->session_get( 'coupon' );
 		if ( ! empty( $coupon_session->processed_coupons ) && ! empty( $this->o_cart->applied_coupons ) ) {
 			foreach ( $coupon_session->processed_coupons as $coupon ) {
-				//WC()->cart->remove_coupon($coupon->orig_coupon_code); # causes infinite loop
 				$coupon_code = wc_format_coupon_code( $coupon->coupon_code );
 				$position = array_search( $coupon_code, $this->o_cart->applied_coupons );
 				if ( false !== $position ) {
@@ -264,7 +322,14 @@ class AwoCoupon_Helper_Estore_Woocommerce_Coupon extends AwoCoupon_Library_Coupo
 		}
 		if ( ! empty( $coupon_code ) ) {
 
-			$order_total = $this->o_cart->total;
+			//$order_total = $this->o_cart->total;
+			// order total excluding discount
+			if ( $this->o_cart->get_shipping_total() <= 0 && empty( $this->o_cart->shipping_methods ) ) {
+				$this->_disable_couponprocess = true;
+				$this->o_cart->calculate_shipping();
+				$this->_disable_couponprocess = false;
+			}
+			$order_total = $this->o_cart->get_subtotal() + $this->o_cart->get_subtotal_tax() + $this->o_cart->get_shipping_total() + $this->o_cart->get_shipping_tax() + $this->o_cart->get_fee_total() + $this->o_cart->get_fee_tax();
 
 			$user = AC()->helper->get_user();
 			$user_email = isset( $this->posted_order['billing_email'] ) ? $this->posted_order['billing_email'] : WC()->checkout->get_value( 'billing_email' );
@@ -318,18 +383,25 @@ class AwoCoupon_Helper_Estore_Woocommerce_Coupon extends AwoCoupon_Library_Coupo
 	}
 
 	protected function get_storeshipping() {
+		$this->_disable_couponprocess = true;
 		$this->o_cart->calculate_shipping();
+		$this->_disable_couponprocess = false;
+
 		$shipping_id = 0;
 		$chosen_shipping_methods = WC()->session->get( 'chosen_shipping_methods' );
 		if ( ! empty( $chosen_shipping_methods[0] ) ) {
-			list( $x, $shipping_id ) = explode( ':', $chosen_shipping_methods[0] );
+			if ( strpos( $chosen_shipping_methods[0], ':' ) !== false ) {
+				list( $x, $shipping_id ) = explode( ':', $chosen_shipping_methods[0] );
+			} else {
+				$shipping_id = $chosen_shipping_methods[0];
+			}
 		}
 		$shippings = array();
 		$shippings[] = (object) array(
 			'shipping_id' => $shipping_id,
 			'total_notax' => $this->o_cart->shipping_total,
 			'total' => $this->o_cart->shipping_total + $this->o_cart->shipping_tax_total,
-			'tax_rate' => empty( $this->o_cart->shipping_total ) ? 0 : ( $this->o_cart->shipping_tax_total ) / $this->o_cart->shipping_total,
+			'tax_rate' => empty( round( $this->o_cart->shipping_total, 10 ) ) ? 0 : ( $this->o_cart->shipping_tax_total ) / $this->o_cart->shipping_total,
 			'totaldiscount' => 0,
 			'totaldiscount_notax' => 0,
 			'totaldiscount_tax' => 0,
@@ -357,6 +429,7 @@ class AwoCoupon_Helper_Estore_Woocommerce_Coupon extends AwoCoupon_Library_Coupo
 
 	protected function get_customeraddress() {
 		$address = (object) array(
+			'email' => isset( $this->posted_order['billing_email'] ) ? $this->posted_order['billing_email'] : WC()->checkout->get_value( 'billing_email' ),
 			'state_id' => 0,
 			'state_name' => '',
 			'country_id' => 0,
@@ -430,10 +503,6 @@ class AwoCoupon_Helper_Estore_Woocommerce_Coupon extends AwoCoupon_Library_Coupo
 		$this->product_total = 0;
 		$this->product_qty  = 0;
 
-		//JPluginHelper::importPlugin('awocoupon');
-		//$dispatcher = JDispatcher::getInstance();
-		//$dispatcher->trigger('awoDefineCartItemsBefore', array(& $this->cart_products, $this));
-
 		$cart_contents = $this->o_cart->get_cart();
 		foreach ( $cart_contents as $cartpricekey => $product ) {
 			$product_id = $product['product_id'];
@@ -445,12 +514,11 @@ class AwoCoupon_Helper_Estore_Woocommerce_Coupon extends AwoCoupon_Library_Coupo
 				continue;
 			}
 
-			//$price_notax = $product['line_total']/$product['quantity'];
 			if ( ! isset( $product['line_tax'] ) ) {
 				$product['line_tax'] = 0;
 			}
-			$price_notax = $product['data']->get_price();
-			$price = $price_notax + $product['line_tax'] / $product['quantity'];
+			$price_notax = $product['line_subtotal'] / $product['quantity'];
+			$price = $price_notax + $product['line_subtotal_tax'] / $product['quantity'];
 
 			$product_discount = max( 0, $product['data']->get_regular_price() - $product['data']->get_price() );
 
@@ -470,9 +538,6 @@ class AwoCoupon_Helper_Estore_Woocommerce_Coupon extends AwoCoupon_Library_Coupo
 			$this->product_total += $product['quantity'] * $price;
 			$this->product_qty += $product['quantity'];
 		}
-		//JPluginHelper::importPlugin('awocoupon');
-		//$dispatcher = JDispatcher::getInstance();
-		//$dispatcher->trigger('awoDefineCartItemsAfter', array(& $this->cart->items_def, & $this->cart->items, $this->cart_products, $this));
 
 		parent::define_cart_items();
 	}

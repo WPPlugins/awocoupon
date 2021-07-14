@@ -7,7 +7,7 @@
  * @Website : http://awodev.com
  **/
 
-if ( ! defined( 'ABSPATH' ) ) {
+if ( ! defined( '_AWO_' ) ) {
 	exit;
 }
 
@@ -15,13 +15,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Class
  **/
 class AwoCoupon_Admin_Menu {
-
-	/**
-	 * Constructor
-	 **/
-	public function __construct() {
-		add_action( 'admin_enqueue_scripts', array( $this, 'admin_scripts' ) );
-	}
 
 	/**
 	 * Generate menu
@@ -42,32 +35,33 @@ class AwoCoupon_Admin_Menu {
 		$img_path = AWOCOUPON_ASEET_URL . '/images';
 		$this->menu_items = array(
 			array(
-				AC()->lang->trx( 'AwoCoupon' ),
+				AC()->lang->__( 'AwoCoupon' ),
 				$this->my_admin_link . '/',
 				$img_path . '/awocoupon-small.png',
 				array(
-					array( AC()->lang->trx( 'Dashboard' ), $this->my_admin_link . '/', $img_path . '/icon-16-home.png' ),
-					array( AC()->lang->trx( 'Configuration' ), $this->my_admin_link . '/config', $img_path . '/icon-16-config.png' ),
-					array( AC()->lang->trx( 'About' ), $this->my_admin_link . '/about', $img_path . '/icon-16-info.png' ),
+					array( AC()->lang->__( 'Dashboard' ), $this->my_admin_link . '/', $img_path . '/icon-16-home.png' ),
+					array( AC()->lang->__( 'Configuration' ), $this->my_admin_link . '/config', $img_path . '/icon-16-config.png' ),
+					array( AC()->lang->__( 'About' ), $this->my_admin_link . '/about', $img_path . '/icon-16-info.png' ),
 				),
 			),
 			array(
-				AC()->lang->trx( 'Coupons' ),
+				AC()->lang->__( 'Coupons' ),
 				$this->my_admin_link . '/coupon',
 				$img_path . '/icon-16-coupons.png',
 				array(
-					array( AC()->lang->trx( 'New Coupon' ), $this->my_admin_link . '/coupon/edit', $img_path . '/icon-16-new.png' ),
-					array( AC()->lang->trx( 'Coupons' ), $this->my_admin_link . '/coupon', $img_path . '/icon-16-list.png' ),
-					array( AC()->lang->trx( 'Automatic Discounts' ), $this->my_admin_link . '/couponauto', $img_path . '/icon-16-auto.png' ),
-					array( AC()->lang->trx( 'Generate Coupons' ), $this->my_admin_link . '/coupon/generate', $img_path . '/icon-16-copy.png' ),
+					array( AC()->lang->__( 'New Coupon' ), $this->my_admin_link . '/coupon/edit', $img_path . '/icon-16-new.png' ),
+					array( AC()->lang->__( 'Coupons' ), $this->my_admin_link . '/coupon', $img_path . '/icon-16-list.png' ),
+					array( AC()->lang->__( 'Automatic Discounts' ), $this->my_admin_link . '/couponauto', $img_path . '/icon-16-auto.png' ),
+					array( AC()->lang->__( 'Generate Coupons' ), $this->my_admin_link . '/coupon/generate', $img_path . '/icon-16-copy.png' ),
+					array( AC()->lang->__( 'Import' ), $this->my_admin_link . '/import', $img_path.'/icon-16-import.png' ),
 				),
 			),
 			array(
-				AC()->lang->trx( 'History of Uses' ),
+				AC()->lang->__( 'History of Uses' ),
 				$this->my_admin_link . '/history',
 				$img_path . '/icon-16-history.png',
 				array(
-					array( AC()->lang->trx( 'Coupons' ), $this->my_admin_link . '/history', $img_path . '/icon-16-coupons.png' ),
+					array( AC()->lang->__( 'Coupons' ), $this->my_admin_link . '/history', $img_path . '/icon-16-coupons.png' ),
 				),
 			),
 		);
@@ -85,18 +79,6 @@ class AwoCoupon_Admin_Menu {
 				$this->menu_items[] = call_user_func( array( $class, 'define_menu' ) );
 			}
 		}
-	}
-
-	/**
-	 * Add menu scripts and css
-	 **/
-	public function admin_scripts() {
-
-		wp_enqueue_style( 'awocoupon-stylecss', AWOCOUPON_ASEET_URL . '/css/style.css', array(), AWOCOUPON_VERSION );
-		wp_enqueue_style( 'awocoupon-menucss', AWOCOUPON_ASEET_URL . '/css/menu.css', array(), AWOCOUPON_VERSION );
-
-		wp_enqueue_script( 'awocoupon-bootstrap', AWOCOUPON_ASEET_URL . '/js/bootstrap.min.js', array( 'jquery' ), AWOCOUPON_VERSION );
-		wp_enqueue_script( 'awocoupon-menujs', AWOCOUPON_ASEET_URL . '/js/menu.js', array( 'jquery' ), AWOCOUPON_VERSION );
 	}
 
 	/**
@@ -227,4 +209,3 @@ class AwoCoupon_Admin_Menu {
 	}
 }
 
-return new AwoCoupon_Admin_Menu();

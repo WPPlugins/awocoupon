@@ -7,7 +7,7 @@
  * @Website : http://awodev.com
  **/
 
-if ( ! defined( 'ABSPATH' ) ) {
+if ( ! defined( '_AWO_' ) ) {
 	exit;
 }
 
@@ -18,29 +18,29 @@ $display = $item->text;
 $inner_html = '';
 switch ( (string) $item->text ) {
 	// Check for "Start" item
-	case AC()->lang->trx( 'Start' ):
+	case AC()->lang->__( 'Start' ):
 		//$icon = 'icon-backward icon-first';
 		$icon = 'icon-navigation';
 		$inner_html = '&laquo;';
 		break;
 
 	// Check for "Prev" item
-	case AC()->lang->trx( 'Prev' ) === $item->text:
-		$item->text = AC()->lang->trx( 'Previous' );
+	case AC()->lang->__( 'Prev' ) === $item->text:
+		$item->text = AC()->lang->__( 'Previous' );
 		//$icon = 'icon-step-backward icon-previous';
 		$icon = 'icon-navigation';
 		$inner_html = '&lsaquo;';
 		break;
 
 	// Check for "Next" item
-	case AC()->lang->trx( 'Next' ):
+	case AC()->lang->__( 'Next' ):
 		//$icon = 'icon-step-forward icon-next';
 		$icon = 'icon-navigation';
 		$inner_html = '&rsaquo;';
 		break;
 
 	// Check for "End" item
-	case AC()->lang->trx( 'End' ):
+	case AC()->lang->__( 'End' ):
 		//$icon = 'icon-forward icon-last';
 		$icon = 'icon-navigation';
 		$inner_html = '&raquo;';

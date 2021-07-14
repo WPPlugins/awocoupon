@@ -7,7 +7,7 @@
  * @Website : http://awodev.com
  **/
 
-if ( ! defined( 'ABSPATH' ) ) {
+if ( ! defined( '_AWO_' ) ) {
 	exit;
 }
 
@@ -26,7 +26,7 @@ jQuery( document ).ready(function() {
 
 <?php
 /*<div class="wrap">
-	<h1 class="wp-heading-inline"><?php echo AC()->lang->trx('Coupons'); ?></h1>
+	<h1 class="wp-heading-inline"><?php echo AC()->lang->__('Coupons'); ?></h1>
 </div>
 <hr class="wp-header-end">*/
 ?>

@@ -7,7 +7,7 @@
  * @Website : http://awodev.com
  **/
 
-if ( ! defined( 'ABSPATH' ) ) {
+if ( ! defined( '_AWO_' ) ) {
 	exit;
 }
 
@@ -36,15 +36,15 @@ class AwoCoupon_Admin_Class_Couponauto extends AwoCoupon_Library_Class {
 	public function get_columns() {
 		$columns = array(
 			'cb' => '<input type="checkbox" onclick="jQuery(this.form).find(\'td.checkcolumn input:checkbox\').prop(\'checked\',this.checked);" />',
-			'coupon_code' => AC()->lang->trx( 'Coupon Code' ),
-			'function_type' => AC()->lang->trx( 'Function Type' ),
-			'coupon_value_type' => AC()->lang->trx( 'Value Type' ),
-			'coupon_value' => AC()->lang->trx( 'Value' ),
-			'num_uses' => AC()->lang->trx( 'Number of Uses' ),
-			'discount_type' => AC()->lang->trx( 'Discount Type' ),
-			'ordering' => AC()->lang->trx( 'Ordering' ),
-			'published' => AC()->lang->trx( 'Published' ),
-			'id' => AC()->lang->trx( 'ID' ),
+			'coupon_code' => AC()->lang->__( 'Coupon Code' ),
+			'function_type' => AC()->lang->__( 'Function Type' ),
+			'coupon_value_type' => AC()->lang->__( 'Value Type' ),
+			'coupon_value' => AC()->lang->__( 'Value' ),
+			'num_uses' => AC()->lang->__( 'Number of Uses' ),
+			'discount_type' => AC()->lang->__( 'Discount Type' ),
+			'ordering' => AC()->lang->__( 'Ordering' ),
+			'published' => AC()->lang->__( 'Published' ),
+			'id' => AC()->lang->__( 'ID' ),
 		);
 		return $columns;
 	}
@@ -73,7 +73,7 @@ class AwoCoupon_Admin_Class_Couponauto extends AwoCoupon_Library_Class {
 	 */
 	protected function get_row_action( $row ) {
 		return array(
-			'delete' => '<a href="#/couponauto?task=delete&id=' . $row->id . '" class="submitdelete aria-button-if-js" onclick=\'return showNotice.warn();\'>' . AC()->lang->trx( 'Delete' ) . '</a>',
+			'delete' => '<a href="#/couponauto?task=delete&id=' . $row->id . '" class="submitdelete aria-button-if-js" onclick=\'return showNotice.warn();\'>' . AC()->lang->__( 'Delete' ) . '</a>',
 		);
 	}
 
@@ -130,7 +130,7 @@ class AwoCoupon_Admin_Class_Couponauto extends AwoCoupon_Library_Class {
 		$discount_type = '--';
 		$min_value = '--';
 		if ( empty( $row->num_of_uses_total ) && empty( $row->num_of_uses_customer ) ) {
-			$num_of_uses = AC()->lang->trx( 'Unlimited' );
+			$num_of_uses = AC()->lang->__( 'Unlimited' );
 		} else {
 			$num_of_uses = '';
 			if ( ! empty( $row->num_of_uses_total ) ) {
@@ -164,11 +164,11 @@ class AwoCoupon_Admin_Class_Couponauto extends AwoCoupon_Library_Class {
 	public function column_published( $row ) {
 		if ( 1 == $row->published ) {
 			$img = AWOCOUPON_ASEET_URL . '/images/published.png';
-			$alt = AC()->lang->trx( 'Published' );
+			$alt = AC()->lang->__( 'Published' );
 			$link = '#/couponauto?task=unpublish&id=' . $row->id;
 		} else {
 			$img = AWOCOUPON_ASEET_URL . '/images/unpublished.png';
-			$alt = AC()->lang->trx( 'Unpublished' );
+			$alt = AC()->lang->__( 'Unpublished' );
 			$link = '#/couponauto?task=publish&id=' . $row->id;
 		}
 		return '<a href="' . $link . '"><img src="' . $img . '" width="16" height="16" class="hand" border="0" alt="' . $alt . '" title="' . $alt . '"/></a>';
@@ -279,7 +279,7 @@ class AwoCoupon_Admin_Class_Couponauto extends AwoCoupon_Library_Class {
 		$row = AC()->db->get_table_instance( '#__awocoupon_auto', 'id', (int) $data['id'] );
 		$row = AC()->db->bind_table_instance( $row, $data );
 		if ( ! $row ) {
-			$errors[] = AC()->lang->trx( 'Unable to bind item' );
+			$errors[] = AC()->lang->__( 'Unable to bind item' );
 		}
 
 		$row->id = (int) $row->id;
@@ -315,10 +315,10 @@ class AwoCoupon_Admin_Class_Couponauto extends AwoCoupon_Library_Class {
 		$err = array();
 
 		if ( empty( $row->coupon_id ) || ! ctype_digit( $row->coupon_id ) ) {
-			$err[] = AC()->lang->trx( 'Coupon' ) . ': ' . AC()->lang->trx( 'Select an Item' );
+			$err[] = AC()->lang->_e_select(  AC()->lang->__( 'Coupon' ) );
 		}
 		if ( empty( $row->published ) || ! in_array( $row->published, array( '1', '-1' ) ) ) {
-			$err[] = AC()->lang->trx( 'Published' ) . ': ' . AC()->lang->trx( 'please enter a valid value' );
+			$err[] = AC()->lang->_e_valid(  AC()->lang->__( 'Published' ) );
 		}
 
 		return $err;

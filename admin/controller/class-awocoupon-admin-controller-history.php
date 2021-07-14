@@ -7,7 +7,7 @@
  * @Website : http://awodev.com
  **/
 
-if ( ! defined( 'ABSPATH' ) ) {
+if ( ! defined( '_AWO_' ) ) {
 	exit;
 }
 
@@ -76,7 +76,7 @@ class AwoCoupon_Admin_Controller_History extends AwoCoupon_Library_Controller {
 	 **/
 	public function do_coupondelete() {
 		$this->cmodel->delete( array( (int) AC()->helper->get_request( 'id' ) ) );
-		AC()->helper->set_message( AC()->lang->trx( 'Item(s) deleted' ) );
+		AC()->helper->set_message( AC()->lang->__( 'Item(s) deleted' ) );
 		AC()->helper->redirect( 'history' );
 	}
 
@@ -85,7 +85,7 @@ class AwoCoupon_Admin_Controller_History extends AwoCoupon_Library_Controller {
 	 **/
 	public function do_coupondeletebulk() {
 		$this->cmodel->delete( AC()->helper->get_request( 'ids' ) );
-		AC()->helper->set_message( AC()->lang->trx( 'Item(s) deleted' ) );
+		AC()->helper->set_message( AC()->lang->__( 'Item(s) deleted' ) );
 		AC()->helper->redirect( 'history' );
 	}
 

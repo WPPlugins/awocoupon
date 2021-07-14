@@ -7,7 +7,7 @@
  * @Website : http://awodev.com
  **/
 
-if ( ! defined( 'ABSPATH' ) ) {
+if ( ! defined( '_AWO_' ) ) {
 	exit;
 }
 
@@ -171,7 +171,7 @@ class Awocoupon_Library_Pagination_Base {
 		$html = null;
 
 		if ( $this->pages_total > 1 ) {
-			$html .= sprintf( AC()->lang->trx( 'Page %s of %s' ), $this->pages_current, $this->pages_total );
+			$html .= sprintf( AC()->lang->__( 'Page %s of %s' ), $this->pages_current, $this->pages_total );
 		}
 
 		return $html;
@@ -196,10 +196,10 @@ class Awocoupon_Library_Pagination_Base {
 
 		// If there are results found.
 		if ( $this->total > 0 ) {
-			$msg = sprintf( AC()->lang->trx( 'Results %s - %s of %s' ), $from_result, $to_result, $this->total );
+			$msg = sprintf( AC()->lang->__( 'Results %s - %s of %s' ), $from_result, $to_result, $this->total );
 			$html .= "\n" . $msg;
 		} else {
-			$html .= "\n" . AC()->lang->trx( 'No records found.' );
+			$html .= "\n" . AC()->lang->__( 'No records found.' );
 		}
 
 		return $html;
@@ -303,9 +303,9 @@ class Awocoupon_Library_Pagination_Base {
 			$limits[] = $this->select_option( "$i" );
 		}
 
-		$limits[] = $this->select_option( '50', AC()->lang->trx( '50' ) );
-		$limits[] = $this->select_option( '100', AC()->lang->trx( '100' ) );
-		$limits[] = $this->select_option( '0', AC()->lang->trx( 'All' ) );
+		$limits[] = $this->select_option( '50', AC()->lang->__( '50' ) );
+		$limits[] = $this->select_option( '100', AC()->lang->__( '100' ) );
+		$limits[] = $this->select_option( '0', AC()->lang->__( 'All' ) );
 
 		$selected = $this->viewall ? 0 : $this->limit;
 
@@ -608,7 +608,7 @@ class Awocoupon_Library_Pagination_Base {
 		}
 
 		$data->all = AC()->helper->new_class( 'Awocoupon_Library_Pagination_Object' );
-		$data->all->init( AC()->lang->trx( 'View All' ), $this->prefix );
+		$data->all->init( AC()->lang->__( 'View All' ), $this->prefix );
 
 		if ( ! $this->viewall ) {
 			$data->all->base = '0';
@@ -617,10 +617,10 @@ class Awocoupon_Library_Pagination_Base {
 
 		// Set the start and previous data objects.
 		$data->start = AC()->helper->new_class( 'Awocoupon_Library_Pagination_Object' );
-		$data->start->init( AC()->lang->trx( 'Start' ), $this->prefix );
+		$data->start->init( AC()->lang->__( 'Start' ), $this->prefix );
 
 		$data->previous = AC()->helper->new_class( 'Awocoupon_Library_Pagination_Object' );
-		$data->previous->init( AC()->lang->trx( 'Prev' ), $this->prefix );
+		$data->previous->init( AC()->lang->__( 'Prev' ), $this->prefix );
 
 		if ( $this->pages_current > 1 ) {
 			$page = ( $this->pages_current - 2 ) * $this->limit;
@@ -636,10 +636,10 @@ class Awocoupon_Library_Pagination_Base {
 
 		// Set the next and end data objects.
 		$data->next = AC()->helper->new_class( 'Awocoupon_Library_Pagination_Object' );
-		$data->next->init( AC()->lang->trx( 'Next' ), $this->prefix );
+		$data->next->init( AC()->lang->__( 'Next' ), $this->prefix );
 
 		$data->end = AC()->helper->new_class( 'Awocoupon_Library_Pagination_Object' );
-		$data->end->init( AC()->lang->trx( 'End' ), $this->prefix );
+		$data->end->init( AC()->lang->__( 'End' ), $this->prefix );
 
 		if ( $this->pages_current < $this->pages_total ) {
 			$next = $this->pages_current * $this->limit;

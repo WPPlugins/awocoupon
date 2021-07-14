@@ -3,11 +3,10 @@
  * Plugin Name: AwoCoupon
  * Plugin URI: http://awodev.com/
  * Description: Coupons enhanced
- * Version: 3.0.0
+ * Version: 3.1.1
  * Author: Seyi Awofadeju
  * Author URI: http://awodev.com
- * Requires at least: 4.4
- * Tested up to: 4.7
+ * Requires at least: 4.8
  *
  * Text Domain: awocoupon
  * Domain Path: /media/language/
@@ -32,7 +31,7 @@ final class AwoCoupon {
 	 *
 	 * @var string
 	 */
-	public $version = '3.0.0';
+	public $version = '3.1.1';
 
 	/**
 	 * Create instance of class
@@ -99,8 +98,8 @@ final class AwoCoupon {
 	 * Construct.
 	 */
 	public function __construct() {
-ini_set( 'display_errors' , 1 );
-error_reporting(E_ALL);
+		$this->define( '_AWO_', 1 );
+
 		if ( ! class_exists( 'AwoCoupon_Helper_Helper' ) ) {
 			require dirname( __FILE__ ) . '/helper/class-awocoupon-helper-helper.php';
 		}
@@ -118,11 +117,6 @@ error_reporting(E_ALL);
 	 * Init AwoCoupon when WordPress Initialises.
 	 */
 	public function init() {
-
-		// Before init action.
-		if ( ! session_id() ) {
-			session_start();
-		}
 
 		// Define constants.
 		$this->define( 'AWOCOUPON_PLUGIN_FILE', __FILE__ );
@@ -218,13 +212,4 @@ error_reporting(E_ALL);
 
 }
 
-
-
-/**
- * Main instance of AwoCoupon.
- */
-function ac() {
-	return AwoCoupon::instance();
-}
-
-AC();
+AwoCoupon::instance();

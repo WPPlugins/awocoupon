@@ -7,7 +7,6 @@
  **/
 
 
-var $j = jQuery.noConflict();  // added so jquery does not conflict with mootools
 var ext = 3;
 
 
@@ -181,7 +180,7 @@ function populateparent() {
 	couponvalue_type_change();
 
 	jQuery( 'input[name=coupon_value_def]', 'form[name="adminForm"]' ).blur();
-	$j( "#modal_coupon_value_def" ).empty().remove();
+	jQuery( "#modal_coupon_value_def" ).empty().remove();
 }
 
 if ( typeof Object.keys != 'function' ) {

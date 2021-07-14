@@ -7,7 +7,7 @@
  * @Website : http://awodev.com
  **/
 
-if ( ! defined( 'ABSPATH' ) ) {
+if ( ! defined( '_AWO_' ) ) {
 	exit;
 }
 
@@ -18,21 +18,21 @@ label.awbtn {
 }
 </style>
 
-<fieldset class="inline-edit-col-left"><legend class="inline-edit-legend"><?php echo AC()->lang->trx( 'General' ); ?></legend>
+<fieldset class="inline-edit-col-left"><legend class="inline-edit-legend"><?php echo AC()->lang->__( 'General' ); ?></legend>
 	<div class="inner" >
 		<?php
 		if ( 'published' == $data->row->state ) {
 			$img = AWOCOUPON_ASEET_URL . '/images/published.png';
-			$alt = AC()->lang->trx( 'Published' );
+			$alt = AC()->lang->__( 'Published' );
 		} elseif ( 'template' == $data->row->state ) {
 			$img = AWOCOUPON_ASEET_URL . '/images/template.png';
-			$alt = AC()->lang->trx( 'Coupon template' );
+			$alt = AC()->lang->__( 'Coupon template' );
 		} else {
 			$img = AWOCOUPON_ASEET_URL . '/images/unpublished.png';
-			$alt = AC()->lang->trx( 'Unpublished' );
+			$alt = AC()->lang->__( 'Unpublished' );
 		}
 		if ( empty( $data->row->num_of_uses_total ) && empty( $data->row->num_of_uses_customer ) ) {
-			$num_of_uses = AC()->lang->trx( 'Unlimited' );
+			$num_of_uses = AC()->lang->__( 'Unlimited' );
 		} else {
 			$num_of_uses = array();
 			if ( ! empty( $data->row->num_of_uses_total ) ) {
@@ -54,99 +54,99 @@ label.awbtn {
 				: AC()->coupon->get_value_print( $data->row->coupon_value_def, $data->row->coupon_value_type );
 		$exclude_str = array();
 		if ( ! empty( $data->row->params->exclude_special ) ) {
-			$exclude_str[] = AC()->lang->trx( 'Specials' );
+			$exclude_str[] = AC()->lang->__( 'Specials' );
 		}
 		if ( ! empty( $data->row->params->exclude_discounted ) ) {
-			$exclude_str[] = AC()->lang->trx( 'Discounted' );
+			$exclude_str[] = AC()->lang->__( 'Discounted' );
 		}
 		?>
 
 		<table class="widefat striped">
-		<tr><td><?php echo AC()->lang->trx( 'Coupon Code' ); ?></td>
+		<tr><td><?php echo AC()->lang->__( 'Coupon Code' ); ?></td>
 			<td><?php echo $data->row->coupon_code; ?></td>
 		</tr>
-		<tr><td><?php echo AC()->lang->trx( 'Secret Key' ); ?></td>
+		<tr><td><?php echo AC()->lang->__( 'Secret Key' ); ?></td>
 			<td><?php echo $data->row->passcode; ?></td>
 		</tr>
 		<?php if ( ! empty( $data->row->upc ) ) { ?>
-			<tr valign="top"><td><?php echo AC()->lang->trx( 'UPC' ); ?></td>
+			<tr valign="top"><td><?php echo AC()->lang->__( 'UPC' ); ?></td>
 				<td><?php echo $data->row->upc; ?></td>
 			</tr>
 		<?php } ?>
-		<tr><td><?php echo AC()->lang->trx( 'State' ); ?></td>
+		<tr><td><?php echo AC()->lang->__( 'State' ); ?></td>
 			<td ><?php echo '<img src="' . $img . '" width="16" height="16" border="0" alt="' . $alt . '" title="' . $alt . '" />'; ?></td>
 		</tr>
-		<tr><td><?php echo AC()->lang->trx( 'Function Type' ); ?></td>
+		<tr><td><?php echo AC()->lang->__( 'Function Type' ); ?></td>
 			<td><?php echo $function_type; ?></td>
 		</tr>
 		<?php if ( ! empty( $num_of_uses ) ) { ?>
-			<tr><td><?php echo AC()->lang->trx( 'Number of Uses' ); ?></td>
+			<tr><td><?php echo AC()->lang->__( 'Number of Uses' ); ?></td>
 				<td><?php echo $num_of_uses; ?></td>
 			</tr>
 		<?php } ?>
 		<?php if ( ! empty( $coupon_value_type ) ) { ?>
-			<tr valign="top"><td><?php echo AC()->lang->trx( 'Percent or Amount' ); ?></td>
+			<tr valign="top"><td><?php echo AC()->lang->__( 'Percent or Amount' ); ?></td>
 				<td><?php echo $coupon_value_type; ?></td>
 			</tr>
 		<?php } ?>
 		<?php if ( ! empty( $discount_type ) ) { ?>
-			<tr valign="top"><td><?php echo AC()->lang->trx( 'Discount Type' ); ?></td>
+			<tr valign="top"><td><?php echo AC()->lang->__( 'Discount Type' ); ?></td>
 				<td><?php echo $discount_type; ?></td>
 			</tr>
 		<?php } ?>
 		<?php if ( ! empty( $coupon_value ) ) { ?>
-			<tr valign="top"><td><?php echo AC()->lang->trx( 'Value' ); ?></td>
+			<tr valign="top"><td><?php echo AC()->lang->__( 'Value' ); ?></td>
 				<td><?php echo $coupon_value; ?></td>
 			</tr>
 		<?php } ?>
 		<?php if ( ! empty( $data->row->min_value ) ) { ?>
-			<tr><td><?php echo AC()->lang->trx( 'Minimum Value' ); ?></td>
+			<tr><td><?php echo AC()->lang->__( 'Minimum Value' ); ?></td>
 				<td><?php echo number_format( $data->row->min_value, 2 ) . ' ' . AC()->helper->vars( 'min_value_type', ! empty( $data->row->params->min_value_type ) ? $data->row->params->min_value_type : 'overall' ); ?></td>
 			</tr>
 		<?php } ?>
 		<?php if ( ! empty( $data->row->params->min_qty ) ) { ?>
-			<tr><td><?php echo AC()->lang->trx( 'Minimum Product Quantity' ); ?></td>
+			<tr><td><?php echo AC()->lang->__( 'Minimum Product Quantity' ); ?></td>
 				<td><?php echo number_format( $data->row->params->min_qty, 2 ) . ' ' . AC()->helper->vars( 'discount_type', ! empty( $data->row->params->min_qty_type ) ? $data->row->params->min_qty_type : 'overall' ); ?></td>
 			</tr>
 		<?php } ?>
 
 		<?php if ( ! empty( $data->row->params->max_discount_qty ) ) { ?>
-			<tr><td><?php echo AC()->lang->trx( 'Maximum Discount Qty' ); ?></td>
+			<tr><td><?php echo AC()->lang->__( 'Maximum Discount Qty' ); ?></td>
 				<td><?php echo $data->row->params->max_discount_qty; ?></td>
 			</tr>
 		<?php } ?>
 		<?php if ( ! empty( $data->row->asset[1]->qty ) ) { ?>
-			<tr><td><?php echo AC()->lang->trx( 'BuyX' ); ?></td>
+			<tr><td><?php echo AC()->lang->__( 'BuyX' ); ?></td>
 				<td><?php echo $data->row->asset[1]->qty; ?></td>
 			</tr>
 		<?php } ?>
 		<?php if ( ! empty( $data->row->asset[2]->qty ) ) { ?>
-			<tr><td><?php echo AC()->lang->trx( 'GetY' ); ?></td>
+			<tr><td><?php echo AC()->lang->__( 'GetY' ); ?></td>
 				<td><?php echo $data->row->asset[2]->qty; ?></td>
 			</tr>
 		<?php } ?>
 
 		<?php if ( ! empty( $data->row->startdate ) ) { ?>
-			<tr><td><?php echo AC()->lang->trx( 'Start Date' ); ?></td>
+			<tr><td><?php echo AC()->lang->__( 'Start Date' ); ?></td>
 				<td><?php echo $data->row->startdate; ?></td>
 			</tr>
 		<?php } ?>
 		<?php if ( ! empty( $data->row->expiration ) ) { ?>
-			<tr><td><?php echo AC()->lang->trx( 'Expiration' ); ?></td>
+			<tr><td><?php echo AC()->lang->__( 'Expiration' ); ?></td>
 				<td><?php echo $data->row->expiration; ?></td>
 			</tr>
 		<?php } ?>
 		<?php if ( ! empty( $exclude_str ) ) { ?>
-			<tr><td><?php echo AC()->lang->trx( 'Exclude' ); ?></td>
+			<tr><td><?php echo AC()->lang->__( 'Exclude' ); ?></td>
 				<td><?php echo implode( ', ', $exclude_str ); ?></td>
 			</tr>
 		<?php } ?>
 		<?php if ( ! empty( $data->row->note ) ) { ?>
-			<tr><td><?php echo AC()->lang->trx( 'Admin Note' ); ?></td>
+			<tr><td><?php echo AC()->lang->__( 'Admin Note' ); ?></td>
 				<td><?php echo nl2br( $data->row->note ); ?></td>
 			</tr>
 		<?php } ?>
-			<tr><td><?php echo AC()->lang->trx( 'History of Uses' ); ?></td>
+			<tr><td><?php echo AC()->lang->__( 'History of Uses' ); ?></td>
 				<td><?php echo $data->row->num_used; ?></td>
 			</tr>
 		</table>
@@ -167,11 +167,11 @@ if ( ! empty( $data->row->asset[ $asset_key ] ) ) {
 			<thead>
 				<tr>
 					<th width="5">#</th>
-					<th class="title" width="1%"><?php echo AC()->lang->trx( 'ID' ); ?></th>
-					<th class="title"><?php echo AC()->lang->trx( 'Mode' ); ?></th>
-					<th class="title"><?php echo AC()->lang->trx( 'Asset' ); ?></th>
+					<th class="title" width="1%"><?php echo AC()->lang->__( 'ID' ); ?></th>
+					<th class="title"><?php echo AC()->lang->__( 'Mode' ); ?></th>
+					<th class="title"><?php echo AC()->lang->__( 'Asset' ); ?></th>
 					<?php if ( 'coupon' == $asset_type ) { ?>
-						<th class="title"><?php echo AC()->lang->trx( 'State' ); ?></th>
+						<th class="title"><?php echo AC()->lang->__( 'State' ); ?></th>
 					<?php } ?>
 				</tr>
 			</thead>
@@ -195,13 +195,13 @@ if ( ! empty( $data->row->asset[ $asset_key ] ) ) {
 					if ( 'coupon' == $asset_type ) {
 						if ( 'published' == $row->state ) {
 							$img = AWOCOUPON_ASEET_URL . '/images/published.png';
-							$alt = AC()->lang->trx( 'Published' );
+							$alt = AC()->lang->__( 'Published' );
 						} elseif ( 'template' == $row->state ) {
 							$img = AWOCOUPON_ASEET_URL . '/images/template.png';
-							$alt = AC()->lang->trx( 'Coupon template' );
+							$alt = AC()->lang->__( 'Coupon template' );
 						} else {
 							$img = AWOCOUPON_ASEET_URL . '/images/unpublished.png';
-							$alt = AC()->lang->trx( 'Unpublished' );
+							$alt = AC()->lang->__( 'Unpublished' );
 						}
 					}
 					?>
@@ -210,10 +210,10 @@ if ( ! empty( $data->row->asset[ $asset_key ] ) ) {
 					<td align="right"><?php echo $row->asset_id; ?>&nbsp;&nbsp;</td>
 					<td>
 						<?php if ( empty( $r1->mode ) || 'include' == $r1->mode ) { ?>
-							<label class="awbtn active awbtn-success" style="display: inline-block; line-height: 18px; margin: 0; min-width: 84px; padding: 2px 12px;"><?php echo AC()->lang->trx( 'Include' ); ?></label>
+							<label class="awbtn active awbtn-success" style="display: inline-block; line-height: 18px; margin: 0; min-width: 84px; padding: 2px 12px;"><?php echo AC()->lang->__( 'Include' ); ?></label>
 						<?php } ?>
 						<?php if ( ! empty( $r1->mode ) && 'exclude' == $r1->mode ) { ?>
-							<label class="awbtn active awbtn-danger" style="display: inline-block; line-height: 18px; margin: 0; min-width: 84px; padding: 2px 12px;"><?php echo AC()->lang->trx( 'Exclude' ); ?></label>
+							<label class="awbtn active awbtn-danger" style="display: inline-block; line-height: 18px; margin: 0; min-width: 84px; padding: 2px 12px;"><?php echo AC()->lang->__( 'Exclude' ); ?></label>
 						<?php } ?>
 					</td>
 					<td align=""><?php echo $row->asset_name; ?></td>

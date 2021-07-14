@@ -7,7 +7,7 @@
  * @Website : http://awodev.com
  **/
 
-if ( ! defined( 'ABSPATH' ) ) {
+if ( ! defined( '_AWO_' ) ) {
 	exit;
 }
 
@@ -26,7 +26,7 @@ class AwoCoupon_Library_Class {
 
 		$this->_layout = AC()->helper->get_request( 'layout', 'default' );
 
-		$this->limit = AC()->helper->get_userstate_request( 'global.limit', 'limit', apply_filters( 'woocommerce_api_keys_settings_items_per_page', 10 ) );
+		$this->limit = AC()->helper->get_userstate_request( 'global.limit', 'limit', AC()->store->get_itemsperpage() );
 		$current_page = AC()->helper->get_userstate_request( $this->name . '.page', 'paged', 1 );
 		$current_page = max( 1, (int) $current_page );
 		$this->limitstart = 1 < $current_page ? $this->limit * ( $current_page - 1 ) : 0;
@@ -157,7 +157,7 @@ class AwoCoupon_Library_Class {
 		}
 		$out .= '</div>';
 
-		$out .= '<button type="button" class="toggle-row"><span class="screen-reader-text">' . AC()->lang->trx( 'Show more details' ) . '</span></button>';
+		$out .= '<button type="button" class="toggle-row"><span class="screen-reader-text">' . AC()->lang->__( 'Show more details' ) . '</span></button>';
 
 		return $out;
 	}

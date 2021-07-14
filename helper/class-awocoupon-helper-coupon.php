@@ -7,7 +7,7 @@
  * @Website : http://awodev.com
  **/
 
-if ( ! defined( 'ABSPATH' ) ) {
+if ( ! defined( '_AWO_' ) ) {
 	exit;
 }
 
@@ -180,10 +180,10 @@ class AwoCoupon_Helper_Coupon {
 		$curr = 0;
 		$text = '';
 		if ( ! empty( $vdef_options['order'] ) && 'first' != $vdef_options['order'] ) {
-			$text .= '<div>' . AC()->lang->trx( 'Ordering' ) . ': ' . AC()->helper->vars( 'buy_xy_process_type', $vdef_options['order'] ) . '</div>';
+			$text .= '<div>' . AC()->lang->__( 'Ordering' ) . ': ' . AC()->helper->vars( 'buy_xy_process_type', $vdef_options['order'] ) . '</div>';
 		}
 		if ( ! empty( $vdef_options['qty_type'] ) && 'distinct' == $vdef_options['qty_type'] ) {
-			$text .= '<div>' . AC()->lang->trx( 'Apply Distinct Count' ) . '</div>';
+			$text .= '<div>' . AC()->lang->__( 'Apply Distinct Count' ) . '</div>';
 		}
 		if ( ! empty( $text ) ) {
 			$text .= '<hr>';
@@ -194,11 +194,11 @@ class AwoCoupon_Helper_Coupon {
 			if ( empty( $vdef_options['type'] ) || 'progressive' == $vdef_options['type'] ) {
 				if ( empty( $val ) ) {
 					$text .= 1 == $curr
-						? '<div>' . sprintf( AC()->lang->trx( '%1$s- item(s) >> exclude from discount' ), $qty_str ) . '</div>'
-						: '<div>' . sprintf( AC()->lang->trx( '%1$s+ item(s) >> exclude from discount' ), $qty_str ) . '</div>';
+						? '<div>' . sprintf( AC()->lang->__( '%1$s- item(s) >> exclude from discount' ), $qty_str ) . '</div>'
+						: '<div>' . sprintf( AC()->lang->__( '%1$s+ item(s) >> exclude from discount' ), $qty_str ) . '</div>';
 				} else {
 					$val = 'percent' == $coupon_value_type ? round( $val, 2 ) . '%' : number_format( $val, 2 ) . ' ' . AC()->helper->vars( 'coupon_value_type', $coupon_value_type );
-					$text .= '<div>' . sprintf( AC()->lang->trx( '%1$s+ item(s) >> total discount %2$s' ), $qty_str,$val ) . '</div>';
+					$text .= '<div>' . sprintf( AC()->lang->__( '%1$s+ item(s) >> total discount %2$s' ), $qty_str,$val ) . '</div>';
 				}
 			} elseif ( 'step' == $vdef_options['type'] ) {
 				if ( empty( $val ) ) {
@@ -220,7 +220,7 @@ class AwoCoupon_Helper_Coupon {
 				}
 
 				$qty2_str = empty( $qty2 ) ? '---' : str_repeat( '&nbsp;', max( 0, 3 - strlen( $qty2 - 1 ) ) ) . ( $qty2 - 1 );
-				$text .= '<div>' . sprintf( AC()->lang->trx( '%1$s to %2$s item(s) >> discount %3$s' ), $qty_str, $qty2_str, $val ) . '</div>';
+				$text .= '<div>' . sprintf( AC()->lang->__( '%1$s to %2$s item(s) >> discount %3$s' ), $qty_str, $qty2_str, $val ) . '</div>';
 			}
 		}
 

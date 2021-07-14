@@ -7,7 +7,7 @@
  * @Website : http://awodev.com
  **/
 
-if ( ! defined( 'ABSPATH' ) ) {
+if ( ! defined( '_AWO_' ) ) {
 	exit;
 }
 
@@ -1600,7 +1600,7 @@ class AwoCoupon_Library_Coupon {
 			}
 
 			if ( empty( $display_text ) && $isauto ) {
-				$display_text = '(' . AC()->lang->trx( 'Discount' ) . ')';
+				$display_text = '(' . AC()->lang->__( 'Discount' ) . ')';
 			} else {
 				if ( empty( $display_text ) ) {
 					$display_text = $r[1]['coupon_code'];
@@ -1652,7 +1652,7 @@ class AwoCoupon_Library_Coupon {
 		}
 
 		if ( ! empty( $auto_codes ) && count( $coupon_codes_noauto ) != count( $coupon_codes ) ) {
-			array_unshift( $coupon_codes_noauto, '(' . AC()->lang->trx( 'Discount' ) . ')' );
+			array_unshift( $coupon_codes_noauto, '(' . AC()->lang->__( 'Discount' ) . ')' );
 		}
 		$user = AC()->helper->get_user();
 
@@ -1861,27 +1861,37 @@ class AwoCoupon_Library_Coupon {
 		return $this->session_get( 'coupon' );
 	}
 
-	protected function return_false( $key ) {
-		static $awocoupon_err_msg;
+	public function is_couponcode_in_session( $coupon_code ) {
+		$coupon_session = $this->get_coupon_session();
+		if ( empty( $coupon_session->coupon_code_internal ) ) {
+			return false;
+		}
 
+		$is_casesensitive = AC()->coupon->is_case_sensitive();
+		return $this->is_coupon_in_array( $is_casesensitive, $coupon_code, explode( ';', $coupon_session->coupon_code_internal ) );
+	}
+
+	protected function return_false( $key, $type = 'key', $force = 'donotforce' ) {
 		if ( $this->reprocess ) {
 			return;
 		}
 
-		if ( ( empty( $this->coupon_row ) && empty( $awocoupon_err_msg[-1] ) )
-			|| ( ! empty( $this->coupon_row )
-						&& empty( $this->coupon_row->isauto )
-						&& empty( $awocoupon_err_msg[ $this->coupon_row->id ] ) )
-		) {
-			$awocoupon_err_msg[ empty( $this->coupon_row ) ? -1 : $this->coupon_row->id ] = 1;
+		if ( empty( $this->coupon_row ) || ( ! empty( $this->coupon_row ) && empty( $this->coupon_row->isauto ) ) ) {
 
-			// display error to screen, if coupon is being set
-			$err = AC()->lang->get_data( $this->params->get( 'idlang_' . $key ) );
+			// display error to screen, if coupon is being set.
+			$err = 'custom_error' === $type ? $key : AC()->lang->get_data( $this->params->get( 'idlang_' . $key ) );
 			if ( empty( $err ) ) {
 				$err = $this->params->get( $key, $this->default_err_msg );
 			}
+			if ( ! empty( $this->coupon_row ) && 'force' !== $force && 'combination' === $this->coupon_row->function_type ) {
+				$err = $this->params->get( $key, $this->default_err_msg );
+			}
 			if ( ! empty( $err ) ) {
-				$this->error_msgs[ $this->coupon_row->id ] = ( ! empty( $this->coupon_row ) ? $this->coupon_row->coupon_code . ': ' : '' ) . $err;
+				if ( empty( $this->coupon_row ) ) {
+					$this->error_msgs[0] = $err;
+				} else {
+					$this->error_msgs[ $this->coupon_row->id ] = $this->coupon_row->coupon_code . ': ' . $err;
+				}
 			}
 		}
 
@@ -1936,15 +1946,17 @@ class AwoCoupon_Library_Coupon {
 	}
 
 	protected function session_get( $name, $default = null ) {
-		if ( ! isset( $_SESSION['awocoupon']['site'][ $name ] ) ) {
-			return $default;
-		}
-		$value = $_SESSION['awocoupon']['site'][ $name ];
+		$value = AC()->helper->get_session( 'site', $name, $default );
 		if ( empty( $value ) ) {
 			return $value;
 		}
-		$value = json_decode( $value, true );
-		$value = json_last_error() == JSON_ERROR_NONE ? $this->array_to_object( $value ) : $_SESSION['awocoupon']['site'][ $name ];
+
+		if ( ! is_array( $value ) && ! is_object( $value ) ) {
+			$tmp = $value;
+			$value = json_decode( $value, true );
+			$value = json_last_error() === JSON_ERROR_NONE ? $this->array_to_object( $value ) : $tmp;
+		}
+
 		return $value;
 	}
 
@@ -1952,7 +1964,7 @@ class AwoCoupon_Library_Coupon {
 		if ( is_object( $value ) ) {
 			$value = json_encode( $value );
 		}
-		$_SESSION['awocoupon']['site'][ $name ] = $value;
+		AC()->helper->set_session( 'site', $name, $value );
 	}
 
 	private function array_to_object( $array ) {
@@ -2523,7 +2535,7 @@ class AwoCoupon_Library_Coupon {
 
 	private function couponvalidate_min_total_qty( $coupon_row ) {
 		if ( ! empty( $coupon_row->params->min_value_type ) && ! empty( $coupon_row->min_value ) ) {
-			if ( 'specific' == $coupon_row->params->min_value_typ ) {
+			if ( 'specific' == $coupon_row->params->min_value_type ) {
 				if ( round( $coupon_row->specific_min_value, 4 ) < $coupon_row->min_value ) {
 					return 'errMinVal';
 				}

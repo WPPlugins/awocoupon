@@ -1,10 +1,10 @@
-=== AwoCoupon ===
+﻿=== AwoCoupon ===
 Contributors: awodev 
 Donate link:http://awodev.com
 Tags: coupon, woocommerce, gift certificate, automatic
 Requires at least: 4.8
-Tested up to: 4.8.1
-Stable tag: 3.0.0
+Tested up to: 5.8
+Stable tag: 3.1.1
 
 AwoCoupon is an efficient and powerful coupon system for WooCommerce. It provides more features for discounting and includes automatic discounts.
 
@@ -24,8 +24,19 @@ Major features of AwoCoupon
 Compatibility
 
 *   Tested on WooCommerce 3.0.0 and up
-*   For multiingual sites, requires [Polylang](https://en-gb.wordpress.org/plugins/polylang/) plugin
-*   For user groups, requires [Groups](https://en-gb.wordpress.org/plugins/groups/) plugin
+*   For multiingual sites, requires [Polylang](https://wordpress.org/plugins/polylang/) plugin
+*   For user groups, requires [Groups](https://wordpress.org/plugins/groups/) plugin
+
+Do you need more functionality with great support?  Check out the [Premium Version](https://awodev.com/products/wordpress/awocoupon).  Major features include:
+
+*   Gift certificates: use a voucher until the value runs out
+*   Buy X Get Y Coupons
+*   Create combination coupons which allow you to add multiple coupons into one
+*   Customer store credit: use balance directly in cart
+*   Sell vouchers in your store: customers purchase voucher and automatically receive email with valid code, email fully customizable
+*   Add to cart coupon links
+*   Send a voucher through email to anyone
+*   Reports
 
 == Installation ==
 

@@ -503,6 +503,9 @@ class AwoCoupon_Helper_Estore_Woocommerce_Coupon extends AwoCoupon_Library_Coupo
 		$this->product_total = 0;
 		$this->product_qty  = 0;
 
+		$this->_disable_couponprocess = true;
+		$this->o_cart->calculate_totals();
+		$this->_disable_couponprocess = false;
 		$cart_contents = $this->o_cart->get_cart();
 		foreach ( $cart_contents as $cartpricekey => $product ) {
 			$product_id = $product['product_id'];

@@ -13,5 +13,5 @@ if ( ! defined( '_AWO_' ) ) {
 
 ?>
 <script>
-	<?php echo file_get_contents( AWOCOUPON_ASEET_URL . '/js/awocoupon.load.js' ); ?>
+	<?php echo file_get_contents( AWOCOUPON_DIR . '/media/assets/js/awocoupon.load.js' ); ?>
 </script>

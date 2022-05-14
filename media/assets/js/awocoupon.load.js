@@ -15,23 +15,21 @@ jQuery( document ).ready( function () {
 	jQuery( '.awbtn-group label:not(.active)' ).click( function() {
 		var label = jQuery( this );
 		var input = jQuery( '#' + label.attr( 'for' ) );
-		//if (!input.prop('checked')) {
 		label.closest( '.awbtn-group' ).find( 'label' ).removeClass( 'active awbtn-success awbtn-danger awbtn-primary' );
 		if ( input.val() == '' ) {
 			label.addClass( 'active awbtn-primary' );
-		} else if ( input.val() == 0 || input.val() == 'exclude' ) {
+		} else if ( input.val() == 0 || input.val() == 'exclude' || input.val() == 'subtract' ) {
 			label.addClass( 'active awbtn-danger' );
 		} else {
 			label.addClass( 'active awbtn-success' );
 		}
 		input.prop( 'checked', true );
-		//}
 		input.click().change(); // needed for ie and hidden elements not being recognized
 	});
 	jQuery( '.awbtn-group input[checked=checked]' ).each(function(){
 		if ( jQuery( this ).val() == '' ) {
 			jQuery( 'label[for=' + jQuery( this ).attr( 'id' ) + ']' ).addClass( 'active awbtn-primary' );
-		} else if ( jQuery( this ).val() == 0 || jQuery( this ).val() == 'exclude' ) {
+		} else if ( jQuery( this ).val() == 0 || jQuery( this ).val() == 'exclude' || jQuery( this ).val() == 'subtract' ) {
 			jQuery( 'label[for=' + jQuery( this ).attr( 'id' ) + ']' ).addClass( 'active awbtn-danger' );
 		} else {
 			jQuery( 'label[for=' + jQuery( this ).attr( 'id' ) + ']' ).addClass( 'active awbtn-success' );

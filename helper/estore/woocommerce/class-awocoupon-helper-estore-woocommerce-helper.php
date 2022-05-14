@@ -41,6 +41,11 @@ class Awocoupon_Helper_Estore_Woocommerce_Helper {
 			require( ABSPATH . 'wp-admin/includes/plugin.php' );
 		}
 		$is_group = is_plugin_active( 'groups/groups.php' ) ? true : false;
+		$is_bkinggroup = false;
+		if ( $is_group !== true ) {
+			$is_bkinggroup = is_plugin_active( 'b2bking-wholesale-for-woocommerce/b2bking.php' ) ? true : false;
+		}
+
 		include_once( AWOCOUPON_DIR . '/../woocommerce/includes/class-wc-countries.php' ); // Defines countries and states
 		$countryclass = new WC_Countries(); // Countries class
 
@@ -73,6 +78,13 @@ class Awocoupon_Helper_Estore_Woocommerce_Helper {
 				 SELECT a.coupon_id,a.asset_id,a.asset_key,a.asset_type,a.qty,CONVERT(b.name USING utf8) AS asset_name,a.order_by
 				  FROM #__awocoupon_asset a
 				  JOIN #__groups_group b ON b.group_id=a.asset_id
+				 WHERE a.asset_type="usergroup" AND a.coupon_id IN (' . $coupon_ids . ')
+			' : '' ) . '
+			' . ( $is_bkinggroup ? '
+								UNION
+				 SELECT a.coupon_id,a.asset_id,a.asset_key,a.asset_type,a.qty,CONVERT(b.post_title USING utf8) AS asset_name,a.order_by
+				  FROM #__awocoupon_asset a
+				  JOIN #__posts b ON b.ID=a.asset_id AND b.post_type="b2bking_group"
 				 WHERE a.asset_type="usergroup" AND a.coupon_id IN (' . $coupon_ids . ')
 			' : '' ) . '
 								UNION
@@ -314,7 +326,12 @@ class Awocoupon_Helper_Estore_Woocommerce_Helper {
 	}
 
 	public function get_groups( $shoppergroup_id = null, $search = null, $limit = null, $limitstart = null, $orderby = null, $orderbydir = null ) {
-		if ( ! is_plugin_active( 'groups/groups.php' ) ) {
+		$is_group = is_plugin_active( 'groups/groups.php' ) ? true : false;
+		$is_bkinggroup = false;
+		if ( $is_group !== true ) {
+			$is_bkinggroup = is_plugin_active( 'b2bking-wholesale-for-woocommerce/b2bking.php' ) ? true : false;
+		}
+		if ( $is_group !== true && $is_bkinggroup !== true ) {
 			return null;
 		}
 
@@ -324,14 +341,24 @@ class Awocoupon_Helper_Estore_Woocommerce_Helper {
 			$orderbydir = '';
 		}
 
-		$sql = 'SELECT SQL_CALC_FOUND_ROWS group_id AS id,name AS label,name 
-				  FROM #__groups_group
-				 WHERE 1=1
-				 ' . ( ! empty( $shoppergroup_id ) ? ' AND group_id IN (' . AC()->helper->scrubids( $shoppergroup_id ) . ') ' : '' ) . '
-				 ' . ( ! empty( $search ) ? ' AND name LIKE "%' . AC()->db->escape( trim( strtolower( $search ) ), true ) . '%" ' : '' ) . ' 
-				 ORDER BY ' . ( empty( $orderby ) ? 'name,group_id' : $orderby ) . ' ' . ( ! empty( $orderbydir ) ? $orderbydir : '' ) . '
-				 ' . ( ! empty( $limit ) ? ' LIMIT ' . ( ! empty( $limitstart ) ? $limitstart . ',' : '' ) . ' ' . (int) $limit . ' ' : '' );
-
+		if ( $is_group ) {
+			$sql = 'SELECT SQL_CALC_FOUND_ROWS group_id AS id,name AS label,name 
+					  FROM #__groups_group
+					 WHERE 1=1
+					 ' . ( ! empty( $shoppergroup_id ) ? ' AND group_id IN (' . AC()->helper->scrubids( $shoppergroup_id ) . ') ' : '' ) . '
+					 ' . ( ! empty( $search ) ? ' AND name LIKE "%' . AC()->db->escape( trim( strtolower( $search ) ), true ) . '%" ' : '' ) . ' 
+					 ORDER BY ' . ( empty( $orderby ) ? 'name,group_id' : $orderby ) . ' ' . ( ! empty( $orderbydir ) ? $orderbydir : '' ) . '
+					 ' . ( ! empty( $limit ) ? ' LIMIT ' . ( ! empty( $limitstart ) ? $limitstart . ',' : '' ) . ' ' . (int) $limit . ' ' : '' );
+		}
+		elseif( $is_bkinggroup ) {
+			$sql = 'SELECT SQL_CALC_FOUND_ROWS ID AS id,post_title AS label,post_title AS name 
+					  FROM #__posts
+					 WHERE post_type="b2bking_group" AND post_status="publish"
+					 ' . ( ! empty( $shoppergroup_id ) ? ' AND ID IN (' . AC()->helper->scrubids( $shoppergroup_id ) . ') ' : '' ) . '
+					 ' . ( ! empty( $search ) ? ' AND post_title LIKE "%' . AC()->db->escape( trim( strtolower( $search ) ), true ) . '%" ' : '' ) . ' 
+					 ORDER BY ' . ( empty( $orderby ) ? 'label,id' : $orderby ) . ' ' . ( ! empty( $orderbydir ) ? $orderbydir : '' ) . '
+					 ' . ( ! empty( $limit ) ? ' LIMIT ' . ( ! empty( $limitstart ) ? $limitstart . ',' : '' ) . ' ' . (int) $limit . ' ' : '' );
+		}
 		 return AC()->db->get_objectlist( $sql, 'id' );
 	}
 
@@ -339,10 +366,21 @@ class Awocoupon_Helper_Estore_Woocommerce_Helper {
 		if ( ! function_exists( 'is_plugin_active' ) ) {
 			require( ABSPATH . 'wp-admin/includes/plugin.php' );
 		}
-		if ( ! is_plugin_active( 'groups/groups.php' ) ) {
-			return array();
+		$is_group = is_plugin_active( 'groups/groups.php' ) ? true : false;
+		$is_bkinggroup = false;
+		if ( $is_group !== true ) {
+			$is_bkinggroup = is_plugin_active( 'b2bking-wholesale-for-woocommerce/b2bking.php' ) ? true : false;
 		}
-		return AC()->db->get_column( 'SELECT group_id FROM #__groups_user_group WHERE user_id=' . (int) $user_id );
+		if ( $is_group !== true && $is_bkinggroup !== true ) {
+			return null;
+		}
+
+		if ( $is_group ) {
+			return AC()->db->get_column( 'SELECT group_id FROM #__groups_user_group WHERE user_id=' . (int) $user_id );
+		}
+		elseif( $is_bkinggroup ) {
+			return AC()->db->get_column( 'SELECT meta_value FROM #__usermeta WHERE user_id=' . (int) $user_id . ' AND meta_key="b2bking_customergroup"' );
+		}
 	}
 
 	public function get_users( $user_id = null, $search = null, $limit = null, $limitstart = null, $orderby = null, $orderbydir = null ) {

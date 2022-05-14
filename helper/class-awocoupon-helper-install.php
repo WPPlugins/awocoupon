@@ -134,7 +134,7 @@ class AwoCoupon_Helper_Install {
 			if ( count( $queries ) != 0 ) {
 				foreach ( $queries as $query ) {
 					$query = trim( $query );
-					if ( '' != $query && '#' != $query{0} ) {
+					if ( '' !== $query && substr( trim( $query ), 0, 1 ) !== '#' ) {
 						AC()->db->query( $query );
 					}
 				}

@@ -181,9 +181,9 @@ class AwoCoupon_Helper_Helper {
 
 	public function scrubids( $ids ) {
 		if ( ! is_array( $ids ) ) {
-			$ids = array( $ids );
+			$ids = explode( ',', $ids );
 		}
-		array_walk( $ids, create_function( '&$val', '$val = (int)$val;' ) );
+		$ids = array_map( 'intval', $ids );
 		if ( empty( $ids ) ) {
 			$ids = array( 0 );
 		}

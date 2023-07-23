@@ -299,7 +299,7 @@ class AwoCoupon_Library_Class {
 	}
 
 	protected function get_list_count( $query ) {
-		$rows = AC()->db->query( $query );
+		$rows = AC()->db->get_arraylist( $query );
 		return (int) count( $rows );
 	}
 

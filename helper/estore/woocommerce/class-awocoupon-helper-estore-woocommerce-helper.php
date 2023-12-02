@@ -186,7 +186,6 @@ class Awocoupon_Helper_Estore_Woocommerce_Helper {
 		$sql = 'SELECT SQL_CALC_FOUND_ROWS
 					p.ID AS id,CONCAT(p.post_title," (",p.ID,")") AS label,p.ID as sku,p.post_title AS product_name
 				  FROM #__posts p
-				  LEFT JOIN #__postmeta sku ON sku.post_id=p.ID AND sku.meta_key="_sku"
 				 WHERE p.post_type="product"
 				 ' . ( $is_published ? ' AND p.post_status="publish" ' : '' ) . '
 				 ' . ( ! empty( $product_id ) ? ' AND p.ID IN (' . AC()->helper->scrubids( $product_id ) . ') ' : '' ) . '
@@ -477,13 +476,23 @@ class Awocoupon_Helper_Estore_Woocommerce_Helper {
 	}
 
 	public function get_order( $order_id ) {
-		return AC()->db->get_object('
-			SELECT p.*,p.ID AS order_id,p.ID AS order_number, total.meta_value AS order_total,pcn.meta_value AS order_currency
-			  FROM #__posts p
-			  LEFT JOIN #__postmeta total ON total.post_id=p.ID AND total.meta_key="_order_total"
-			  LEFT JOIN #__postmeta pcn ON pcn.post_id=p.ID AND pcn.meta_key="_order_currency"
-			 WHERE p.ID=' . (int) $order_id . '
-		');
+		if ( version_compare( WC_VERSION, '8', '>=' ) ) {
+			return AC()->db->get_object('
+				SELECT p.*,p.ID AS order_id,p.ID AS order_number, o.total_amount AS order_total,o.currency AS order_currency
+				  FROM #__posts p
+				  LEFT JOIN #__wc_orders o ON o.id=p.ID
+				 WHERE p.ID=' . (int) $order_id . '
+			');
+		}
+		else {
+			return AC()->db->get_object('
+				SELECT p.*,p.ID AS order_id,p.ID AS order_number, total.meta_value AS order_total,pcn.meta_value AS order_currency
+				  FROM #__posts p
+				  LEFT JOIN #__postmeta total ON total.post_id=p.ID AND total.meta_key="_order_total"
+				  LEFT JOIN #__postmeta pcn ON pcn.post_id=p.ID AND pcn.meta_key="_order_currency"
+				 WHERE p.ID=' . (int) $order_id . '
+			');
+		}
 	}
 
 	public function get_order_link( $order_id ) {
@@ -492,27 +501,52 @@ class Awocoupon_Helper_Estore_Woocommerce_Helper {
 
 	public function sql_history_coupon( $where, $having, $orderby ) {
 
-		$sql = 'SELECT c.id,c.coupon_code,c.num_of_uses_total,c.num_of_uses_customer,c.coupon_value_type,c.coupon_value,
-					 c.min_value,c.discount_type,c.function_type,c.startdate,c.expiration,c.state,
-					 uu.coupon_id,uu.coupon_entered_id,c2.coupon_code as coupon_entered_code,
-					 uu.id as use_id,pfn.meta_value AS first_name,pln.meta_value AS last_name,uu.user_id,
-					 (uu.coupon_discount+uu.shipping_discount) AS discount,uu.productids,uu.timestamp,uu.user_email,
-					 p.ID AS order_id,p.ID AS order_number,
-					 u.user_login as _username, pfn.meta_value AS _fname, pln.meta_value AS _lname,p.post_date AS _created_on
-				 FROM #__awocoupon_history uu
-				 JOIN #__awocoupon c ON c.id=uu.coupon_id
-				 LEFT JOIN #__awocoupon c2 ON c2.id=uu.coupon_entered_id
-				 LEFT JOIN #__awocoupon_tag t ON t.coupon_id=c.id
-				 LEFT JOIN #__posts p ON p.ID=uu.order_id AND p.post_type="shop_order"
-				 LEFT JOIN #__postmeta pfn ON pfn.post_id=uu.order_id AND pfn.meta_key="_billing_first_name"
-				 LEFT JOIN #__postmeta pln ON pln.post_id=uu.order_id AND pln.meta_key="_billing_last_name"
-				 LEFT JOIN #__users u ON u.ID=uu.user_id
-				WHERE uu.estore="' . $this->estore . '" AND uu.session_id IS NULL
-				' . ( ! empty( $where ) && is_array( $where ) ? ' AND ' . implode( ' AND ', $where ) . ' ' : '' ) . '
-				GROUP BY uu.id
-				' . ( ! empty( $having ) && is_array( $having ) ? ' HAVING ' . implode( ' AND ', $having ) . ' ' : '' ) . '
-				' . ( ! empty( $orderby ) ? ' ORDER BY ' . $orderby . ' ' : '' ) . '
-				';
+		if ( version_compare( WC_VERSION, '8', '>=' ) ) {
+			$sql = 'SELECT c.id,c.coupon_code,c.num_of_uses_total,c.num_of_uses_customer,c.coupon_value_type,c.coupon_value,
+						 c.min_value,c.discount_type,c.function_type,c.startdate,c.expiration,c.state,
+						 uu.coupon_id,uu.coupon_entered_id,c2.coupon_code as coupon_entered_code,
+						 uu.id as use_id,b.first_name,b.last_name,uu.user_id,
+						 (uu.coupon_discount+uu.shipping_discount) AS discount,uu.productids,uu.timestamp,uu.user_email,
+						 o.id AS order_id,o.id AS order_number,
+						 u.user_login as _username, b.first_name AS _fname, b.last_name AS _lname,o.date_created_gmt AS _created_on
+					 FROM #__awocoupon_history uu
+					 JOIN #__awocoupon c ON c.id=uu.coupon_id
+					 LEFT JOIN #__awocoupon c2 ON c2.id=uu.coupon_entered_id
+					 LEFT JOIN #__awocoupon_tag t ON t.coupon_id=c.id
+					 LEFT JOIN #__wc_orders o ON o.id=uu.order_id
+					 LEFT JOIN #__wc_order_addresses b ON b.order_id=o.id AND b.address_type="billing"
+					 LEFT JOIN #__users u ON u.ID=uu.user_id
+					WHERE uu.estore="' . $this->estore . '" AND uu.session_id IS NULL
+					' . ( ! empty( $where ) && is_array( $where ) ? ' AND ' . implode( ' AND ', $where ) . ' ' : '' ) . '
+					GROUP BY uu.id
+					' . ( ! empty( $having ) && is_array( $having ) ? ' HAVING ' . implode( ' AND ', $having ) . ' ' : '' ) . '
+					' . ( ! empty( $orderby ) ? ' ORDER BY ' . $orderby . ' ' : '' ) . '
+					';
+		}
+		else {
+			$sql = 'SELECT c.id,c.coupon_code,c.num_of_uses_total,c.num_of_uses_customer,c.coupon_value_type,c.coupon_value,
+						 c.min_value,c.discount_type,c.function_type,c.startdate,c.expiration,c.state,
+						 uu.coupon_id,uu.coupon_entered_id,c2.coupon_code as coupon_entered_code,
+						 uu.id as use_id,pfn.meta_value AS first_name,pln.meta_value AS last_name,uu.user_id,
+						 (uu.coupon_discount+uu.shipping_discount) AS discount,uu.productids,uu.timestamp,uu.user_email,
+						 p.ID AS order_id,p.ID AS order_number,
+						 u.user_login as _username, pfn.meta_value AS _fname, pln.meta_value AS _lname,p.post_date AS _created_on
+					 FROM #__awocoupon_history uu
+					 JOIN #__awocoupon c ON c.id=uu.coupon_id
+					 LEFT JOIN #__awocoupon c2 ON c2.id=uu.coupon_entered_id
+					 LEFT JOIN #__awocoupon_tag t ON t.coupon_id=c.id
+					 LEFT JOIN #__posts p ON p.ID=uu.order_id AND p.post_type IN ( "shop_order", "shop_order_placehold" )
+					 LEFT JOIN #__postmeta pfn ON pfn.post_id=uu.order_id AND pfn.meta_key="_billing_first_name"
+					 LEFT JOIN #__postmeta pln ON pln.post_id=uu.order_id AND pln.meta_key="_billing_last_name"
+					 LEFT JOIN #__users u ON u.ID=uu.user_id
+					WHERE uu.estore="' . $this->estore . '" AND uu.session_id IS NULL
+					' . ( ! empty( $where ) && is_array( $where ) ? ' AND ' . implode( ' AND ', $where ) . ' ' : '' ) . '
+					GROUP BY uu.id
+					' . ( ! empty( $having ) && is_array( $having ) ? ' HAVING ' . implode( ' AND ', $having ) . ' ' : '' ) . '
+					' . ( ! empty( $orderby ) ? ' ORDER BY ' . $orderby . ' ' : '' ) . '
+					';
+		}
+
 		return $sql;
 	}
 

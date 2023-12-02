@@ -459,7 +459,12 @@ class AwoCoupon_Helper_Estore_Woocommerce_Coupon extends AwoCoupon_Library_Coupo
 	}
 
 	protected function get_orderemail( $order_id ) {
-		return AC()->db->get_value( 'SELECT meta_value FROM #__postmeta WHERE post_id=' . (int) $order_id . ' AND meta_key="_billing_email"' );
+		if ( version_compare( WC_VERSION, '8', '>=' ) ) {
+			return AC()->db->get_value( 'SELECT billing_email FROM #__wc_orders WHERE id=' . (int) $order_id );
+		}
+		else {
+			return AC()->db->get_value( 'SELECT meta_value FROM #__postmeta WHERE post_id=' . (int) $order_id . ' AND meta_key="_billing_email"' );
+		}
 	}
 
 	protected function is_customer_num_uses( $coupon_id, $max_num_uses, $customer_num_uses ) {

@@ -199,10 +199,16 @@ class AwoCoupon_Helper_Hook {
 			$alabel = AC()->storecoupon->cart_coupon_displayname( $coupon->get_code() );
 			return empty( $alabel ) ? $label : $alabel;
 		}, 10, 2 );
-		add_action( 'woocommerce_new_order', function( $order_id ) {
+		add_action( 'woocommerce_new_order', function( $order_id, $order ) {
+			if ( $order->get_status() == 'checkout-draft' ) {
+				return;
+			}
 			AC()->storecoupon->order_new( $order_id );
-		} );
+		}, 10, 2 );
 		add_action( 'woocommerce_order_status_changed', function( $order_id, $status_from, $status_to ) {
+			if ( $status_from == 'checkout-draft' ) {
+				AC()->storecoupon->order_new( $order_id );
+			}
 			AC()->storecoupon->order_status_changed( $order_id, $status_from, $status_to );
 		}, 10, 3 );
 		add_filter( 'woocommerce_coupon_error', function( $err, $err_code, $coupon ) {

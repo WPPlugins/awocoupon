@@ -3,7 +3,7 @@
  * Plugin Name: AwoCoupon
  * Plugin URI: http://awodev.com/
  * Description: Coupons enhanced
- * Version: 3.1.6
+ * Version: 3.1.7
  * Author: Seyi Awofadeju
  * Author URI: http://awodev.com
  * Requires at least: 4.8
@@ -31,7 +31,7 @@ final class AwoCoupon {
 	 *
 	 * @var string
 	 */
-	public $version = '3.1.6';
+	public $version = '3.1.7';
 
 	/**
 	 * Create instance of class

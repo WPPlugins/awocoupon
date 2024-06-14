@@ -199,6 +199,56 @@ class AwoCoupon_Helper_Hook {
 			$alabel = AC()->storecoupon->cart_coupon_displayname( $coupon->get_code() );
 			return empty( $alabel ) ? $label : $alabel;
 		}, 10, 2 );
+add_filter( 'rest_request_before_callbacks', function( $response, $handler, $request ) {
+//ini_set("display_errors", 1); error_reporting(E_ALL); restore_error_handler(); trigger_error(	'__route___: ' . $request->get_route() );
+
+	if ( $request->get_route() == '/wc/store/v1/cart/apply-coupon' ) {
+		AC()->storecoupon->disable_finalize_coupon_recalc = true;
+	}
+	if ( $request->get_route() == '/wc/store/v1/cart/remove-coupon' ) {
+		$post = $request->get_body_params();
+		if ( ! empty( $post['code'] ) ) {
+			$coupon_session = AC()->storecoupon->get_coupon_session();
+			if ( ! empty( $coupon_session->processed_coupons ) ) {
+				foreach ( $coupon_session->processed_coupons as $coupon ) {
+					if ( $coupon->display_text == $post['code'] ) {
+						$post['code'] = $coupon->coupon_code;
+						$request->set_body_params( $post );
+						break;
+					}
+				}
+			}
+		}
+	}
+	return $response;
+}, 10, 3 );
+
+add_filter( 'woocommerce_hydration_request_after_callbacks', function( $response, $handler, $request ) {
+	// woo 893
+	if ( ! empty( $response->data['coupons'] ) ) {
+		foreach ( $response->data['coupons'] as $i => $coupon ) {
+			$label = AC()->storecoupon->cart_coupon_displayname( $coupon['code'], $only_code = true );
+			if ( empty( $label ) ) {
+				continue;
+			}
+			$response->data['coupons'][ $i ]['code'] = $label;
+		}
+	}
+	return $response;
+}, 10, 3 );
+add_filter( 'rest_request_after_callbacks', function( $response, $handler, $request ) {
+	// woo 883
+	if ( ! empty( $response->data['coupons'] ) ) {
+		foreach ( $response->data['coupons'] as $i => $coupon ) {
+			$label = AC()->storecoupon->cart_coupon_displayname( $coupon['code'], $only_code = true );
+			if ( empty( $label ) ) {
+				continue;
+			}
+			$response->data['coupons'][ $i ]['code'] = $label;
+		}
+	}
+	return $response;
+}, 10, 3 );
 		add_action( 'woocommerce_new_order', function( $order_id, $order ) {
 			if ( $order->get_status() == 'checkout-draft' ) {
 				return;

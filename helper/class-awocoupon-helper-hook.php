@@ -188,6 +188,9 @@ class AwoCoupon_Helper_Hook {
 		add_filter( 'woocommerce_get_shop_coupon_data', function( $x, $data ) {
 			return AC()->storecoupon->cart_coupon_validate( $data );
 		}, 10, 2 );
+		add_action( 'woocommerce_cart_reset', function( $cart ) {
+			unset( $cart->awocoupon_uniquecartstring );
+		} );
 		add_action( 'woocommerce_after_calculate_totals', function( $cart ) {
 			AC()->storecoupon->cart_calculate_totals( $cart );
 		} );

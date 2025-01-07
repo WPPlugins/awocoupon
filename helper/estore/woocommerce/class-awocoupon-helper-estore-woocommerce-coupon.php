@@ -128,7 +128,7 @@ class AwoCoupon_Helper_Estore_Woocommerce_Coupon extends AwoCoupon_Library_Coupo
 			$cart = $this->o_cart;
 		}
 
-		if ( $force !== true && ! empty( $cart->awocoupon_uniquecartstring ) && $cart->awocoupon_uniquecartstring == $coupon_session->uniquecartstring ) {
+		if ( ! empty( $cart->awocoupon_uniquecartstring ) && $cart->awocoupon_uniquecartstring == $coupon_session->uniquecartstring ) {
 			return;
 		}
 

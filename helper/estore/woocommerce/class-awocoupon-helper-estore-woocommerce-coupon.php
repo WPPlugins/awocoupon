@@ -112,11 +112,13 @@ class AwoCoupon_Helper_Estore_Woocommerce_Coupon extends AwoCoupon_Library_Coupo
 		}
 	}
 
-	public function cart_calculate_totals( & $cart = null ) {
+	public function cart_calculate_totals( & $cart = null, $_is_process_helper = true ) {
 		if ( $this->init() === false ) {
 			return;
 		}
-		$this->process_coupon_helper();
+		if ( $_is_process_helper !== false ) {
+			$this->process_coupon_helper();
+		}
 
 		$coupon_awo_entered_coupon_ids = array();
 		$coupon_session = $this->session_get( 'coupon', '' );
@@ -247,10 +249,85 @@ class AwoCoupon_Helper_Estore_Woocommerce_Coupon extends AwoCoupon_Library_Coupo
 		return;
 	}
 
+	public function order_calculate_totals( $order ) {
+		if ( AC()->is_request( 'admin' ) ) {
+			$sess = AC()->db->get_value( 'SELECT details FROM #__awocoupon_history WHERE order_id=' . (int) $order->get_id() );
+			if ( empty( $sess ) ) {
+				return;
+			}
+			$coupon_session = json_decode( $sess );
+		}
+		else {
+			if ( $order->get_status() != 'checkout-draft' ) {
+				return;
+			}
+			$coupon_session = $this->get_coupon_session();
+			if ( empty( $coupon_session->processed_coupons ) ) {
+				return;
+			}
+		}
+
+		$total_discount = 0;
+		$total_discount_tax = 0;
+		$total_discount_display = 0;
+		foreach ( $order->get_coupons() as $item ) {
+			$awo_coupon = [];
+			foreach ( $coupon_session->processed_coupons as $tmp ) {
+				if ( $tmp->coupon_code == $item->get_code() ) {
+					$awo_coupon[] = $tmp;
+				}
+			}
+			if ( ! empty( $awo_coupon ) ) {
+				foreach ( $awo_coupon as $awo_coupon_row ) {
+					$total_discount += $awo_coupon_row->product_discount + $awo_coupon_row->shipping_discount;
+					$total_discount_tax += $awo_coupon_row->product_discount_tax + $awo_coupon_row->shipping_discount_tax;
+					if ( $awo_coupon_row->is_discount_before_tax ) {
+						$total_discount_display += $awo_coupon_row->product_discount_notax + $awo_coupon_row->shipping_discount_notax;
+					}
+					else {
+						$total_discount_display += $awo_coupon_row->product_discount + $awo_coupon_row->shipping_discount;
+					}
+				}
+			}
+			else {
+				$total_discount += $item->get_discount();
+				$total_discount_tax += $item->get_discount_tax();
+				$total_discount_display += $item->get_discount();
+			}
+		}
+
+		//$order_total_nodiscount = $order->get_shipping_total() + $order->get_cart_tax() + $order->get_shipping_tax() + $order->get_subtotal() + $order->get_total_fees();
+		$order_total_nodiscount = $order->get_shipping_total() + $order->get_cart_tax() + $order->get_shipping_tax() + $order->get_subtotal() + $order->get_total_fees() + $order->get_discount_tax();
+		//$order->set_discount_total( Automattic\WooCommerce\Utilities\NumberUtil::round( $total_discount, wc_get_price_decimals() ) );
+		$order->set_discount_total( Automattic\WooCommerce\Utilities\NumberUtil::round( $total_discount_display, wc_get_price_decimals() ) );
+		$order->set_discount_tax( wc_round_tax_total( $total_discount_tax ) );
+		$order->set_total( Automattic\WooCommerce\Utilities\NumberUtil::round( $order_total_nodiscount - $total_discount, wc_get_price_decimals() ) );
+	}
+
 	public function cart_coupon_delete( $coupon_code = '' ) {
 		$this->init();
-		$coupon_id = (int) AC()->db->get_value( 'SELECT id FROM #__awocoupon WHERE coupon_code="' . AC()->db->escape( $coupon_code ) . '"' );
-		parent::delete_coupon_from_session( $coupon_id );
+
+		parent::delete_coupon_from_session( (int) AC()->db->get_value( 'SELECT id FROM #__awocoupon WHERE coupon_code="' . AC()->db->escape( $coupon_code ) . '"' ) );
+
+		$coupon_session = $this->session_get( 'coupon' );
+		if ( empty( $coupon_session ) ) {
+			$this->coupon_code = null;
+			return;
+		}
+
+		$is_casesensitive = AC()->coupon->is_case_sensitive();
+		$this->coupon_code = $is_casesensitive ? str_replace( $coupon_code, '', $this->coupon_code ) : str_ireplace( $coupon_code, '', $this->coupon_code );
+		if ( empty( $this->coupon_code ) ) {
+			foreach ( $coupon_session->processed_coupons as $coupon ) {
+				if ( ( $is_casesensitive && $coupon->coupon_code == $coupon_code ) || ( ! $is_casesensitive && strtolower( $coupon->coupon_code ) == strtolower( $coupon_code ) ) ) {
+					continue;
+				}
+				$this->coupon_code = $coupon->coupon_code;
+				break;
+			}
+		}
+
+		$this->cart_calculate_totals();
 	}
 
 	public function cart_coupon_displayname( $coupon_code, $only_code = false ) {
@@ -327,7 +404,8 @@ class AwoCoupon_Helper_Estore_Woocommerce_Coupon extends AwoCoupon_Library_Coupo
 			$this->disable_finalize_coupon_recalc = false;
 		}
 		else {
-			$this->cart_calculate_totals();
+			$nullcart = null;
+			$this->cart_calculate_totals( $nullcart, $_is_process_helper = false );
 		}
 
 		return true;

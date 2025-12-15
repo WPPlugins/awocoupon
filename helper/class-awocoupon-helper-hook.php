@@ -254,13 +254,20 @@ add_filter( 'rest_request_after_callbacks', function( $response, $handler, $requ
 }, 10, 3 );
 		add_action( 'woocommerce_new_order', function( $order_id, $order ) {
 			if ( $order->get_status() == 'checkout-draft' ) {
+				// When using WooCommerce Blocks for the checkout process, orders are created when the shopper arrives to the checkout page.
+				// The pending payment status does not accurately reflect the state of these orders, which may be incomplete or unsubmitted.
+				// To accommodate for this, the checkout-draft status is used until the order is submitted. 
 				return;
 			}
 			AC()->storecoupon->order_new( $order_id );
 		}, 10, 2 );
 		add_action( 'woocommerce_order_status_changed', function( $order_id, $status_from, $status_to ) {
-			if ( $status_from == 'checkout-draft' ) {
-				AC()->storecoupon->order_new( $order_id );
+			if ( version_compare( WC_VERSION, '10', '<' ) ) {
+				// with version 10 and up, hook woocommerce_new_order is called when the order is complete,
+				// even if it is in checkout-draft
+				if ( $status_from == 'checkout-draft' ) {
+					AC()->storecoupon->order_new( $order_id );
+				}
 			}
 			AC()->storecoupon->order_status_changed( $order_id, $status_from, $status_to );
 		}, 10, 3 );
@@ -280,6 +287,9 @@ add_filter( 'rest_request_after_callbacks', function( $response, $handler, $requ
 			}
 			return false !== AC()->storecoupon->is_couponcode_in_session( $coupon->get_code() ) ? true : false;
 		}, 10, 3 );
+		add_action( 'woocommerce_order_after_calculate_totals', function( $and_taxes, $order) {
+			AC()->storecoupon->order_calculate_totals( $order );
+		}, 10, 2 );
 
 		// ===================================================
 		// automatic coupon trigger

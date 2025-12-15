@@ -3,8 +3,8 @@ Contributors: awodev
 Donate link:http://awodev.com
 Tags: coupon, woocommerce, gift certificate, automatic
 Requires at least: 4.8
-Tested up to: 6.6
-Stable tag: 3.1.9
+Tested up to: 6.9
+Stable tag: 3.2.0
 
 AwoCoupon is an efficient and powerful coupon system for WooCommerce. It provides more features for discounting and includes automatic discounts.
 

@@ -498,30 +498,50 @@ if ( ! function_exists( 'AC' ) ) {
 }
 
 if ( ! function_exists( 'printr' ) ) {
-	function printr( $a ) {
-		echo '<pre>' . print_r( $a, 1 ) . '</pre>';
+	/**
+	 * Pretty print
+	 *
+	 * @param object/array $a item.
+	 **/
+	function printr() {
+		$arg_list = func_get_args();
+		if ( count( $arg_list ) == 1 ) {
+			echo '<pre>' . print_r( $arg_list[0], 1 ) . '</pre>';
+		}
+		elseif( count( $arg_list ) > 1 ) {
+			echo '<pre>' . print_r( $arg_list, 1 ) . '</pre>';
+		}
 	}
 }
 
 if ( ! function_exists( 'printrx' ) ) {
-	function printrx( $a ) {
-		echo '<pre>' . print_r( $a, 1 ) . '</pre>';
+	/**
+	 * Pretty print and exit
+	 *
+	 * @param object/array $a item.
+	 **/
+	function printrx() {
+		$arg_list = func_get_args();
+		if ( count( $arg_list ) == 1 ) {
+			echo '<pre>' . print_r( $arg_list[0], 1 ) . '</pre>';
+		}
+		elseif( count( $arg_list ) > 1 ) {
+			echo '<pre>' . print_r( $arg_list, 1 ) . '</pre>';
+		}
 		exit;
 	}
 }
 
 if ( ! function_exists( 'awotrace' ) ) {
+	/**
+	 * Tracer
+	 **/
 	function awotrace() {
 		ob_start();
 		debug_print_backtrace( DEBUG_BACKTRACE_IGNORE_ARGS );
 		$rtn = ob_get_contents();
 		ob_end_clean();
 		return $rtn;
-
-		//$data = debug_backtrace();
-		//$rtn = array();
-		//foreach($data as $r) $rtn[] = @$r['file'].':'.@$r['line'].' function '.@$r['function'];
-		//return array_reverse($rtn);
 	}
 }
 

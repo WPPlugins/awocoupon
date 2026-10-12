@@ -91,7 +91,7 @@ class AwoCoupon_Helper_Estore_Woocommerce_Coupon extends AwoCoupon_Library_Coupo
 			}
 		}
 
-		return $return_coupon;
+		return (array) $return_coupon;
 	}
 
 	public function cart_coupon_validate_auto() {

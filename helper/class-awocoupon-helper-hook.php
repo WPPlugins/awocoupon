@@ -34,6 +34,9 @@ class AwoCoupon_Helper_Hook {
 			);
 		} );
 		add_action( 'wp_ajax_awocoupon_ajax_call', function() {
+			if ( ! current_user_can( 'manage_woocommerce' ) ) {
+				wp_die( '', '', 403 );
+			}
 
 			$type = AC()->helper->get_request( 'type' );
 			if ( empty( $type ) ) {
